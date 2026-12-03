@@ -395,7 +395,7 @@ footer a:hover{color:var(--acc)}
     <div class="phone" id="phone">
       <div class="screen">
         <span class="notch"></span>
-        <video class="pv on" id="heroA" muted playsinline autoplay preload="auto" poster="/matchowner/media/hero/h1.jpg"></video>
+        <video class="pv on" id="heroA" muted playsinline autoplay preload="auto" poster="/matchowner/media/moments/01-entrada.jpg"></video>
         <video class="pv" id="heroB" muted playsinline preload="auto"></video>
         <div class="scan"></div>
         <div class="gl" id="glHero"><span class="kick mono"><i></i>En presentación · MatchOwner</span><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
@@ -403,9 +403,9 @@ footer a:hover{color:var(--acc)}
         <div class="dots" id="heroDots"></div>
       </div>
     </div>
-    <div class="hud h1"><span class="rec"></span><span>Escena <b id="tcHero">01 / 05</b></span></div>
+    <div class="hud h1"><span class="rec"></span><span>Escena <b id="tcHero">01 / 08</b></span></div>
     <div class="hud h2">Plano <b>→</b> Vivienda</div>
-    <div class="hud h3">Solo fotos <b>+</b> plano · <b id="qHero">4K</b></div>
+    <div class="hud h3">Avatar IA · <b id="qHero">4K · 60fps</b></div>
   </div>
   <div class="scroll-hint mono" aria-hidden="true">Scroll<i></i></div>
 </section>
@@ -702,13 +702,7 @@ const CAPS=[
   {t:27.1,k:'07-terraza',   n:'Terraza',   w:'Exterior.',      s:'Terrazas y zonas comunes, en movimiento.'},
   {t:29.8,k:'08-atardecer', n:'Atardecer', w:'Obra nueva.',    s:'Comercializar antes de terminar la obra.'}
 ];
-const HERO=[
-  {k:'h1',n:'Exterior', w:'Vuelo IA.',     s:'Un recorrido de dron creado solo con fotos y el plano.'},
-  {k:'h2',n:'Escalera', w:'Plano 3D.',     s:'Del plano técnico a una vivienda que se recorre.'},
-  {k:'h3',n:'Salón',    w:'Lifestyle.',    s:'Vender la experiencia, no solo los metros.'},
-  {k:'h4',n:'Cocina',   w:'Sin rodaje.',   s:'Sin dron ni equipo: solo fotos y el plano técnico.'},
-  {k:'h5',n:'Terraza',  w:'Obra nueva.',   s:'Comercializar antes de terminar la obra.'}
-];
+const HERO=CAPS.filter(c=>c.k);
 const MOM=[
   {k:'01-comedor',     n:'Comedor',     w:'Avatar‑agente.', s:'Recibe al comprador y presenta cada estancia.'},
   {k:'02-cocina',      n:'Cocina',      w:'Datos clave.',    s:'Equipamiento y ventajas, en pantalla y en su voz.'},
@@ -729,16 +723,18 @@ const conn=navigator.connection||{};
 const slowNet=!!(conn.saveData||/(^|-)2g|3g/.test(conn.effectiveType||''));
 const q4k=el=>!slowNet&&(el.getBoundingClientRect().width*(devicePixelRatio||1))>=820;
 const avSrc=k=>`/matchowner/media/avatar/${k}.mp4`;
+const src=(k,el)=>`/matchowner/media/moments/${k}-${q4k(el)?'4k':'1080'}.mp4`;
 
 /* ---------- hero playlist with crossfade ---------- */
 const glHero=$('#glHero'),glCase=$('#glCase'),tcHero=$('#tcHero'),qHero=$('#qHero'),dots=$('#heroDots');
 const hv=[$('#heroA'),$('#heroB')];let hi=0,cur=0;
 HERO.forEach(()=>dots.append(document.createElement('i')));
-function heroLoad(v,i){v.src=`/matchowner/media/hero/${HERO[i].k}.mp4`;v.poster=`/matchowner/media/hero/${HERO[i].k}.jpg`;v.load()}
+function heroLoad(v,i){v.src=src(HERO[i].k,v);v.poster=`/matchowner/media/moments/${HERO[i].k}.jpg`;v.load()}
 function heroShow(i){
   const a=hv[hi],b=hv[1-hi];cur=i;
   if(a.dataset.k!==HERO[i].k){heroLoad(b,i);b.dataset.k=HERO[i].k;b.currentTime=0;b.play().catch(()=>{});b.classList.add('on');a.classList.remove('on');setTimeout(()=>a.pause(),900);hi=1-hi}
   setCapObj(glHero,HERO[i],HERO[i].k);
+  setTimeout(()=>qHero.textContent=(hv[hi].src.includes('-4k')?'4K':'HD')+' · 60fps',0);
   tcHero.textContent=String(i+1).padStart(2,'0')+' / '+String(HERO.length).padStart(2,'0');
   
   [...dots.children].forEach((d,j)=>d.style.setProperty('--p',j<i?1:0));
@@ -748,6 +744,7 @@ hv.forEach(v=>{
   v.addEventListener('timeupdate',()=>{if(v===hv[hi]&&v.duration)dots.children[cur].style.setProperty('--p',v.currentTime/v.duration)});
 });
 heroLoad(hv[0],0);hv[0].dataset.k=HERO[0].k;setCapObj(glHero,HERO[0],HERO[0].k,true);
+qHero.textContent=(hv[0].src.includes('-4k')?'4K':'HD')+' · 60fps';
 
 new IntersectionObserver(es=>es.forEach(e=>{const v=hv[hi];if(e.isIntersecting&&!reduced)v.play().catch(()=>{});else v.pause()}),{threshold:.2}).observe($('#stage'));
 
