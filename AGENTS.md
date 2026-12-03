@@ -1,0 +1,36 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+<!-- LOVABLE:END -->
+
+## Architecture rules
+- All visible copy lives in `src/content/{es,en,de,fr,it,ru}.ts` (same keys, non-es typed as `Dict`; locale list in `src/content/locales.ts`); components read it via `useSite().d` — `src/test/i18n.test.ts` keeps all six in sync.
+- Locale routes are explicit files (`{locale}.*.tsx` for all six locales); `src/content/index.ts` `paths` maps equivalent pages for the language switcher and hreflang — legal slugs differ per language.
+- Home is hero + chat only; each content section has its own locale route rendered by `InnerPageView`, and buttons outside home link to `/{locale}?plan=<id>#chat` (`homeChatHref`), which home reads to skip the intro and open the chat.
+- The mobile full-screen chat renders through a portal into `document.body` so no section stacking context can draw over it.
+- Chat UI talks only to the `ChatAdapter` interface (`src/lib/chat/adapter.ts`); `RealChatAdapter` (`src/lib/chat/real.ts`) is wired in `HomePage`, `MockChatAdapter` is for tests only.
+- Model calls and lead storage live in server routes `src/routes/api/public/chat.ts` and `submit-lead.ts` (Groq with GROQ_API_KEY: main model for the conversation, check model for extraction/summaries and as fallback, Whisper for voice via `api/public/transcribe.ts`); limits and pure rules in `src/lib/chat/rules.ts` — keeps keys server-side and rules testable.
+- The brief flow is server-owned (`src/lib/chat/flow.ts`): the server saves clear answers, asks the next field with fixed copy, emits the summary, dedupes text and drops unasked amounts — the model only explains, extracts and answers side questions, so the brief never depends on model obedience.
+- `leads` and `rate_limits` have RLS with no policies; only server code with the service role touches them — no public read or write.
+- Analytics go through `src/lib/track.ts` (no-op until consent exists).
+- Design tokens and the `glass`, `sphere`, `btn-primary`, `btn-secondary` utilities live in `src/styles.css`; components never use raw colours.
+- The intro is gated by an inline head script that adds `html.intro-pending` before paint, so returning visitors never see a flash.
+- Showreel source selection uses a single video src chosen after hydration when files differ; this prevents downloading the wrong viewport's file, and the same selection controls lightbox framing.
+- The internal admin lives only in `src/routes/admin.*.tsx`, `src/components/admin/` and `src/lib/admin/` (client-only, `ssr: false`, noindex) and reads `public.crm_*` tables directly; RLS `is_crm_user()` and `isAllowedEmail` both enforce the team email allow-list, so the public site never shares admin code.
+
+- Property portfolio examples live in PropertyExamples with browser-only lazy panorama loading; this keeps WebGL and videos off the initial page load.
+- The Altezza presentation is an attributed static export in public/widgets/altezza with CDN media; its separately domain-licensed 3D model remains on the author’s protected host, and no password or session is shipped.
+- Chat assistant persona "RJ" is a sales assistant: strategy (direct path to brief when needs are clear, ≤2 clarifying questions otherwise) lives in the system prompt in `src/lib/chat/server/prompt.ts` — one source sent with every model request.
+- Chat quick-reply chips stay on one horizontally scrolling row (`no-scrollbar` utility) — wrapping chips covered messages on phones.
+- Instagram embeds live in `InstagramFeed` (profiles erejotta.tech and rjyarik), shown on portfolio and contact pages; copy key `instagram` in every locale.
+- Google Drive portfolio feed: `src/lib/drive.server.ts` lists the fixed folder and its subfolders recursively (bounded, 10-min cache) and `api/public/drive-media.$id` proxies only ids in that folder — keeps the Drive key server-side and blocks arbitrary file access. Drive files render as extra cards (`DriveTiles`) at the end of the single horizontal portfolio scroller in `Formats`.
+- Portfolio cards show what each piece was made for (`purpose` in works.ts, copy `formats.purposes`) instead of a generic concept tag; all site videos go through `SoundVideo` (starts muted, sound toggle off by default only when the file has audio).
+- Typography: Playfair Display (`--font-display`, `headline`/`font-display` utilities, base h1–h3) for the "Ere Jota" wordmark and all headings; General Sans for UI/body; Boska italic only for format words — matches the brand wordmark.
+- Heavy Drive videos play from web-optimised CDN copies mapped in `src/content/drive-web.ts` (by Drive id); raw 4K originals stalled and showed a blurry poster.
+- Private HeyGen proposal lives at `/heygen` (`src/routes/heygen.ts` serving raw HTML from `src/lib/heygen/{en,es}.html`), gated by server-checked password `HEYGEN_PAGE_PASSWORD` and an HMAC cookie — content never ships to the public site bundle.
