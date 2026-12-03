@@ -1,0 +1,439 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@photo-sphere-viewer/core/index.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ERE JOTA design tokens. Components use these via Tailwind classes only. */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-glass: 28px;
+  --radius-glass-sm: 16px;
+  --font-sans: "General Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Bodoni Moda", Didot, Georgia, serif;
+  --font-italic: "Boska", "Instrument Serif", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--mist-100);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--mist-100);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--mist-100);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-border: var(--hairline);
+  --color-input: var(--hairline);
+  --color-ring: var(--primary);
+  --color-ink: var(--foreground);
+  --color-hairline: var(--hairline);
+  --color-mist-100: var(--mist-100);
+  --color-mist-200: var(--mist-200);
+  --color-mist-300: var(--mist-300);
+  --color-lilac-400: var(--lilac-400);
+  --color-violet-500: var(--violet-500);
+  --color-indigo-700: var(--indigo-700);
+  --color-indigo-900: var(--indigo-900);
+}
+
+:root {
+  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #050505;
+  --muted-foreground: #46435c;
+  --mist-100: #f5ebfd;
+  --mist-200: #eacbfb;
+  --mist-300: #e0a7f9;
+  --lilac-400: #c7a5e8;
+  --violet-500: #a17ada;
+  --indigo-700: #40299e;
+  --indigo-900: #1f124e;
+  --primary: var(--indigo-700);
+  --primary-foreground: #ffffff;
+  --destructive: #b42318;
+  --hairline: rgba(64, 41, 158, 0.28);
+  --glass-shadow: 0 0 0 1px rgba(64, 41, 158, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 60px rgba(64, 41, 158, 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--indigo-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  [id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+@utility font-boska {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Glass material */
+@utility glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--glass-shadow);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@utility glass-orb {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mist-200) 80%, transparent), color-mix(in srgb, var(--violet-500) 45%, transparent));
+}
+
+/* Pill buttons */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  background: var(--indigo-700);
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: background-color 0.2s;
+  &:hover {
+    background: var(--indigo-900);
+  }
+}
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--foreground);
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: background-color 0.2s;
+  &:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* Transparent violet glass bubbles (decorative) */
+.bubble {
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92) 0 4%, rgba(255, 255, 255, 0) 15%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0 46%,
+      color-mix(in srgb, var(--mist-300) 22%, transparent) 62%,
+      color-mix(in srgb, var(--violet-500) 42%, transparent) 84%,
+      color-mix(in srgb, var(--indigo-700) 58%, transparent) 100%);
+  backdrop-filter: blur(5px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--violet-500) 38%, transparent),
+    inset 6px 8px 18px rgba(255, 255, 255, 0.45), 0 18px 40px rgba(64, 41, 158, 0.14);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 999px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+  border-left: 2px solid transparent;
+  border-right: 2px solid transparent;
+  transform: rotate(-40deg);
+  pointer-events: none;
+}
+.bubble--strong {
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0 5%, rgba(255, 255, 255, 0) 18%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.86) 0 34%, rgba(255, 255, 255, 0.5) 52%,
+      color-mix(in srgb, var(--violet-500) 40%, transparent) 84%,
+      color-mix(in srgb, var(--indigo-700) 60%, transparent) 100%);
+}
+.bubble { position: absolute; overflow: hidden; }
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(234, 203, 251, 0.5), rgba(255, 190, 230, 0.35), rgba(190, 220, 255, 0.45), rgba(255, 255, 255, 0), rgba(234, 203, 251, 0.5));
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: bubble-sheen calc(var(--bd, 10s) * 1.7) linear infinite;
+}
+.bubble-float {
+  animation: bubble-wobble var(--bd, 10s) ease-in-out var(--bdl, 0s) infinite alternate;
+}
+.bubble-float::after { animation: bubble-glint calc(var(--bd, 10s) * 0.9) ease-in-out var(--bdl, 0s) infinite alternate; }
+@keyframes bubble-wobble {
+  0% { transform: translate3d(0, 0, 0) scale(0.98); border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%; }
+  50% { transform: translate3d(2px, -5px, 0) scale(1.03); border-radius: 53% 47% 49% 51% / 47% 53% 48% 52%; }
+  100% { transform: translate3d(-2px, -9px, 0) scale(1); border-radius: 50% 50% 53% 47% / 50% 50% 47% 53%; }
+}
+@keyframes bubble-sheen { to { transform: rotate(360deg); } }
+@keyframes bubble-glint {
+  0% { transform: rotate(-58deg); opacity: 0.7; }
+  100% { transform: rotate(-22deg); opacity: 1; }
+}
+
+/* Hero rotating word: all words stacked in one cell, box = longest word */
+.rot-word { line-height: 0.95; }
+.rot-item {
+  grid-area: 1 / 1;
+  line-height: 0.95;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(110%);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.55s, visibility 0s 0.55s;
+}
+.rot-item[data-state="on"] { visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
+.rot-item[data-state="out"] { transform: translateY(-110%); }
+
+/* Light pill for use over the hero video */
+@utility btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--primary-foreground);
+  color: var(--primary-foreground);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: background-color 0.2s;
+  &:hover { background: rgba(255, 255, 255, 0.14); }
+}
+
+/* Cloud background */
+.clouds {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #fff;
+}
+.cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.85;
+  will-change: transform;
+  animation: drift var(--d, 70s) ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(var(--x, 6vw), var(--y, 4vh), 0) scale(1.08); }
+  100% { transform: translate3d(calc(var(--x, 6vw) * -0.6), calc(var(--y, 4vh) * -0.8), 0) scale(0.96); }
+}
+
+/* Section-level clouds: cloudier towards the bottom; extra blobs behind hero top-right and chat */
+.cloudy {
+  position: relative;
+  isolation: isolate;
+  overflow-y: clip;
+}
+.cloudy::after,
+.cloud-hero::before,
+.cloud-chat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(55px);
+  will-change: transform;
+  animation: drift 80s ease-in-out infinite alternate;
+}
+.cloudy::after {
+  left: 5%;
+  right: 5%;
+  bottom: -10%;
+  height: 45%;
+  background: radial-gradient(ellipse at center, var(--mist-200) 0%, transparent 70%);
+  opacity: 0.6;
+}
+.cloud-hero::before {
+  width: 48vmax;
+  height: 48vmax;
+  top: -12vmax;
+  right: -14vmax;
+  background: radial-gradient(circle, var(--mist-300) 0%, transparent 68%);
+  opacity: 0.85;
+  --x: -4vw;
+  --y: 3vh;
+}
+.cloud-chat::before {
+  width: 56vmax;
+  height: 56vmax;
+  top: 50%;
+  left: 50%;
+  margin: -28vmax 0 0 -28vmax;
+  background: radial-gradient(circle, var(--mist-200) 0%, transparent 66%);
+  opacity: 0.85;
+  --x: 3vw;
+  --y: -3vh;
+}
+
+/* Placeholders */
+.reel-placeholder {
+  background: radial-gradient(60% 80% at 20% 30%, var(--mist-300), transparent 60%),
+    radial-gradient(50% 70% at 80% 70%, var(--violet-500), transparent 60%),
+    linear-gradient(120deg, var(--indigo-900), var(--violet-500) 55%, var(--mist-200));
+  background-size: 200% 200%;
+  animation: reel 18s ease-in-out infinite alternate;
+}
+@keyframes reel {
+  0% { background-position: 0% 30%; }
+  100% { background-position: 100% 70%; }
+}
+.reel-dark {
+  background: radial-gradient(40% 50% at 78% 28%, color-mix(in srgb, var(--lilac-400) 70%, transparent), transparent 70%),
+    radial-gradient(55% 60% at 25% 65%, color-mix(in srgb, var(--violet-500) 75%, transparent), transparent 70%),
+    linear-gradient(125deg, var(--indigo-900), var(--indigo-700) 50%, var(--indigo-900));
+  background-size: 180% 180%;
+  animation: reel 18s ease-in-out infinite alternate;
+}
+.hero-shade {
+  background: linear-gradient(to top, color-mix(in srgb, var(--indigo-900) 88%, transparent), color-mix(in srgb, var(--indigo-900) 45%, transparent) 55%, transparent);
+}
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.scroll-cue { animation: cue 2.2s ease-in-out infinite; }
+.soft-placeholder {
+  background: radial-gradient(70% 70% at 30% 30%, var(--mist-200), transparent 70%),
+    radial-gradient(60% 60% at 75% 75%, var(--lilac-400), transparent 70%), var(--mist-100);
+}
+
+/* Marquee */
+.marquee-track {
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+/* Hero band: 12 formats, so the loop is long — timed for ~3x the old travel speed. */
+.hero-marquee .marquee-track {
+  animation-duration: 56s;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Intro gate: set by inline head script before paint */
+html.intro-pending .hero-copy,
+html.intro-pending .hero-cue {
+  opacity: 0;
+}
+/* The opening clip covers the whole screen, so the showreel underneath stays
+   hidden until the clip is done and the overlay fades out. */
+html.intro-pending .hero-media {
+  opacity: 0;
+}
+
+@keyframes level {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.level-bar {
+  animation: level 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cloud, .cloudy::after, .cloud-hero::before, .cloud-chat::before, .reel-placeholder, .reel-dark, .bubble-float, .bubble-float::after, .bubble::before, .rot-item, .scroll-cue, .marquee-track, .level-bar {
+    animation: none !important;
+  }
+  .scroll-cue { display: none; }
+}
+
+/* Mobile full-screen chat: opaque, outside every stacking context (rendered in a portal). */
+.chat-sheet {
+  background:
+    radial-gradient(120% 60% at 50% 0%, color-mix(in oklab, var(--mist-100) 70%, transparent), transparent 70%),
+    var(--background);
+  overscroll-behavior: contain;
+}
+
+/* Hero quiet phase: only the video until first play-through or interaction. */
+html .hero-copy, html .hero-shade, html .hero-cue { transition: opacity 0.6s ease, transform 0.6s ease; }
+.hero-chrome { transition: opacity 0.6s ease, visibility 0s; }
+html.hero-quiet .hero-copy { opacity: 0 !important; transform: translateY(16px); pointer-events: none; }
+html.hero-quiet .hero-shade, html.hero-quiet .hero-cue { opacity: 0 !important; }
+html.hero-quiet .hero-chrome { opacity: 0 !important; visibility: hidden; pointer-events: none; }
+
+/* Lighter glass for the chat panel so the flying bubbles show through the blur. */
+@utility glass-thin {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
