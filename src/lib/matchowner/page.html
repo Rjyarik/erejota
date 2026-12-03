@@ -182,6 +182,22 @@ section{position:relative}
 .lb-arr:hover,.lb-x:hover{background:var(--acc);color:#000}
 @media(max-width:700px){.lb{grid-template-columns:1fr;padding:0}.lb-arr{display:none}.lb-frame{height:100svh;border-radius:0;border:0}.mhead{grid-template-columns:1fr}}
 
+.mcard .gl,.lb-frame .gl{top:12%;bottom:auto}
+.lb-frame .gl{top:5%}
+.mcard:after{background:linear-gradient(180deg,#000a,transparent 45%,transparent 70%,#0007)}
+.lb-frame:after{background:linear-gradient(180deg,#000a,transparent 40%)}
+/* drone block */
+.drone{margin:40px 0 20px}
+.drone-head{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:28px}
+.dframe{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 50px 120px -40px #000}
+.dframe video{width:100%;height:100%;object-fit:cover}
+.dframe:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 55%,#000b)}
+.dframe .gl{bottom:9%;left:4%;right:30%}
+.dframe .gl .word{font-size:clamp(48px,6vw,96px)}
+.dframe .sound{bottom:22px;right:22px}
+@media(max-width:800px){.drone-head{grid-template-columns:1fr}.dframe .gl{right:6%}}
+.chapters li.loading .t:after{content:" ···";animation:pulse 1s infinite}
+
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:#ffffff03}
 .marquee-track{display:flex;gap:48px;width:max-content;animation:marq 38s linear infinite}
@@ -348,7 +364,7 @@ footer a:hover{color:var(--acc)}
 <header id="hdr">
   <a class="brand" href="#top"><span class="dot"></span>MatchOwner <span class="x">×</span> ERE JOTA</a>
   <nav id="nav">
-    <a href="#caso">Caso</a><a href="#momentos">4K</a><a href="#propuesta">Propuesta</a><a href="#portfolio">Portfolio</a><a href="#modelo">Modelo</a><a href="#piloto">Piloto</a>
+    <a href="#caso">Caso</a><a href="#momentos">Avatar</a><a href="#propuesta">Propuesta</a><a href="#portfolio">Portfolio</a><a href="#modelo">Modelo</a><a href="#piloto">Piloto</a>
   </nav>
   <a class="btn magnetic" href="mailto:mail@erejotta.tech?subject=MatchOwner%20x%20ERE%20JOTA">Contacto <span class="arr">↗</span></a>
 </header>
@@ -379,7 +395,7 @@ footer a:hover{color:var(--acc)}
     <div class="phone" id="phone">
       <div class="screen">
         <span class="notch"></span>
-        <video class="pv on" id="heroA" muted playsinline autoplay preload="auto" poster="/matchowner/media/moments/01-entrada.jpg"></video>
+        <video class="pv on" id="heroA" muted playsinline autoplay preload="auto" poster="/matchowner/media/hero/h1.jpg"></video>
         <video class="pv" id="heroB" muted playsinline preload="auto"></video>
         <div class="scan"></div>
         <div class="gl" id="glHero"><span class="kick mono"><i></i>En presentación · MatchOwner</span><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
@@ -387,9 +403,9 @@ footer a:hover{color:var(--acc)}
         <div class="dots" id="heroDots"></div>
       </div>
     </div>
-    <div class="hud h1"><span class="rec"></span><span>Escena <b id="tcHero">01 / 08</b></span></div>
+    <div class="hud h1"><span class="rec"></span><span>Escena <b id="tcHero">01 / 05</b></span></div>
     <div class="hud h2">Plano <b>→</b> Vivienda</div>
-    <div class="hud h3">Avatar IA · <b id="qHero">4K · 60fps</b></div>
+    <div class="hud h3">Solo fotos <b>+</b> plano · <b id="qHero">4K</b></div>
   </div>
   <div class="scroll-hint mono" aria-hidden="true">Scroll<i></i></div>
 </section>
@@ -440,13 +456,13 @@ footer a:hover{color:var(--acc)}
 <section id="momentos" class="moments-sec"><div class="wrap" style="padding-bottom:40px">
   <div class="mhead">
     <div>
-      <p class="eyebrow mono rv">00.1 / Momentos en 4K</p>
-      <h2 class="h-l rv" style="margin:0">Cada escena,<br><span class="grad">a resolución completa.</span></h2>
+      <p class="eyebrow mono rv">00.1 / Avatar‑agente</p>
+      <h2 class="h-l rv" style="margin:0">Un agente digital,<br><span class="grad">estancia por estancia.</span></h2>
     </div>
-    <p class="body rv">Ocho momentos extraídos del recorrido, en 2160×3840 a 60 fps. Pasa el cursor para reproducir; pulsa para verlo a pantalla completa. La calidad se adapta a tu pantalla y conexión.</p>
+    <p class="body rv">La presentadora digital recorre la vivienda como lo haría un agente: comedor, cocina, dormitorios y luz, con los datos clave en pantalla. Pasa el cursor para reproducir; pulsa para verlo a pantalla completa.</p>
   </div>
 </div>
-<div class="mtrack" id="mtrack" tabindex="0" aria-label="Momentos en 4K"></div>
+<div class="mtrack" id="mtrack" tabindex="0" aria-label="Momentos del avatar"></div>
 <div class="mnav wrap" style="padding-top:22px;padding-bottom:110px">
   <div class="mbar"><i id="mbarFill"></i></div>
   <div style="display:flex;gap:8px"><button class="mbtn" id="mPrev" aria-label="Anterior">←</button><button class="mbtn" id="mNext" aria-label="Siguiente">→</button></div>
@@ -457,7 +473,7 @@ footer a:hover{color:var(--acc)}
   <button class="lb-x" id="lbX" aria-label="Cerrar">✕</button>
   <button class="lb-arr l" id="lbP" aria-label="Anterior">←</button>
   <div class="lb-frame"><video id="lbV" muted loop playsinline></video>
-    <div class="gl" id="glLb"><span class="kick mono"><i></i><span id="lbQ">4K · 60fps</span></span><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
+    <div class="gl" id="glLb"><span class="kick mono"><i></i><span id="lbQ">Avatar IA</span></span><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
   </div>
   <button class="lb-arr r" id="lbN" aria-label="Siguiente">→</button>
 </div>
@@ -513,6 +529,18 @@ footer a:hover{color:var(--acc)}
       <h3 class="h-m">Recorrer lo que aún no está construido.</h3>
       <p class="body" style="margin-bottom:26px">Tours en vídeo creados a partir de renders, imágenes generadas o material real. El avatar puede acompañar el recorrido. Un tour 3D interactivo sería una ampliación a validar técnicamente.</p>
       <div class="detail"><b class="mono">Entrega</b><span>Recorrido audiovisual; versión interactiva sujeta al alcance acordado.</span></div>
+    </div>
+  </div>
+
+  <div class="drone rv" id="drone">
+    <div class="drone-head">
+      <div><p class="label mono">03.1 — Vuelo de dron sin dron</p><h3 class="h-m" style="margin:0">Un vuelo continuo,<br><span class="grad">solo con fotos y el plano.</span></h3></div>
+      <p class="body">A partir de las fotografías del inmueble y su plano técnico generamos un recorrido de dron: exterior, interiores y terraza en una sola toma. Sin desplazamiento, sin permisos de vuelo.</p>
+    </div>
+    <div class="dframe spot">
+      <video id="droneVid" muted loop playsinline preload="none" poster="/matchowner/media/drone.jpg"></video>
+      <div class="gl" id="glDrone"><span class="kick mono"><i></i>Dron IA · <span id="dQ">HD</span></span><div class="swap"><div class="word">Vuelo IA.</div><div class="sub">Generado solo con fotos y el plano técnico.</div></div></div>
+      <button class="sound" data-for="droneVid" aria-label="Activar sonido"></button>
     </div>
   </div>
 
@@ -674,7 +702,19 @@ const CAPS=[
   {t:27.1,k:'07-terraza',   n:'Terraza',   w:'Exterior.',      s:'Terrazas y zonas comunes, en movimiento.'},
   {t:29.8,k:'08-atardecer', n:'Atardecer', w:'Obra nueva.',    s:'Comercializar antes de terminar la obra.'}
 ];
-const MOM=CAPS.filter(c=>c.k);
+const HERO=[
+  {k:'h1',n:'Exterior', w:'Vuelo IA.',     s:'Un recorrido de dron creado solo con fotos y el plano.'},
+  {k:'h2',n:'Escalera', w:'Plano 3D.',     s:'Del plano técnico a una vivienda que se recorre.'},
+  {k:'h3',n:'Salón',    w:'Lifestyle.',    s:'Vender la experiencia, no solo los metros.'},
+  {k:'h4',n:'Cocina',   w:'Sin rodaje.',   s:'Sin dron ni equipo: solo fotos y el plano técnico.'},
+  {k:'h5',n:'Terraza',  w:'Obra nueva.',   s:'Comercializar antes de terminar la obra.'}
+];
+const MOM=[
+  {k:'01-comedor',     n:'Comedor',     w:'Avatar‑agente.', s:'Recibe al comprador y presenta cada estancia.'},
+  {k:'02-cocina',      n:'Cocina',      w:'Datos clave.',    s:'Equipamiento y ventajas, en pantalla y en su voz.'},
+  {k:'03-dormitorios', n:'Dormitorios', w:'Distribución.',  s:'Explicada como en una visita real.'},
+  {k:'04-ventanas',    n:'Luz',         w:'Multilingüe.',   s:'El mismo avatar, en el idioma de cada comprador.'}
+];
 const capIdx=t=>{let a=0;CAPS.forEach((c,i)=>{if(t>=c.t)a=i});return a};
 function setCapObj(el,c,key,instant){
   if(!el||el.dataset.i===key)return;el.dataset.i=key;
@@ -688,27 +728,27 @@ const setCap=(el,i,instant)=>setCapObj(el,CAPS[i],'c'+i,instant);
 const conn=navigator.connection||{};
 const slowNet=!!(conn.saveData||/(^|-)2g|3g/.test(conn.effectiveType||''));
 const q4k=el=>!slowNet&&(el.getBoundingClientRect().width*(devicePixelRatio||1))>=820;
-const src=(k,el)=>`/matchowner/media/moments/${k}-${q4k(el)?'4k':'1080'}.mp4`;
+const avSrc=k=>`/matchowner/media/avatar/${k}.mp4`;
 
 /* ---------- hero playlist with crossfade ---------- */
 const glHero=$('#glHero'),glCase=$('#glCase'),tcHero=$('#tcHero'),qHero=$('#qHero'),dots=$('#heroDots');
 const hv=[$('#heroA'),$('#heroB')];let hi=0,cur=0;
-MOM.forEach(()=>dots.append(document.createElement('i')));
-function heroLoad(v,i){v.src=src(MOM[i].k,v);v.poster=`/matchowner/media/moments/${MOM[i].k}.jpg`;v.load()}
+HERO.forEach(()=>dots.append(document.createElement('i')));
+function heroLoad(v,i){v.src=`/matchowner/media/hero/${HERO[i].k}.mp4`;v.poster=`/matchowner/media/hero/${HERO[i].k}.jpg`;v.load()}
 function heroShow(i){
   const a=hv[hi],b=hv[1-hi];cur=i;
-  if(a.dataset.k!==MOM[i].k){heroLoad(b,i);b.dataset.k=MOM[i].k;b.currentTime=0;b.play().catch(()=>{});b.classList.add('on');a.classList.remove('on');setTimeout(()=>a.pause(),900);hi=1-hi}
-  setCapObj(glHero,MOM[i],MOM[i].k);
-  tcHero.textContent=String(i+1).padStart(2,'0')+' / '+String(MOM.length).padStart(2,'0');
-  qHero.textContent=(hv[hi].src.includes('-4k')?'4K':'HD')+' · 60fps';
+  if(a.dataset.k!==HERO[i].k){heroLoad(b,i);b.dataset.k=HERO[i].k;b.currentTime=0;b.play().catch(()=>{});b.classList.add('on');a.classList.remove('on');setTimeout(()=>a.pause(),900);hi=1-hi}
+  setCapObj(glHero,HERO[i],HERO[i].k);
+  tcHero.textContent=String(i+1).padStart(2,'0')+' / '+String(HERO.length).padStart(2,'0');
+  
   [...dots.children].forEach((d,j)=>d.style.setProperty('--p',j<i?1:0));
 }
 hv.forEach(v=>{
-  v.addEventListener('ended',()=>{if(v===hv[hi])heroShow((cur+1)%MOM.length)});
+  v.addEventListener('ended',()=>{if(v===hv[hi])heroShow((cur+1)%HERO.length)});
   v.addEventListener('timeupdate',()=>{if(v===hv[hi]&&v.duration)dots.children[cur].style.setProperty('--p',v.currentTime/v.duration)});
 });
-heroLoad(hv[0],0);hv[0].dataset.k=MOM[0].k;setCapObj(glHero,MOM[0],MOM[0].k,true);
-qHero.textContent=(hv[0].src.includes('-4k')?'4K':'HD')+' · 60fps';
+heroLoad(hv[0],0);hv[0].dataset.k=HERO[0].k;setCapObj(glHero,HERO[0],HERO[0].k,true);
+
 new IntersectionObserver(es=>es.forEach(e=>{const v=hv[hi];if(e.isIntersecting&&!reduced)v.play().catch(()=>{});else v.pause()}),{threshold:.2}).observe($('#stage'));
 
 /* ambient glow from the active hero clip */
@@ -723,11 +763,11 @@ hv[0].addEventListener('loadeddata',()=>{try{ctx.drawImage(hv[0],0,0,amb.width,a
 const track=$('#mtrack');
 MOM.forEach((m,i)=>{
   const c=document.createElement('button');c.className='mcard spot';c.dataset.i=i;c.setAttribute('aria-label','Ver '+m.n+' a pantalla completa');
-  c.innerHTML=`<img loading="lazy" src="/matchowner/media/moments/${m.k}.jpg" alt="${m.n}"><video muted loop playsinline preload="none"></video>
-   <div class="idx mono"><b>${String(i+1).padStart(2,'0')} · ${m.n}</b><b>4K</b></div>
+  c.innerHTML=`<img loading="lazy" src="/matchowner/media/avatar/${m.k}.jpg" alt="${m.n}"><video muted loop playsinline preload="none"></video>
+   <div class="idx mono"><b>${String(i+1).padStart(2,'0')} · ${m.n}</b><b>Avatar IA</b></div>
    <div class="gl"><div class="swap"><div class="word">${m.w}</div><div class="sub">${m.s}</div></div></div>`;
   const v=$('video',c);
-  const play=()=>{if(!v.src)v.src=`/matchowner/media/moments/${m.k}-1080.mp4`;v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
+  const play=()=>{if(!v.src)v.src=avSrc(m.k);v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
   const stop=()=>{v.pause();c.classList.remove('playing')};
   if(fine){c.addEventListener('mouseenter',play);c.addEventListener('mouseleave',stop)}
   c.addEventListener('click',()=>{if(!dragMoved)openLb(i)});
@@ -750,11 +790,11 @@ track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=
 addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){dragMoved=true;track.classList.add('drag')}track.scrollLeft=sl-dx});
 addEventListener('pointerup',()=>{down=false;track.classList.remove('drag');setTimeout(()=>dragMoved=false,0)});
 
-/* ---------- lightbox (4K) ---------- */
+/* ---------- lightbox ---------- */
 const lb=$('#lb'),lbV=$('#lbV'),glLb=$('#glLb'),lbQ=$('#lbQ');let li=0;
 function lbSet(i){li=(i+MOM.length)%MOM.length;const m=MOM[li];
-  lbV.poster=`/matchowner/media/moments/${m.k}.jpg`;lbV.src=src(m.k,$('.lb-frame'));lbV.play().catch(()=>{});
-  lbQ.textContent=(lbV.src.includes('-4k')?'4K 2160×3840':'HD 1080×1920')+' · 60fps';
+  lbV.poster=`/matchowner/media/avatar/${m.k}.jpg`;lbV.src=avSrc(m.k);lbV.play().catch(()=>{});
+  lbQ.textContent='Avatar IA · '+String(li+1).padStart(2,'0')+' / '+String(MOM.length).padStart(2,'0');
   setCapObj(glLb,m,m.k)}
 function openLb(i){lb.classList.add('open');document.body.style.overflow='hidden';hv[hi].pause();requestAnimationFrame(()=>lbSet(i))}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbV.pause()}
@@ -781,14 +821,45 @@ function sync(){
 }
 cv.addEventListener('timeupdate',sync);
 cv.addEventListener('ended',()=>{cv.currentTime=0;cv.play().catch(()=>{})});
-items.forEach(li=>li.querySelector('button').addEventListener('click',()=>{cv.currentTime=+li.dataset.t+.05;cv.play().catch(()=>{});sync()}));
+/* robust chapter seek: latest click wins; waits for metadata; falls back to a #t= media fragment */
+const CASE_SRC=cv.getAttribute('src');let seekTok=0;
+function seekCase(t,li){
+  const tok=++seekTok;t=Math.max(0,t+.05);
+  items.forEach(x=>{x.classList.remove('loading');x.classList.toggle('on',x===li)});li&&li.classList.add('loading');
+  const done=()=>{if(tok!==seekTok)return;li&&li.classList.remove('loading');sync()};
+  const go=()=>{
+    if(tok!==seekTok)return;
+    let ok=false;
+    cv.addEventListener('seeked',()=>{if(tok!==seekTok)return;ok=Math.abs(cv.currentTime-t)<1;done()},{once:true});
+    try{cv.currentTime=t}catch(e){}
+    cv.play().catch(()=>{});
+    setTimeout(()=>{
+      if(tok!==seekTok||ok)return;
+      cv.src=CASE_SRC+'#t='+t.toFixed(2);cv.load();
+      cv.addEventListener('loadedmetadata',()=>{if(tok!==seekTok)return;try{if(Math.abs(cv.currentTime-t)>1)cv.currentTime=t}catch(e){}cv.play().catch(()=>{});done()},{once:true});
+    },3000);
+  };
+  if(cv.readyState>=1)go();
+  else{cv.addEventListener('loadedmetadata',go,{once:true});if(cv.networkState===0||cv.networkState===3)cv.load()}
+}
+items.forEach(li=>li.querySelector('button').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();seekCase(+li.dataset.t,li)}));
+cv.preload='auto';
+
+/* ---------- drone flythrough (HD or 1440p by screen) ---------- */
+const dv=$('#droneVid'),dQ=$('#dQ');
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    if(!dv.getAttribute('src')){const hi=!slowNet&&(dv.getBoundingClientRect().width*(devicePixelRatio||1))>=1700;dv.src='/matchowner/media/drone-'+(hi?'1440':'1080')+'.mp4';dQ.textContent=hi?'1440p · 60fps':'HD · 60fps'}
+    if(!reduced)dv.play().catch(()=>{});
+  }else dv.pause();
+}),{threshold:.3}).observe(dv);
 $('#player').addEventListener('click',()=>{cv.paused?cv.play().catch(()=>{}):cv.pause()});
 items[0].classList.add('on');
 
 /* autoplay in-view videos (case player + portfolio); hero, strip and lightbox manage themselves */
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting&&!reduced){v.play().catch(()=>{})}else if(!e.isIntersecting){v.pause()}}),{threshold:.35});
-$$('video').filter(v=>!v.classList.contains('pv')&&!v.closest('.mcard')&&v!==lbV).forEach(v=>vo.observe(v));
+$$('video').filter(v=>!v.classList.contains('pv')&&!v.closest('.mcard')&&v!==lbV&&v!==dv).forEach(v=>vo.observe(v));
 
 /* counters */
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,t0=performance.now();
