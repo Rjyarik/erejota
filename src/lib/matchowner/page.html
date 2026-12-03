@@ -186,6 +186,7 @@ section{position:relative}
 .lb-frame .gl{top:5%}
 .mcard:after{background:linear-gradient(180deg,#000a,transparent 45%,transparent 70%,#0007)}
 .lb-frame:after{background:linear-gradient(180deg,#000a,transparent 40%)}
+.mcard .gl.pb,.lb-frame .gl.pb{top:auto;bottom:6%}
 /* drone block */
 .drone{margin:40px 0 20px}
 .drone-head{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:28px}
@@ -459,7 +460,7 @@ footer a:hover{color:var(--acc)}
       <p class="eyebrow mono rv">00.1 / Avatar‑agente</p>
       <h2 class="h-l rv" style="margin:0">Un agente digital,<br><span class="grad">estancia por estancia.</span></h2>
     </div>
-    <p class="body rv">La presentadora digital recorre la vivienda como lo haría un agente: comedor, cocina, dormitorios y luz, con los datos clave en pantalla. Pasa el cursor para reproducir; pulsa para verlo a pantalla completa.</p>
+    <p class="body rv">La presentadora digital recorre la vivienda como lo haría un agente, de la calle al baño: ubicación, recibidor, despacho, salón, cocina, dormitorios y baño, con los datos clave en pantalla. Pasa el cursor para reproducir; pulsa para verlo a pantalla completa.</p>
   </div>
 </div>
 <div class="mtrack" id="mtrack" tabindex="0" aria-label="Momentos del avatar"></div>
@@ -704,10 +705,14 @@ const CAPS=[
 ];
 const HERO=CAPS.filter(c=>c.k);
 const MOM=[
-  {k:'01-comedor',     n:'Comedor',     w:'Avatar‑agente.', s:'Recibe al comprador y presenta cada estancia.'},
-  {k:'02-cocina',      n:'Cocina',      w:'Datos clave.',    s:'Equipamiento y ventajas, en pantalla y en su voz.'},
-  {k:'03-dormitorios', n:'Dormitorios', w:'Distribución.',  s:'Explicada como en una visita real.'},
-  {k:'04-ventanas',    n:'Luz',         w:'Multilingüe.',   s:'El mismo avatar, en el idioma de cada comprador.'}
+  {k:'01-calle',               n:'Calle',       w:'Ubicación.',    s:'A dos minutos de la Plaza del Ayuntamiento.'},
+  {k:'02-recibidor',           n:'Recibidor',   w:'Bienvenida.',   s:'El avatar recibe al comprador en la entrada.'},
+  {k:'03-despacho',            n:'Despacho',    w:'Teletrabajo.',  s:'Cada estancia, con su uso explicado.', p:'b'},
+  {k:'04-salon',               n:'Salón',       w:'Zona de día.',  s:'Amplitud y luz, presentadas en movimiento.'},
+  {k:'05-cocina',              n:'Cocina',      w:'Datos clave.',  s:'Equipamiento y ventajas, en pantalla y en su voz.'},
+  {k:'06-dormitorio',          n:'Dormitorio',  w:'Dormitorios.',  s:'Cinco dormitorios, presentados uno a uno.'},
+  {k:'07-dormitorio-principal',n:'Principal',   w:'Multilingüe.',  s:'El mismo avatar, en el idioma de cada comprador.'},
+  {k:'08-bano',                n:'Baño',        w:'Avatar‑agente.',s:'Presenta y vende el inmueble dentro de MatchOwner.'}
 ];
 const capIdx=t=>{let a=0;CAPS.forEach((c,i)=>{if(t>=c.t)a=i});return a};
 function setCapObj(el,c,key,instant){
@@ -762,7 +767,7 @@ MOM.forEach((m,i)=>{
   const c=document.createElement('button');c.className='mcard spot';c.dataset.i=i;c.setAttribute('aria-label','Ver '+m.n+' a pantalla completa');
   c.innerHTML=`<img loading="lazy" src="/matchowner/media/avatar/${m.k}.jpg" alt="${m.n}"><video muted loop playsinline preload="none"></video>
    <div class="idx mono"><b>${String(i+1).padStart(2,'0')} · ${m.n}</b><b>Avatar IA</b></div>
-   <div class="gl"><div class="swap"><div class="word">${m.w}</div><div class="sub">${m.s}</div></div></div>`;
+   <div class="gl${m.p==='b'?' pb':''}"><div class="swap"><div class="word">${m.w}</div><div class="sub">${m.s}</div></div></div>`;
   const v=$('video',c);
   const play=()=>{if(!v.src)v.src=avSrc(m.k);v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
   const stop=()=>{v.pause();c.classList.remove('playing')};
@@ -792,7 +797,7 @@ const lb=$('#lb'),lbV=$('#lbV'),glLb=$('#glLb'),lbQ=$('#lbQ');let li=0;
 function lbSet(i){li=(i+MOM.length)%MOM.length;const m=MOM[li];
   lbV.poster=`/matchowner/media/avatar/${m.k}.jpg`;lbV.src=avSrc(m.k);lbV.play().catch(()=>{});
   lbQ.textContent='Avatar IA · '+String(li+1).padStart(2,'0')+' / '+String(MOM.length).padStart(2,'0');
-  setCapObj(glLb,m,m.k)}
+  glLb.classList.toggle('pb',m.p==='b');setCapObj(glLb,m,m.k)}
 function openLb(i){lb.classList.add('open');document.body.style.overflow='hidden';hv[hi].pause();requestAnimationFrame(()=>lbSet(i))}
 function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbV.pause()}
 $('#lbX').onclick=closeLb;$('#lbP').onclick=()=>lbSet(li-1);$('#lbN').onclick=()=>lbSet(li+1);
