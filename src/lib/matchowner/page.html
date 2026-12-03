@@ -187,6 +187,11 @@ section{position:relative}
 .mcard:after{background:linear-gradient(180deg,#000a,transparent 45%,transparent 70%,#0007)}
 .lb-frame:after{background:linear-gradient(180deg,#000a,transparent 40%)}
 .mcard .gl.pb,.lb-frame .gl.pb{top:auto;bottom:6%}
+.mcard{text-align:left;font:inherit;color:inherit;padding:0}
+.mcard .idx{gap:8px}
+.mcard .idx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:.08em;max-width:62%}
+.mcard .idx b:last-child{flex:none}
+.mcard .gl .sub{max-width:24ch}
 /* drone block */
 .drone{margin:40px 0 20px}
 .drone-head{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:28px}
