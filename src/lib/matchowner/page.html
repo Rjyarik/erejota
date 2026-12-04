@@ -192,6 +192,12 @@ section{position:relative}
 .mcard .idx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:.08em;max-width:62%}
 .mcard .idx b:last-child{flex:none}
 .mcard .gl .sub{max-width:24ch}
+.mcard .csound{position:absolute;z-index:5;right:14px;bottom:14px;width:42px;height:42px}
+.lb-frame .sound{bottom:22px;right:22px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.chat svg{width:18px;height:18px}
+.btn.chat.tg:hover{border-color:#2aabee;box-shadow:0 10px 40px -12px #2aabee99}
+.btn.chat.wa:hover{border-color:#25d366;box-shadow:0 10px 40px -12px #25d36699}
 /* drone block */
 .drone{margin:40px 0 20px}
 .drone-head{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;margin-bottom:28px}
@@ -372,7 +378,7 @@ footer a:hover{color:var(--acc)}
   <nav id="nav">
     <a href="#caso">Caso</a><a href="#momentos">Avatar</a><a href="#propuesta">Propuesta</a><a href="#portfolio">Portfolio</a><a href="#modelo">Modelo</a><a href="#piloto">Piloto</a>
   </nav>
-  <a class="btn magnetic" href="mailto:mail@erejotta.tech?subject=MatchOwner%20x%20ERE%20JOTA">Contacto <span class="arr">↗</span></a>
+  <a class="btn magnetic" href="https://www.linkedin.com/in/rjyarik" target="_blank" rel="noopener">Contacto <span class="arr">↗</span></a>
 </header>
 
 <main id="top">
@@ -478,8 +484,8 @@ footer a:hover{color:var(--acc)}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Momento en pantalla completa">
   <button class="lb-x" id="lbX" aria-label="Cerrar">✕</button>
   <button class="lb-arr l" id="lbP" aria-label="Anterior">←</button>
-  <div class="lb-frame"><video id="lbV" muted loop playsinline></video>
-    <div class="gl" id="glLb"><span class="kick mono"><i></i><span id="lbQ">Avatar IA</span></span><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
+  <div class="lb-frame"><video id="lbV" muted loop playsinline></video><button class="sound" data-for="lbV" aria-label="Activar sonido"></button>
+    <div class="gl" id="glLb"><div class="swap"><div class="word"></div><div class="sub"></div></div></div>
   </div>
   <button class="lb-arr r" id="lbN" aria-label="Siguiente">→</button>
 </div>
@@ -611,7 +617,11 @@ footer a:hover{color:var(--acc)}
   <p class="eyebrow mono rv" style="justify-content:center">06 / Conversación abierta</p>
   <h2 class="h-xl rv">Hablemos de cómo<br><span class="grad">hacerlo realidad.</span></h2>
   <p class="lead rv" style="max-width:38ch;margin:0 auto 36px;color:#cfd1cc">30–40 minutos para revisar ejemplos, entender vuestro modelo y definir un piloto.</p>
-  <a class="btn magnetic rv" style="padding:17px 28px;font-size:16px" href="mailto:mail@erejotta.tech?subject=MatchOwner%20x%20ERE%20JOTA">Concertar reunión <span class="arr">↗</span></a>
+  <div class="cta-row rv">
+    <a class="btn magnetic" style="padding:17px 28px;font-size:16px" href="https://www.linkedin.com/in/rjyarik" target="_blank" rel="noopener">Concertar reunión <span class="arr">↗</span></a>
+    <a class="btn ghost magnetic chat tg" href="https://t.me/soy_yaroslav?text=Buenos%20d%C3%ADas%2C%20le%20escribo%20en%20relaci%C3%B3n%20con%20la%20conexi%C3%B3n%20entre%20MatchOwner%20y%20ERE%20JOTA.%20Nos%20gustar%C3%ADa%20hablar%20sobre%20una%20posible%20colaboraci%C3%B3n..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6l-3.2 15c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.6z"/></svg>Telegram</a>
+    <a class="btn ghost magnetic chat wa" href="https://wa.me/34641959330?text=Buenos%20d%C3%ADas%2C%20le%20escribo%20en%20relaci%C3%B3n%20con%20la%20conexi%C3%B3n%20entre%20MatchOwner%20y%20ERE%20JOTA.%20Nos%20gustar%C3%ADa%20hablar%20sobre%20una%20posible%20colaboraci%C3%B3n..." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.3-.5-.4z"/></svg>WhatsApp</a>
+  </div>
   <div class="questions">
     <div class="q spot rv"><h3>Producto</h3><p>¿En qué fase estáis y qué calendario manejáis?</p></div>
     <div class="q spot rv"><h3>Monetización</h3><p>¿Suscripción, comisión y qué servicios adicionales tenéis previstos?</p></div>
@@ -622,10 +632,11 @@ footer a:hover{color:var(--acc)}
 </main>
 
 <footer>
-  <b>ERE JOTA / Yaroslav Raspopov · CEO</b>
-  <a href="mailto:mail@erejotta.tech">mail@erejotta.tech</a>
-  <a href="tel:+34641959330">+34 641 959 330</a>
-  <a href="https://erejotta.tech">erejotta.tech ↗</a>
+  <b>ERE JOTA / Yaroslav Raspopov</b>
+  <a href="https://www.linkedin.com/in/rjyarik" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a href="https://t.me/soy_yaroslav?text=Buenos%20d%C3%ADas%2C%20le%20escribo%20en%20relaci%C3%B3n%20con%20la%20conexi%C3%B3n%20entre%20MatchOwner%20y%20ERE%20JOTA.%20Nos%20gustar%C3%ADa%20hablar%20sobre%20una%20posible%20colaboraci%C3%B3n..." target="_blank" rel="noopener">Telegram ↗</a>
+  <a href="https://wa.me/34641959330?text=Buenos%20d%C3%ADas%2C%20le%20escribo%20en%20relaci%C3%B3n%20con%20la%20conexi%C3%B3n%20entre%20MatchOwner%20y%20ERE%20JOTA.%20Nos%20gustar%C3%ADa%20hablar%20sobre%20una%20posible%20colaboraci%C3%B3n..." target="_blank" rel="noopener">WhatsApp ↗</a>
+  <a href="https://erejotta.tech" target="_blank" rel="noopener">erejotta.tech ↗</a>
 </footer>
 <p class="fine">Propuesta independiente, no acuerdo cerrado. Referencia de producto: <a href="https://www.matchowner.com/">matchowner.com</a>. Visualizaciones IA de carácter ilustrativo.</p>
 
@@ -686,15 +697,17 @@ if(fine&&!reduced){
 /* sound toggles */
 const icoOff='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
 const icoOn='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
-$$('.sound').forEach(b=>{
-  const v=document.getElementById(b.dataset.for);b.innerHTML=icoOff;
-  b.addEventListener('click',e=>{e.stopPropagation();
+function bindSound(b,getV,before){
+  b.innerHTML=icoOff;
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+    const v=getV();before&&before();
     const on=v.muted;$$('video').forEach(o=>{if(o!==v){o.muted=true}});
     $$('.sound').forEach(x=>{x.innerHTML=icoOff;x.setAttribute('aria-label','Activar sonido')});
     v.muted=!on;if(on){v.play().catch(()=>{});b.innerHTML=icoOn;b.setAttribute('aria-label','Silenciar')}
     if(on&&v.id==='caseVid'){$$('.pv').forEach(x=>x.pause())}
   });
-});
+}
+$$('.sound').forEach(b=>bindSound(b,()=>document.getElementById(b.dataset.for)));
 
 /* ---------- captions (shared) ---------- */
 const CAPS=[
@@ -732,7 +745,7 @@ const setCap=(el,i,instant)=>setCapObj(el,CAPS[i],'c'+i,instant);
 const conn=navigator.connection||{};
 const slowNet=!!(conn.saveData||/(^|-)2g|3g/.test(conn.effectiveType||''));
 const q4k=el=>!slowNet&&(el.getBoundingClientRect().width*(devicePixelRatio||1))>=820;
-const avSrc=k=>`/matchowner/media/avatar/${k}.mp4`;
+const avSrc=k=>`/matchowner/media/avatar/${k}.mp4?v=3`;
 const src=(k,el)=>`/matchowner/media/moments/${k}-${q4k(el)?'4k':'1080'}.mp4`;
 
 /* ---------- hero playlist with crossfade ---------- */
@@ -769,13 +782,15 @@ hv[0].addEventListener('loadeddata',()=>{try{ctx.drawImage(hv[0],0,0,amb.width,a
 /* ---------- moments strip ---------- */
 const track=$('#mtrack');
 MOM.forEach((m,i)=>{
-  const c=document.createElement('button');c.className='mcard spot';c.dataset.i=i;c.setAttribute('aria-label','Ver '+m.n+' a pantalla completa');
-  c.innerHTML=`<img loading="lazy" src="/matchowner/media/avatar/${m.k}.jpg" alt="${m.n}"><video muted loop playsinline preload="none"></video>
-   <div class="idx mono"><b>${String(i+1).padStart(2,'0')} · ${m.n}</b><b>Avatar IA</b></div>
+  const c=document.createElement('div');c.className='mcard spot';c.dataset.i=i;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Ver '+m.n+' a pantalla completa');
+  c.innerHTML=`<img loading="lazy" src="/matchowner/media/avatar/${m.k}.jpg?v=3" alt="${m.n}"><video muted loop playsinline preload="none"></video>
+   <button class="sound csound" aria-label="Activar sonido"></button>
    <div class="gl${m.p==='b'?' pb':''}"><div class="swap"><div class="word">${m.w}</div><div class="sub">${m.s}</div></div></div>`;
   const v=$('video',c);
   const play=()=>{if(!v.src)v.src=avSrc(m.k);v.play().then(()=>c.classList.add('playing')).catch(()=>{})};
-  const stop=()=>{v.pause();c.classList.remove('playing')};
+  const stop=()=>{if(!v.muted)return;v.pause();c.classList.remove('playing')};
+  bindSound($('.csound',c),()=>v,()=>{if(!v.src)v.src=avSrc(m.k);c.classList.add('playing')});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}});
   if(fine){c.addEventListener('mouseenter',play);c.addEventListener('mouseleave',stop)}
   c.addEventListener('click',()=>{if(!dragMoved)openLb(i)});
   c._play=play;c._stop=stop;
@@ -798,13 +813,12 @@ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math
 addEventListener('pointerup',()=>{down=false;track.classList.remove('drag');setTimeout(()=>dragMoved=false,0)});
 
 /* ---------- lightbox ---------- */
-const lb=$('#lb'),lbV=$('#lbV'),glLb=$('#glLb'),lbQ=$('#lbQ');let li=0;
+const lb=$('#lb'),lbV=$('#lbV'),glLb=$('#glLb');let li=0;
 function lbSet(i){li=(i+MOM.length)%MOM.length;const m=MOM[li];
-  lbV.poster=`/matchowner/media/avatar/${m.k}.jpg`;lbV.src=avSrc(m.k);lbV.play().catch(()=>{});
-  lbQ.textContent='Avatar IA · '+String(li+1).padStart(2,'0')+' / '+String(MOM.length).padStart(2,'0');
+  lbV.poster=`/matchowner/media/avatar/${m.k}.jpg?v=3`;lbV.src=avSrc(m.k);lbV.play().catch(()=>{});
   glLb.classList.toggle('pb',m.p==='b');setCapObj(glLb,m,m.k)}
-function openLb(i){lb.classList.add('open');document.body.style.overflow='hidden';hv[hi].pause();requestAnimationFrame(()=>lbSet(i))}
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbV.pause()}
+function openLb(i){$$('.mcard video').forEach(x=>{x.muted=true;x.pause()});$$('.csound').forEach(x=>x.innerHTML=icoOff);lb.classList.add('open');document.body.style.overflow='hidden';hv[hi].pause();requestAnimationFrame(()=>lbSet(i))}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';lbV.pause();lbV.muted=true}
 $('#lbX').onclick=closeLb;$('#lbP').onclick=()=>lbSet(li-1);$('#lbN').onclick=()=>lbSet(li+1);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')lbSet(li+1);if(e.key==='ArrowLeft')lbSet(li-1)});
