@@ -34,3 +34,4 @@
 - Typography: Playfair Display (`--font-display`, `headline`/`font-display` utilities, base h1–h3) for the "Ere Jota" wordmark and all headings; General Sans for UI/body; Boska italic only for format words — matches the brand wordmark.
 - Heavy Drive videos play from web-optimised CDN copies mapped in `src/content/drive-web.ts` (by Drive id); raw 4K originals stalled and showed a blurry poster.
 - Private HeyGen proposal lives at `/heygen` (`src/routes/heygen.ts` serving raw HTML from `src/lib/heygen/{en,es}.html`), gated by server-checked password `HEYGEN_PAGE_PASSWORD` and an HMAC cookie — content never ships to the public site bundle.
+- Personal link-in-bio page of Yaroslav lives at `/rj` (`src/routes/rj.ts` serving raw HTML from `src/lib/rj/page.html`); `src/server.ts` serves it at the root of the `rj.*` subdomain (rj.erre-jota.com) — keeps it a single self-contained file outside the site bundle.

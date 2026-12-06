@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HeygenRouteImport } from './routes/heygen'
+import { Route as RjRouteImport } from './routes/rj'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCompaniesRouteImport } from './routes/admin.companies'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
@@ -89,6 +90,11 @@ const IndexRoute = IndexRouteImport.update({
 const HeygenRoute = HeygenRouteImport.update({
   id: '/heygen',
   path: '/heygen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RjRoute = RjRouteImport.update({
+  id: '/rj',
+  path: '/rj',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -441,6 +447,7 @@ const ApiPublicDriveMediaIdRoute = ApiPublicDriveMediaIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -514,6 +521,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -588,6 +596,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
@@ -663,6 +672,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/heygen'
+    | '/rj'
     | '/admin/companies'
     | '/admin/leads'
     | '/admin/login'
@@ -736,6 +746,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/heygen'
+    | '/rj'
     | '/admin/companies'
     | '/admin/leads'
     | '/admin/login'
@@ -809,6 +820,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/heygen'
+    | '/rj'
     | '/admin/companies'
     | '/admin/leads'
     | '/admin/login'
@@ -883,6 +895,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HeygenRoute: typeof HeygenRoute
+  RjRoute: typeof RjRoute
   AdminCompaniesRoute: typeof AdminCompaniesRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLoginRoute: typeof AdminLoginRoute
@@ -968,6 +981,13 @@ declare module '@tanstack/react-router' {
       path: '/heygen'
       fullPath: '/heygen'
       preLoaderRoute: typeof HeygenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rj': {
+      id: '/rj'
+      path: '/rj'
+      fullPath: '/rj'
+      preLoaderRoute: typeof RjRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -1459,6 +1479,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HeygenRoute: HeygenRoute,
+  RjRoute: RjRoute,
   AdminCompaniesRoute: AdminCompaniesRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLoginRoute: AdminLoginRoute,
