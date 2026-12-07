@@ -39,7 +39,7 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 .top div{max-width:980px;margin:0 auto;padding:8px max(4vw,16px);display:flex;gap:8px;align-items:center}
 .top b{font-weight:800;font-stretch:112%;font-size:17px;margin-right:auto;white-space:nowrap}
 .top select{min-height:40px;padding:4px 8px;max-width:58vw}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600}
 .tabs a svg{width:22px;height:22px}.tabs a[aria-current=page]{color:var(--red)}
 @media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:55px;bottom:auto;max-width:980px;margin:0 auto;display:flex;gap:4px;border:0;padding:0 max(4vw,16px)}.tabs a{flex-direction:row;font-size:15px;min-height:46px;padding:0 12px;gap:6px}.tabs a[aria-current=page]{box-shadow:inset 0 -3px var(--red)}}
@@ -47,10 +47,9 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 <header class="top"><div><b>OffStage · бар</b><select id="per" aria-label="Период"></select></div></header>
 <nav class="tabs" aria-label="Разделы">
   <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Обзор</a>
-  <a href="#items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Позиции</a>
+  <a href="#items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg>Напитки</a>
   <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Меню</a>
-  <a href="#cocktails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg>Коктейли</a>
-  <a href="#reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Отчёты</a>
+  <a href="#reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Загрузить</a>
 </nav>
 
 <main>
@@ -80,7 +79,13 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 </style>
 <section class="view" id="items">
   <div class="tools"><div class="seg" id="flt" role="group" aria-label="Фильтр" style="flex:1 1 100%"></div><input id="q" type="search" placeholder="Поиск" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="rest">Остаток</option><option value="qty">Продано</option><option value="gross">Выручка</option><option value="unit">С порции</option></select></div>
-  <p class="small" style="margin:0 0 4px">Справа — остаток после НДС и себестоимости. Нажмите на позицию, чтобы вписать свою себестоимость порции.</p>
+  <div id="ckbox" hidden>
+    <select id="ck" aria-label="Коктейль" style="width:100%"></select>
+    <div class="res" id="res"></div>
+    <details><summary>Состав и граммовка</summary><div id="rec"></div><button id="addIng" style="margin:10px 0 12px">+ ингредиент</button></details>
+    <details style="margin-bottom:14px"><summary>Закупочные цены ингредиентов</summary><p class="small" style="margin:0 0 6px">Без НДС. Стоят ориентировочные — замените на свои из накладных.</p><div class="ig small"><span>Ингредиент</span><span style="text-align:right">Цена, €</span><span style="text-align:right">Объём</span></div><div id="ing"></div></details>
+  </div>
+  <p class="small" style="margin:0 0 4px" id="ihint">Справа — сколько остаётся после НДС и себестоимости. Нажмите на напиток, чтобы вписать свою себестоимость.</p>
   <div id="ilist"></div>
   <button id="more" style="width:100%;margin-top:10px"></button>
   <details class="set"><summary>НДС и себестоимость по категориям</summary><div id="setf"></div></details>
@@ -103,20 +108,13 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;
 .ri{display:grid;grid-template-columns:minmax(0,1fr) 5em auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.ri select{min-height:40px;padding:4px 6px;font-size:14px}.ri input{min-height:40px;text-align:right;padding:4px 6px}.ri button{min-height:40px;padding:0 10px}
 .ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck[aria-current=true] .cn{color:var(--red)}.ck .cn{font-weight:600}.ck span{font-size:13px;color:var(--mute)}
 .ig{display:grid;grid-template-columns:minmax(0,1fr) 5em 5em;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.ig input{min-height:40px;text-align:right;padding:4px 6px}</style>
-<section class="view" id="cocktails">
-  <select id="ck" aria-label="Коктейль" style="width:100%"></select>
-  <div class="res" id="res"></div>
-  <details><summary>Состав и граммовка</summary><div id="rec"></div><button id="addIng" style="margin:10px 0 12px">+ ингредиент</button></details>
-  <details><summary>Закупочные цены ингредиентов</summary><p class="small" style="margin:0 0 6px">Без НДС. Стоят ориентировочные — замените на свои из накладных.</p><div class="ig small"><span>Ингредиент</span><span style="text-align:right">Цена, €</span><span style="text-align:right">Объём</span></div><div id="ing"></div></details>
-  <h2>Все коктейли</h2>
-  <div id="cklist"></div>
-</section>
+
 
 <style>.drop{border:2px dashed var(--line);padding:22px 14px;text-align:center;border-radius:12px}.drop.on{border-color:var(--red);background:var(--soft)}
 .pend{display:grid;gap:8px;margin:12px 0}.pend>div{display:grid;gap:8px;background:var(--soft);padding:12px;border-radius:8px}.pend .a{display:flex;gap:8px;flex-wrap:wrap}.pend input{flex:1 1 150px}
 .rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rp span{font-size:13px;color:var(--mute)}</style>
 <section class="view" id="reports">
-  <div class="drop" id="drop"><input id="file" type="file" accept=".xlsx,.xls" multiple hidden><button class="pri" data-up style="width:100%;max-width:340px">+ Загрузить отчёт за месяц</button><p class="small" style="margin:8px 0 0">Отчёт «Товары» из кассы, .xlsx. Месяц определится по названию файла.</p></div>
+  <div class="drop" id="drop"><input id="file" type="file" accept=".xlsx,.xls" multiple hidden><button class="pri" data-up style="width:100%;max-width:340px">+ Загрузить отчёт за месяц</button><p class="small" style="margin:8px 0 0">Отчёт «Товары» из кассы, .xlsx. Назовите файл месяцем — «декабрь.xlsx» — и он добавится сам.</p></div>
   <div class="pend" id="pend"></div>
   <p class="small" id="msg" role="status"></p>
   <h2>Загруженные месяцы</h2>
@@ -204,6 +202,7 @@ function renderOverview(a){
  <h2>Категории</h2>${cs.map(([k,c])=>`<div class="row"><div class="l">${esc(k)}</div><div class="bar"><i style="width:${c.gross/cm*100}%;flex:none;background:var(${c.alc?"--alc":"--na"})"></i></div><div class="v num">${eur(c.gross)}<br><span class="pos">${eur(c.rest/c.qty,2)}/шт</span></div></div>`).join("")}
  <details style="margin-top:18px"><summary>Из чего складывается</summary><div class="small" style="font-size:15px;color:var(--ink);padding-bottom:10px">Валовая выручка ${eur(a.gross)} − скидки ${eur(a.gross-a.rev)} − НДС ${eur(a.vat)} − себестоимость ${eur(a.costT)} = <b class="pos">${eur(a.rest)}</b>.<br>Доля алкоголя в выручке — ${pct(a.alc.gross/a.gross)}. Себестоимость — оценка, пока не вписаны закупочные цены.</div></details>`}
 function renderItems(a){
+ $("ckbox").hidden=st.flt!=="Коктейли";$("ihint").textContent=st.flt==="Коктейли"?"Выберите коктейль сверху — себестоимость считается по рецептуре.":"Справа — сколько остаётся после НДС и себестоимости. Нажмите на напиток, чтобы вписать свою себестоимость.";
  $("flt").innerHTML=[["all","Все"],["alc","Алкоголь"],["na","Б/а"],["Коктейли","Коктейли"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${st.flt===k}">${l}</button>`).join("");
  $("sort").value=st.sort;const q=$("q").value.trim().toLowerCase();
  let L=Object.values(a.items).filter(i=>i.qty&&(st.flt==="all"||(st.flt==="alc"&&i.alc)||(st.flt==="na"&&!i.alc)||i.cat===st.flt)&&(!q||i.key.toLowerCase().includes(q)));
@@ -235,27 +234,31 @@ function renderCk(){
  $("rec").innerHTML=R.length?R.map(([id,amt],i)=>{const I=st.ing[id];return`<div class="ri"><select data-ri="${i}" aria-label="Ингредиент">${opts(id)}</select><input data-ra="${i}" type="number" inputmode="decimal" min="0" step="any" value="${amt}" aria-label="Количество, ${I?I[3]:""}"><span class="num">${eur(I?I[1]/I[2]*amt:0,2)}</span><button data-rd="${i}" aria-label="Удалить">×</button></div>`}).join(""):`<p class="neg" style="margin:4px 0">Состав не заведён — добавьте ингредиенты.</p>`;
  const c=recCost(st.ck),{q,price}=ckStat(st.ck),net=price!=null?price/V():null,m=net!=null&&c!=null?net-c:null;
  $("res").innerHTML=`<span class="small">Себестоимость порции</span><div class="big">${c!=null?eur(c,2):"—"}</div><div class="g"><div><b>${eur(price,2)}</b><span>цена в меню</span></div><div><b class="${net&&c/net>.25?"neg":""}">${pct(net&&c!=null?c/net:null)}</b><span>себест. от цены без НДС</span></div><div><b class="pos">${eur(m,2)}</b><span>остаток с порции</span></div><div><b class="pos">${m!=null?eur(m*q):"—"}</b><span>остаток · ${n0(q)} шт</span></div></div>`;
- const rows=names.map(n=>{const c=recCost(n),{q,price}=ckStat(n),net=price!=null?price/V():null;return{n,c,q,price,m:net!=null&&c!=null?net-c:null,f:net&&c!=null?c/net:null}}).sort((x,y)=>y.q-x.q);
- $("cklist").innerHTML=rows.map(r=>`<div class="ck" data-ck="${esc(r.n)}" aria-current="${r.n===st.ck}" role="button" tabindex="0"><span class="cn">${esc(r.n)}</span><b class="num pos">${r.m!=null?eur(r.m,2)+"/шт":"нет состава"}</b><span>${n0(r.q)} шт · ${eur(r.price,2)}</span><span class="num ${r.f>.25?"neg":""}">${r.f!=null?"себест. "+pct(r.f):""}</span></div>`).join("");
+
+
  $("ing").innerHTML=Object.entries(st.ing).map(([k,[nm,p,v,u]])=>`<div class="ig"><span>${esc(nm)}</span><input data-ik="${k}" data-f="1" type="number" inputmode="decimal" step="any" min="0" value="${p}" aria-label="Цена ${esc(nm)}"><input data-ik="${k}" data-f="2" type="number" inputmode="decimal" step="any" min="0" value="${v}" aria-label="Объём, ${u}"></div>`).join("")}
 function renderReports(){st.reports.sort((a,b)=>a.month<b.month?1:-1);
  $("rlist").innerHTML=st.reports.map(r=>{const q=r.rows.reduce((s,x)=>s+x[2],0),g=r.rows.reduce((s,x)=>s+x[3],0);return`<div class="rp"><b>${esc(mName(r.month))}</b><button data-del="${esc(r.month)}">Удалить</button><span>${n0(q)} шт · ${eur(g)}</span><span class="small">${esc(r.file)}</span></div>`}).join("")||`<p class="small">Пока ничего не загружено.</p>`}
 function renderAll(){renderPer();const a=agg(current());renderOverview(a);renderItems(a);renderMenu(a);renderCk();renderReports();save()}
 
-const VIEWS=["overview","items","menu","cocktails","reports"];
+const VIEWS=["overview","items","menu","reports"];if(location.hash==="#cocktails"){st.flt="Коктейли";location.hash="items"}
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"overview";for(const id of VIEWS)$(id).classList.toggle("on",id===v);document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+v?"page":"false"));scrollTo(0,0)}
 addEventListener("hashchange",route);
 
 const MRX=[[/(январ|enero)/,1],[/(феврал|febrero)/,2],[/(март|marzo)/,3],[/(апрел|abril)/,4],[/(ма[йя]|mayo)/,5],[/(июн|junio)/,6],[/(июл|julio)/,7],[/(август|agosto)/,8],[/(сентябр|septiembre)/,9],[/(октябр|octubre)/,10],[/(ноябр|noviembre)/,11],[/(декабр|diciembre)/,12]];
-function guessMonth(name){const n=name.toLowerCase(),now=new Date();let m=null;for(const[r,v]of MRX)if(r.test(n)){m=v;break}
- let y=now.getFullYear();if(m==null){m=now.getMonth();if(m===0){m=12;y--}}else if(m>now.getMonth()+1)y--;return y+"-"+String(m).padStart(2,"0")}
+function guessMonth(name){const n=name.toLowerCase(),now=new Date();let m=null,sure=true;for(const[r,v]of MRX)if(r.test(n)){m=v;break}
+ let y=now.getFullYear();if(m==null){sure=false;m=now.getMonth();if(m===0){m=12;y--}}else if(m>now.getMonth()+1)y--;return[y+"-"+String(m).padStart(2,"0"),sure]}
 async function parse(f){const wb=XLSX.read(await f.arrayBuffer());const A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:null});
  const h=A.findIndex(r=>r.some(c=>String(c??"").trim()==="Товар"));if(h<0)throw new Error("no header");const H=A[h].map(c=>String(c??"").trim()),ix=n=>H.indexOf(n);
  const P=v=>{if(v==null)return 0;const x=parseFloat(String(v).replace(/\s/g,"").replace(/[^\d.,-]/g,"").replace(",","."));return isFinite(x)?x:0};
  const rows=A.slice(h+1).filter(r=>r[ix("Товар")]).map(r=>[String(r[ix("Товар")]),String(r[ix("Модификатор")]??""),P(r[ix("Кол-во")]),P(r[ix("Валовый оборот")]),P(r[ix("Скидка")]),P(r[ix("Выручка")])]);
  if(!rows.length)throw new Error("empty");return rows}
 async function addFiles(files){location.hash="reports";if(!window.XLSX){$("msg").textContent="Не загрузилась библиотека чтения Excel — проверьте интернет и обновите страницу.";return}
- for(const f of files){try{pend.push({file:f.name,month:guessMonth(f.name),rows:await parse(f)})}catch(e){$("msg").textContent=`«${f.name}» не похож на отчёт «Товары»: нужны колонки Товар, Кол-во, Валовый оборот, Выручка.`}}renderPend()}
+ const done=[];for(const f of files){try{const[month,sure]=guessMonth(f.name),rows=await parse(f);
+  if(sure&&!st.reports.some(r=>r.month===month)){await commit({month,file:f.name,rows});done.push(mName(month))}else pend.push({file:f.name,month,rows})}
+  catch(e){$("msg").textContent=e&&e.message==="save"?"Не удалось сохранить отчёт — попробуйте ещё раз.":`«${f.name}» не похож на отчёт «Товары» из кассы.`}}
+ renderPend();if(done.length){$("msg").textContent=`Готово: ${done.join(", ")}. Смотрите «Обзор».`;renderAll()}}
+async function commit(rep){if(online)await api("PUT",{key:"report:"+rep.month,value:rep}).catch(()=>{throw new Error("save")});st.reports=st.reports.filter(r=>r.month!==rep.month);st.reports.push(rep);st.sel="__all"}
 function renderPend(){$("pend").innerHTML=pend.map((p,i)=>`<div><b>${esc(p.file)}</b><span class="small">${p.rows.length} позиций${st.reports.some(r=>r.month===p.month)?` · <span class="neg">заменит ${esc(mName(p.month))}</span>`:""}</span><div class="a"><input type="month" data-pm="${i}" value="${p.month}" aria-label="Месяц отчёта"><button class="pri" data-pa="${i}">Добавить</button><button data-px="${i}">Отмена</button></div></div>`).join("")}
 $("file").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
 const drop=$("drop");["dragover","dragenter"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));drop.addEventListener("drop",e=>addFiles([...e.dataTransfer.files]));
