@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HeygenRouteImport } from './routes/heygen'
+import { Route as OffstageRouteImport } from './routes/offstage'
 import { Route as RjRouteImport } from './routes/rj'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCompaniesRouteImport } from './routes/admin.companies'
@@ -76,6 +77,7 @@ import { Route as RuKontaktyRouteImport } from './routes/ru.kontakty'
 import { Route as RuPravovayaInformaciyaRouteImport } from './routes/ru.pravovaya-informaciya'
 import { Route as RuUsloviyaRouteImport } from './routes/ru.usloviya'
 import { Route as RuVoprosyRouteImport } from './routes/ru.voprosy'
+import { Route as ApiOffstageDataRouteImport } from './routes/api/offstage/data'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicDriveRouteImport } from './routes/api/public/drive'
 import { Route as ApiPublicSubmitLeadRouteImport } from './routes/api/public/submit-lead'
@@ -90,6 +92,11 @@ const IndexRoute = IndexRouteImport.update({
 const HeygenRoute = HeygenRouteImport.update({
   id: '/heygen',
   path: '/heygen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffstageRoute = OffstageRouteImport.update({
+  id: '/offstage',
+  path: '/offstage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RjRoute = RjRouteImport.update({
@@ -418,6 +425,11 @@ const RuVoprosyRoute = RuVoprosyRouteImport.update({
   path: '/ru/voprosy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOffstageDataRoute = ApiOffstageDataRouteImport.update({
+  id: '/api/offstage/data',
+  path: '/api/offstage/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicChatRoute = ApiPublicChatRouteImport.update({
   id: '/api/public/chat',
   path: '/api/public/chat',
@@ -447,6 +459,7 @@ const ApiPublicDriveMediaIdRoute = ApiPublicDriveMediaIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/offstage': typeof OffstageRoute
   '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -512,6 +525,7 @@ export interface FileRoutesByFullPath {
   '/fr/': typeof FrIndexRoute
   '/it/': typeof ItIndexRoute
   '/ru/': typeof RuIndexRoute
+  '/api/offstage/data': typeof ApiOffstageDataRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/drive': typeof ApiPublicDriveRoute
   '/api/public/submit-lead': typeof ApiPublicSubmitLeadRoute
@@ -521,6 +535,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/offstage': typeof OffstageRoute
   '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -586,6 +601,7 @@ export interface FileRoutesByTo {
   '/fr': typeof FrIndexRoute
   '/it': typeof ItIndexRoute
   '/ru': typeof RuIndexRoute
+  '/api/offstage/data': typeof ApiOffstageDataRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/drive': typeof ApiPublicDriveRoute
   '/api/public/submit-lead': typeof ApiPublicSubmitLeadRoute
@@ -596,6 +612,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/heygen': typeof HeygenRoute
+  '/offstage': typeof OffstageRoute
   '/rj': typeof RjRoute
   '/admin/companies': typeof AdminCompaniesRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -661,6 +678,7 @@ export interface FileRoutesById {
   '/fr/': typeof FrIndexRoute
   '/it/': typeof ItIndexRoute
   '/ru/': typeof RuIndexRoute
+  '/api/offstage/data': typeof ApiOffstageDataRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/drive': typeof ApiPublicDriveRoute
   '/api/public/submit-lead': typeof ApiPublicSubmitLeadRoute
@@ -672,6 +690,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/heygen'
+    | '/offstage'
     | '/rj'
     | '/admin/companies'
     | '/admin/leads'
@@ -737,6 +756,7 @@ export interface FileRouteTypes {
     | '/fr/'
     | '/it/'
     | '/ru/'
+    | '/api/offstage/data'
     | '/api/public/chat'
     | '/api/public/drive'
     | '/api/public/submit-lead'
@@ -746,6 +766,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/heygen'
+    | '/offstage'
     | '/rj'
     | '/admin/companies'
     | '/admin/leads'
@@ -811,6 +832,7 @@ export interface FileRouteTypes {
     | '/fr'
     | '/it'
     | '/ru'
+    | '/api/offstage/data'
     | '/api/public/chat'
     | '/api/public/drive'
     | '/api/public/submit-lead'
@@ -820,6 +842,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/heygen'
+    | '/offstage'
     | '/rj'
     | '/admin/companies'
     | '/admin/leads'
@@ -885,6 +908,7 @@ export interface FileRouteTypes {
     | '/fr/'
     | '/it/'
     | '/ru/'
+    | '/api/offstage/data'
     | '/api/public/chat'
     | '/api/public/drive'
     | '/api/public/submit-lead'
@@ -895,6 +919,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HeygenRoute: typeof HeygenRoute
+  OffstageRoute: typeof OffstageRoute
   RjRoute: typeof RjRoute
   AdminCompaniesRoute: typeof AdminCompaniesRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
@@ -960,6 +985,7 @@ export interface RootRouteChildren {
   FrIndexRoute: typeof FrIndexRoute
   ItIndexRoute: typeof ItIndexRoute
   RuIndexRoute: typeof RuIndexRoute
+  ApiOffstageDataRoute: typeof ApiOffstageDataRoute
   ApiPublicChatRoute: typeof ApiPublicChatRoute
   ApiPublicDriveRoute: typeof ApiPublicDriveRoute
   ApiPublicSubmitLeadRoute: typeof ApiPublicSubmitLeadRoute
@@ -981,6 +1007,13 @@ declare module '@tanstack/react-router' {
       path: '/heygen'
       fullPath: '/heygen'
       preLoaderRoute: typeof HeygenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offstage': {
+      id: '/offstage'
+      path: '/offstage'
+      fullPath: '/offstage'
+      preLoaderRoute: typeof OffstageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rj': {
@@ -1438,6 +1471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuVoprosyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/offstage/data': {
+      id: '/api/offstage/data'
+      path: '/api/offstage/data'
+      fullPath: '/api/offstage/data'
+      preLoaderRoute: typeof ApiOffstageDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/chat': {
       id: '/api/public/chat'
       path: '/api/public/chat'
@@ -1479,6 +1519,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HeygenRoute: HeygenRoute,
+  OffstageRoute: OffstageRoute,
   RjRoute: RjRoute,
   AdminCompaniesRoute: AdminCompaniesRoute,
   AdminLeadsRoute: AdminLeadsRoute,
@@ -1544,6 +1585,7 @@ const rootRouteChildren: RootRouteChildren = {
   FrIndexRoute: FrIndexRoute,
   ItIndexRoute: ItIndexRoute,
   RuIndexRoute: RuIndexRoute,
+  ApiOffstageDataRoute: ApiOffstageDataRoute,
   ApiPublicChatRoute: ApiPublicChatRoute,
   ApiPublicDriveRoute: ApiPublicDriveRoute,
   ApiPublicSubmitLeadRoute: ApiPublicSubmitLeadRoute,

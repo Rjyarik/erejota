@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e4002b">
+<title>OffStage · бар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: рабочий инструмент управляющего на телефоне — одна вкладка, один вопрос, крупные цифры.
+   IDEA: табло-расписание: строгий левый край, большие цифры, красная линейка.
+   PICTURE: остаток после НДС и себестоимости крупно + полосы по месяцам и категориям.
+   COLOUR and TYPE: белый, чёрный, сигнальный красный; серии синий/оранжевый; Archivo.
+   LAYOUT: вкладки снизу на телефоне, сверху на компьютере; списки вместо широких таблиц. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#666,#9c9c9c);--line:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f4f4f4,#181818);--red:#e4002b;--good:light-dark(#0a7d32,#3cc46a);--alc:light-dark(#257de0,#338ced);--na:light-dark(#f47230,#e76624)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+main{max-width:980px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,6vw,40px)}h2{font-size:22px;margin:28px 0 10px}h3{font-size:18px}
+.small{font-size:13px;color:var(--mute)}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{color:var(--good)}.neg{color:var(--red)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px}
+button{cursor:pointer}.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;border-right:1px solid var(--line);padding:6px 8px}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;list-style:none}summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mute)}details[open]>summary::after{content:"–"}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-top:6px solid var(--red);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top div{max-width:980px;margin:0 auto;padding:8px max(4vw,16px);display:flex;gap:8px;align-items:center}
+.top b{font-weight:800;font-stretch:112%;font-size:17px;margin-right:auto;white-space:nowrap}
+.top select{min-height:40px;padding:4px 8px;max-width:58vw}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:11.5px;font-weight:600}
+.tabs a svg{width:22px;height:22px}.tabs a[aria-current=page]{color:var(--red)}
+@media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:55px;bottom:auto;max-width:980px;margin:0 auto;display:flex;gap:4px;border:0;padding:0 max(4vw,16px)}.tabs a{flex-direction:row;font-size:15px;min-height:46px;padding:0 12px;gap:6px}.tabs a[aria-current=page]{box-shadow:inset 0 -3px var(--red)}}
+</style>
+<header class="top"><div><b>OffStage · бар</b><select id="per" aria-label="Период"></select></div></header>
+<nav class="tabs" aria-label="Разделы">
+  <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Обзор</a>
+  <a href="#items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Позиции</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Меню</a>
+  <a href="#cocktails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg>Коктейли</a>
+  <a href="#reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></svg>Отчёты</a>
+</nav>
+
+<main>
+<style>
+.hero{margin:6px 0 4px}.hero .big{font-size:clamp(44px,13vw,72px);font-weight:800;font-stretch:112%;line-height:1;color:var(--good)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0;border-top:3px solid var(--ink);padding-top:10px}
+.kp b{display:block;font-size:clamp(19px,5vw,28px);font-weight:800;font-stretch:112%;white-space:nowrap}.kp span{font-size:12.5px;color:var(--mute)}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.sp>div{background:var(--soft);padding:12px;border-left:5px solid}
+.sp h3{font-size:15px;margin-bottom:4px}.sp p{margin:0;font-size:14px;display:flex;justify-content:space-between;gap:6px}.sp p b{font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 5.4em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .l{font-size:14px;line-height:1.2}.bar{display:flex;gap:2px;height:20px}.bar i{min-width:2px}.bar i:last-child{border-radius:0 4px 4px 0}
+.row .v{text-align:right;font-size:13.5px;line-height:1.25}
+.leg{display:flex;gap:14px;font-size:13px;margin-top:8px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+</style>
+<section class="view" id="overview">
+  <div class="seg" id="grp" role="group" aria-label="Разбивка" style="margin-bottom:16px"></div>
+  <div id="ov"></div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}.tools input[type=search]{flex:1 1 140px}
+.it{border-bottom:1px solid var(--line)}.it summary{min-height:0;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:400}.it summary::after{display:none}
+.it .n{font-weight:600;line-height:1.25}.it .r{text-align:right;font-weight:700}.it .s{font-size:13px;color:var(--mute)}.it .u{text-align:right;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.ed{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 0 12px;font-size:14px}.ed input{width:6.5em;text-align:right}
+.set{background:var(--soft);padding:0 14px;border:0;margin:4px 0 12px;border-radius:8px}.set label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:15px}.set input{width:5.5em;text-align:right;min-height:40px}
+</style>
+<section class="view" id="items">
+  <div class="tools"><div class="seg" id="flt" role="group" aria-label="Фильтр" style="flex:1 1 100%"></div><input id="q" type="search" placeholder="Поиск" aria-label="Поиск"><select id="sort" aria-label="Сортировка"><option value="rest">Остаток</option><option value="qty">Продано</option><option value="gross">Выручка</option><option value="unit">С порции</option></select></div>
+  <p class="small" style="margin:0 0 4px">Справа — остаток после НДС и себестоимости. Нажмите на позицию, чтобы вписать свою себестоимость порции.</p>
+  <div id="ilist"></div>
+  <button id="more" style="width:100%;margin-top:10px"></button>
+  <details class="set"><summary>НДС и себестоимость по категориям</summary><div id="setf"></div></details>
+</section>
+
+<style>.rm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--line)}.rm b{font-weight:600}.rm span{font-size:13px;color:var(--mute)}
+.card{border-top:3px solid var(--ink);padding:10px 0 6px}.card p{margin:4px 0 0;font-size:15px}.card .why{font-size:13px;color:var(--mute)}</style>
+<section class="view" id="menu">
+  <div class="seg" id="mtab" role="group" aria-label="Список" style="margin-bottom:12px"><button data-m="rm">Убрать</button><button data-m="add">Добавить</button></div>
+  <div id="mrm">
+    <div class="tools" style="align-items:center"><span class="small">Алкоголь, который продаётся меньше</span><select id="thr" aria-label="Порог"><option value="1">1 шт</option><option value="2">2 шт</option><option value="3">3 шт</option><option value="5">5 шт</option></select><span class="small">в месяц</span></div>
+    <div id="rml"></div><p class="small" id="rmsum"></p>
+    <details><summary>Не трогать, хотя продаются мало</summary><div id="keep" style="font-size:15px;padding-bottom:10px"></div></details>
+  </div>
+  <div id="madd"></div>
+</section>
+
+<style>.res{background:var(--soft);padding:14px;border-top:3px solid var(--ink);margin:10px 0}.res .big{font-size:44px;font-weight:800;font-stretch:112%;line-height:1}
+.res .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.res .g b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.res .g span{font-size:12.5px;color:var(--mute)}
+.ri{display:grid;grid-template-columns:minmax(0,1fr) 5em auto auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.ri select{min-height:40px;padding:4px 6px;font-size:14px}.ri input{min-height:40px;text-align:right;padding:4px 6px}.ri button{min-height:40px;padding:0 10px}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck[aria-current=true] .cn{color:var(--red)}.ck .cn{font-weight:600}.ck span{font-size:13px;color:var(--mute)}
+.ig{display:grid;grid-template-columns:minmax(0,1fr) 5em 5em;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.ig input{min-height:40px;text-align:right;padding:4px 6px}</style>
+<section class="view" id="cocktails">
+  <select id="ck" aria-label="Коктейль" style="width:100%"></select>
+  <div class="res" id="res"></div>
+  <details><summary>Состав и граммовка</summary><div id="rec"></div><button id="addIng" style="margin:10px 0 12px">+ ингредиент</button></details>
+  <details><summary>Закупочные цены ингредиентов</summary><p class="small" style="margin:0 0 6px">Без НДС. Стоят ориентировочные — замените на свои из накладных.</p><div class="ig small"><span>Ингредиент</span><span style="text-align:right">Цена, €</span><span style="text-align:right">Объём</span></div><div id="ing"></div></details>
+  <h2>Все коктейли</h2>
+  <div id="cklist"></div>
+</section>
+
+<style>.drop{border:2px dashed var(--line);padding:22px 14px;text-align:center;border-radius:12px}.drop.on{border-color:var(--red);background:var(--soft)}
+.pend{display:grid;gap:8px;margin:12px 0}.pend>div{display:grid;gap:8px;background:var(--soft);padding:12px;border-radius:8px}.pend .a{display:flex;gap:8px;flex-wrap:wrap}.pend input{flex:1 1 150px}
+.rp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rp span{font-size:13px;color:var(--mute)}</style>
+<section class="view" id="reports">
+  <div class="drop" id="drop"><input id="file" type="file" accept=".xlsx,.xls" multiple hidden><button class="pri" data-up style="width:100%;max-width:340px">+ Загрузить отчёт за месяц</button><p class="small" style="margin:8px 0 0">Отчёт «Товары» из кассы, .xlsx. Месяц определится по названию файла.</p></div>
+  <div class="pend" id="pend"></div>
+  <p class="small" id="msg" role="status"></p>
+  <h2>Загруженные месяцы</h2>
+  <div id="rlist"></div>
+  <p class="small" style="margin-top:14px">Отчёт за тот же месяц заменяет старый. Данные хранятся на сервере и видны всем, кто вошёл по паролю.</p>
+</section>
+</main>
+<div id="tip" style="display:none"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const API="/api/offstage/data";
+const RULES=[
+ ["Коктейли",1,/^(gin tonic|aperol|negroni|whiske?y sour|porn star|c[óo]ctel|old fashioned|bloody mary|pi[ñn]a colada|amaretto sour|clover club|margarita|espresso martini|sangria|mulled wine|mojito|cosmopolitan|daiquiri|moscow mule|agua de valencia|hugo|spritz)/],
+ ["Пиво 0%",0,/(0%|0,0|0\.0|sin alcohol)/],
+ ["Пиво",1,/^(amstel|paulaner|guinness|heineken|corona|[áa]guila|estrella|mahou|cerveza|cruzcampo|alhambra|turia)/],
+ ["Вино",1,/^(protos|ramon bilbao|jaume serra|vino|juan de juanes|marieta|marina alta|martinez la cuesta|cava|lustau|yzaguirre|prosecco|champagne|tinto|blanco|rosado)/],
+ ["Крепкое",1,/(nalivka|наливк|^shot|absolut|jameson|glenfiddich|whisk|jack daniels|j&b|chivas|havana|j[äa]germeister|frangelico|^gin |fireball|sheridans|baileys|^ron |^dyc|disaronno|black label|red label|hennessy|grey goose|espolon|olmeca|hortitsa|tanqueray|bacardi|campari|courvoisier|brugal|dewars|sambuca|malib|cointreau|crema de arroz|vodka|tequila|licor|cognac|brandy|bombay|hendrick|limoncello)/],
+ ["Кофе",0,/^(cappuccino|espresso|cortado|americano|caf[ée]|iced cafe|raf coff|flat white|cacao|coffe|vaso de leche|сироп|matcha)/],
+ ["Чай",0,/^t[eé] /],
+ ["Лимонады и соки",0,/^(limonada|zumo|kvas|smoothie|mocktail)/],
+ ["Вода и газировка",0,/^(agua|coca|coco-cola|fanta|aquarius|schweppes|sprite|t[óo]nica|red bull|7up|pepsi)/]];
+const cls=n=>{n=n.toLowerCase().trim();if(/^amstel (oro|radler)/.test(n))return["Пиво",1];for(const[c,a,r]of RULES)if(r.test(n))return[c,a];return["Прочее",0]};
+const CATP={"Пиво":35,"Пиво 0%":35,"Вино":30,"Крепкое":22,"Коктейли":22,"Кофе":15,"Чай":10,"Лимонады и соки":20,"Вода и газировка":35,"Прочее":30};
+const KEEP={"Campari":"нужен для Negroni","Cointreau":"нужен для Margarita","Disaronno":"нужен для Amaretto Sour","Yzaguirre Rojo":"вермут для Negroni","Mulled Wine":"сезонный напиток","Gin Beefeater 50 ml":"базовый джин для Gin Tonic"};
+const ADD=[
+ ["Линейка наливок","Наливка — самый продаваемый напиток бара. Добавить 2–3 вкуса (смородина, клюква, облепиха) и сет «3 наливки». Если в каком-то месяце провал — проверьте, была ли она в наличии.",["Cereza nalivka"]],
+ ["Ещё 2 джин-тоника","Gin Tonic растёт быстрее всех коктейлей. Добавить премиальный и фруктовый вариант по 10–12 €.",["Gin Tonic"]],
+ ["Сеты шотов для компаний","Сет 5–6 шотов (наливка, водка, Jägermeister) по фиксированной цене — поднимает чек компании одним заказом.",["Shot","Absolut"]],
+ ["Agua de Valencia кувшином","Местный фирменный коктейль на каве и апельсине, кувшин на компанию — высокий чек, понятен туристам. Из кувшинных напитков сейчас только сангрия.",["Sangria"]],
+ ["Spritz-линейка","К Aperol Spritz добавить Hugo или Limoncello Spritz — та же кава и содовая, новых закупок почти нет.",["Aperol Spritz"]],
+ ["Тёмное или крафтовое пиво","Спрос на «другое» пиво растёт — одна позиция местного крафта.",["Guinness"]]];
+const CK_DEF={"Gin Tonic":[["gin",50],["tonic",200],["garnish",1],["ice",1]],"Aperol Spritz":[["aperol",60],["cava",90],["soda",30],["garnish",1],["ice",1]],"Negroni":[["gin",30],["campari",30],["vermut",30],["garnish",1],["ice",1]],"Whiskey sour":[["bourbon",50],["lemon",25],["syrup",15],["egg",1],["ice",1]],"Porn Star":[["vvodka",45],["passoa",15],["passion",30],["lime",15],["syrup",10],["cava",60],["garnish",1],["ice",1]],"Old Fashioned":[["bourbon",60],["syrup",7.5],["bitters",2],["garnish",1],["ice",1]],"Bloody Mary":[["vodka",45],["tomato",120],["lemon",15],["spice",1],["ice",1]],"Pina Colada":[["rum",50],["coco",30],["pine",90],["garnish",1],["ice",1]],"Amaretto Sour":[["amaretto",50],["lemon",25],["syrup",10],["egg",1],["ice",1]],"Clover Club":[["gin",45],["rasp",15],["lemon",15],["egg",1],["ice",1]],"Margarita":[["tequila",50],["triple",20],["lime",25],["garnish",1],["ice",1]],"Espresso Martini":[["vodka",50],["kahlua",20],["espresso",1],["syrup",10],["ice",1]],"Sangria":[["wine",100],["oj",40],["soda",40],["brandy",10],["fruit",1],["ice",1]],"Mulled Wine":[["wine",150],["mulls",1]],"Cóctel avtor":[],"Cóctel avt":[],"Cóctel surprise":[]};
+const ING_DEF={gin:["Джин Beefeater 0,7 л",14,700,"мл"],tonic:["Тоник Schweppes 0,2 л",.55,200,"мл"],aperol:["Aperol 0,7 л",13,700,"мл"],cava:["Кава / просекко 0,75 л",5,750,"мл"],soda:["Содовая 0,2 л",.4,200,"мл"],campari:["Campari 0,7 л",14,700,"мл"],vermut:["Вермут красный 1 л",7,1000,"мл"],bourbon:["Бурбон 0,7 л",16,700,"мл"],lemon:["Лимонный фреш 1 л",3,1000,"мл"],lime:["Сок лайма фреш 1 л",4,1000,"мл"],syrup:["Сахарный сироп 1 л",1.5,1000,"мл"],egg:["Белок / аквафаба",.15,1,"шт"],vodka:["Водка Absolut 0,7 л",13,700,"мл"],tomato:["Томатный сок 1 л",1.5,1000,"мл"],spice:["Специи, соус, соль",.2,1,"шт"],rum:["Белый ром 0,7 л",13,700,"мл"],coco:["Кокосовые сливки 1 л",6,1000,"мл"],pine:["Ананасовый сок 1 л",1.5,1000,"мл"],amaretto:["Амаретто Disaronno 0,7 л",16,700,"мл"],rasp:["Малиновый сироп 0,7 л",7,700,"мл"],tequila:["Текила Olmeca 0,7 л",14,700,"мл"],triple:["Трипл-сек 0,7 л",10,700,"мл"],kahlua:["Кофейный ликёр 0,7 л",12,700,"мл"],espresso:["Порция эспрессо",.25,1,"шт"],vvodka:["Ванильная водка 0,7 л",14,700,"мл"],passoa:["Ликёр маракуйи 0,7 л",12,700,"мл"],passion:["Пюре маракуйи 1 л",10,1000,"мл"],wine:["Вино красное 0,75 л",3.5,750,"мл"],oj:["Апельсиновый сок 1 л",1.5,1000,"мл"],brandy:["Бренди 0,7 л",10,700,"мл"],bitters:["Биттер Angostura 0,2 л",12,200,"мл"],garnish:["Гарнир (долька, цедра, ягода)",.15,1,"шт"],ice:["Лёд на порцию",.1,1,"шт"],mulls:["Специи и сахар для глинтвейна",.4,1,"шт"],fruit:["Фрукты для сангрии",.3,1,"шт"]};
+const KEY="offstageUi.v1",cp=o=>JSON.parse(JSON.stringify(o));
+let st={reports:[],vat:21,catp:{...CATP},cost:{},ing:cp(ING_DEF),rec:cp(CK_DEF),grp:"month",sel:"__all",flt:"all",sort:"rest",thr:"2",ck:"Gin Tonic",mt:"rm"},online=false,tm=null,showAll=false,pend=[];
+const SETK=["vat","catp","cost","ing","rec"],UIK=["grp","sel","flt","sort","thr","ck","mt"];
+try{const u=JSON.parse(localStorage.getItem(KEY));if(u)for(const k of UIK)if(u[k]!=null)st[k]=u[k]}catch(e){}
+const $=id=>document.getElementById(id);
+const api=(method,body)=>fetch(API,{method,headers:{"Content-Type":"application/json"},credentials:"same-origin",body:body&&JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const save=()=>{try{const u={};for(const k of UIK)u[k]=st[k];localStorage.setItem(KEY,JSON.stringify(u))}catch(e){}
+ if(!online)return;clearTimeout(tm);tm=setTimeout(()=>{const s={};for(const k of SETK)s[k]=st[k];api("PUT",{key:"settings",value:s}).catch(()=>$("msg").textContent="Не удалось сохранить настройки — проверьте интернет.")},600)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,d)=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:d,minimumFractionDigits:d}).format(v);
+const eur=(v,d=0)=>v==null||!isFinite(v)?"—":fmt(v,d)+" €";
+const n0=(v,d=0)=>v==null||!isFinite(v)?"—":fmt(v,d);
+const pct=v=>v==null||!isFinite(v)?"—":fmt(v*100,0)+" %";
+const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)?x:null};
+const MON=["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
+const mName=m=>{const[y,mm]=m.split("-");return MON[+mm-1]+" "+y},mShort=m=>MON[+m.split("-")[1]-1].slice(0,3);
+const GRPS=[["month","Месяц"],["q","Квартал"],["h","Полгода"],["y","Год"]];
+function bucket(m,g){const[y,mm]=m.split("-").map(Number);
+ if(g==="month")return[m,mName(m)];if(g==="q"){const q=Math.ceil(mm/3);return[y+"q"+q,q+" кв. "+y]}
+ if(g==="h"){const h=mm<=6?1:2;return[y+"h"+h,(h===1?"I":"II")+" полугодие "+y]}return[String(y),y+" год"]}
+function groups(){const m=new Map();for(const r of st.reports){const[k,l]=bucket(r.month,st.grp);if(!m.has(k))m.set(k,{k,l,reps:[]});m.get(k).reps.push(r)}return[...m.values()].sort((a,b)=>a.k<b.k?-1:1)}
+function current(){const g=groups().find(x=>x.k===st.sel);return g?g.reps:st.reports}
+const V=()=>1+st.vat/100;
+function recCost(name){const R=st.rec[name];if(!R||!R.length)return null;return R.reduce((s,[id,a])=>{const I=st.ing[id];return s+(I?I[1]/I[2]*a:0)},0)}
+function estCost(it){const rc=recCost(it.base);if(rc!=null)return rc;return(st.catp[it.cat]??30)/100*(it.gross/it.qty)/V()}
+function unitCost(it){const o=num(st.cost[it.key]);return o!=null?o:estCost(it)}
+function agg(reps){
+ const a={gross:0,rev:0,qty:0,months:new Set(reps.map(r=>r.month)),items:{},cats:{},alc:{gross:0,qty:0,rest:0},na:{gross:0,qty:0,rest:0}};
+ for(const r of reps)for(const[it,mod,q,gr,di,rv]of r.rows){
+  const key=it.trim()+(mod&&mod.trim()?" · "+mod.trim():"");const[cat,alc]=cls(it);
+  const I=a.items[key]||(a.items[key]={key,base:it.trim(),cat,alc,qty:0,gross:0,rev:0,byM:{}});I.qty+=q;I.gross+=gr;I.rev+=rv;I.byM[r.month]=(I.byM[r.month]||0)+q}
+ for(const I of Object.values(a.items)){if(!I.qty)continue;I.cost=unitCost(I);I.price=I.gross/I.qty;I.rest=I.rev/V()-I.cost*I.qty;I.unit=I.rest/I.qty;
+  a.gross+=I.gross;a.rev+=I.rev;a.qty+=I.qty;const s=I.alc?a.alc:a.na;s.gross+=I.gross;s.qty+=I.qty;s.rest+=I.rest;
+  const C=a.cats[I.cat]||(a.cats[I.cat]={alc:I.alc,gross:0,qty:0,rest:0});C.gross+=I.gross;C.qty+=I.qty;C.rest+=I.rest}
+ a.rest=a.alc.rest+a.na.rest;a.vat=a.rev-a.rev/V();a.costT=a.rev/V()-a.rest;return a}
+
+function renderPer(){const gs=groups();if(st.sel!=="__all"&&!gs.find(g=>g.k===st.sel))st.sel="__all";
+ $("per").innerHTML=`<option value="__all">Весь период</option>`+gs.map(g=>`<option value="${esc(g.k)}"${g.k===st.sel?" selected":""}>${esc(g.l)}</option>`).join("");
+ $("grp").innerHTML=GRPS.map(([k,l])=>`<button data-g="${k}" aria-pressed="${st.grp===k}">${l}</button>`).join("")}
+function renderOverview(a){
+ if(!a.qty){$("ov").innerHTML=`<h1>Загрузите первый отчёт</h1><p class="small">Вкладка «Отчёты» → отчёт «Товары» из кассы за месяц.</p><a class="pri" href="#reports" style="display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:8px;text-decoration:none;margin-top:8px">Загрузить отчёт</a>`;return}
+ const G=groups().map(g=>({...g,a:agg(g.reps)})),mx=Math.max(...G.map(g=>g.a.gross),1);
+ const cs=Object.entries(a.cats).sort((x,y)=>y[1].gross-x[1].gross),cm=Math.max(...cs.map(c=>c[1].gross),1);
+ const sp=(l,s,c)=>`<div style="border-color:var(${c})"><h3>${l}</h3><p><span>Выручка</span><b>${eur(s.gross)}</b></p><p><span>Продано</span><b>${n0(s.qty)} шт</b></p><p><span>Цена</span><b>${eur(s.gross/s.qty,2)}</b></p><p><span>С порции</span><b class="pos">${eur(s.rest/s.qty,2)}</b></p></div>`;
+ $("ov").innerHTML=`<div class="hero"><span class="small">Остаток после НДС ${st.vat} % и себестоимости</span><div class="big">${eur(a.rest)}</div><span class="small">из ${eur(a.gross)} валовой выручки · без зарплат и подачи</span></div>
+ <div class="kp"><div><b>${n0(a.qty)}</b><span>продано, шт</span></div><div><b>${eur(a.gross/a.qty,2)}</b><span>средняя цена</span></div><div><b class="pos">${eur(a.rest/a.qty,2)}</b><span>остаток с порции</span></div></div>
+ <div class="sp">${sp("Алкоголь",a.alc,"--alc")}${sp("Безалкогольные",a.na,"--na")}</div>
+ <h2>По периодам</h2>${G.map(g=>`<div class="row"${g.k===st.sel?' style="font-weight:700"':""}><div class="l">${esc(g.l)}</div><div class="bar" style="width:${g.a.gross/mx*100}%"><i style="flex:${g.a.alc.gross};background:var(--alc)"></i><i style="flex:${g.a.na.gross};background:var(--na)"></i></div><div class="v num">${eur(g.a.gross)}<br><span class="pos">${eur(g.a.rest)}</span></div></div>`).join("")}
+ <div class="leg"><span><i style="background:var(--alc)"></i>Алкоголь</span><span><i style="background:var(--na)"></i>Безалкогольные</span><span class="pos">зелёным — остаток</span></div>
+ <h2>Категории</h2>${cs.map(([k,c])=>`<div class="row"><div class="l">${esc(k)}</div><div class="bar"><i style="width:${c.gross/cm*100}%;flex:none;background:var(${c.alc?"--alc":"--na"})"></i></div><div class="v num">${eur(c.gross)}<br><span class="pos">${eur(c.rest/c.qty,2)}/шт</span></div></div>`).join("")}
+ <details style="margin-top:18px"><summary>Из чего складывается</summary><div class="small" style="font-size:15px;color:var(--ink);padding-bottom:10px">Валовая выручка ${eur(a.gross)} − скидки ${eur(a.gross-a.rev)} − НДС ${eur(a.vat)} − себестоимость ${eur(a.costT)} = <b class="pos">${eur(a.rest)}</b>.<br>Доля алкоголя в выручке — ${pct(a.alc.gross/a.gross)}. Себестоимость — оценка, пока не вписаны закупочные цены.</div></details>`}
+function renderItems(a){
+ $("flt").innerHTML=[["all","Все"],["alc","Алкоголь"],["na","Б/а"],["Коктейли","Коктейли"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${st.flt===k}">${l}</button>`).join("");
+ $("sort").value=st.sort;const q=$("q").value.trim().toLowerCase();
+ let L=Object.values(a.items).filter(i=>i.qty&&(st.flt==="all"||(st.flt==="alc"&&i.alc)||(st.flt==="na"&&!i.alc)||i.cat===st.flt)&&(!q||i.key.toLowerCase().includes(q)));
+ const S={rest:i=>i.rest,qty:i=>i.qty,gross:i=>i.gross,unit:i=>i.unit}[st.sort];L.sort((x,y)=>S(y)-S(x));
+ const lim=showAll||q?L.length:20;
+ $("ilist").innerHTML=L.slice(0,lim).map(i=>{const o=num(st.cost[i.key]);return`<details class="it"><summary><span class="n"><span class="dot" style="background:var(${i.alc?"--alc":"--na"})"></span>${esc(i.key)}</span><span class="r num pos">${eur(i.rest)}</span><span class="s num">${n0(i.qty)} шт · ${eur(i.price,2)} · ${eur(i.gross)}</span><span class="u num ${i.unit<0?"neg":"pos"}">${eur(i.unit,2)}/шт</span></summary><div class="ed"><label>Себестоимость порции, € <input type="number" inputmode="decimal" min="0" step="0.01" data-c="${esc(i.key)}" value="${o!=null?o:""}" placeholder="${fmt(estCost(i),2)}"></label><span class="small">${o!=null?"ваша цена":"сейчас оценка"}</span></div></details>`}).join("")||`<p class="small">Ничего не найдено</p>`;
+ $("more").hidden=q||L.length<=20;$("more").textContent=showAll?"Свернуть":`Показать все ${L.length}`;
+ $("setf").innerHTML=`<label>НДС в цене, % <input type="number" inputmode="decimal" id="vat" value="${st.vat}"></label><p class="small" style="margin:6px 0">Себестоимость по умолчанию — % от цены без НДС. Коктейли считаются по рецептуре.</p>`+Object.keys(CATP).filter(c=>c!=="Коктейли"&&c!=="Прочее").map(c=>`<label>${c}, % <input type="number" inputmode="decimal" data-cp="${c}" value="${st.catp[c]}"></label>`).join("")+`<div style="height:10px"></div>`}
+function renderMenu(a){
+ $("mtab").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===st.mt));$("mrm").hidden=st.mt!=="rm";$("madd").hidden=st.mt!=="add";$("thr").value=st.thr;
+ const n=Math.max(a.months.size,1),ms=[...a.months].sort(),last=ms[ms.length-1],thr=+st.thr;
+ const B={};for(const i of Object.values(a.items)){if(!i.alc||!i.qty)continue;const b=B[i.base]||(B[i.base]={name:i.base,qty:0,gross:0,byM:{}});b.qty+=i.qty;b.gross+=i.gross;for(const[m,q]of Object.entries(i.byM))b.byM[m]=(b.byM[m]||0)+q}
+ const rm=[],keep=[];
+ for(const b of Object.values(B).filter(b=>b.qty/n<thr).sort((x,y)=>x.qty-y.qty)){const bm=Object.keys(b.byM).sort(),first=bm[0],lst=bm[bm.length-1];
+  if(KEEP[b.name]){keep.push(`<b>${esc(b.name)}</b> — ${KEEP[b.name]}`);continue}
+  if(n>1&&first===last&&b.qty>=Math.max(3,thr)){keep.push(`<b>${esc(b.name)}</b> — новинка ${mName(last)}, рано судить`);continue}
+  rm.push({...b,why:n>1&&lst<last?`последняя продажа — ${mName(lst)}`:n>1&&first===last?`только в ${mShort(first)}`:`${n0(b.qty/n,1)} шт в месяц`})}
+ $("rml").innerHTML=rm.map(b=>`<div class="rm"><b>${esc(b.name)}</b><b class="num">${n0(b.qty)} шт</b><span>${esc(b.why)}</span><span class="num">${eur(b.gross)}</span></div>`).join("")||`<p class="small">Нет позиций ниже порога</p>`;
+ const g=rm.reduce((s,b)=>s+b.gross,0);
+ $("rmsum").textContent=rm.length?`${rm.length} позиций · ${eur(g)} за ${n} мес. (${pct(a.alc.gross?g/a.alc.gross:0)} выручки алкоголя).`:"";
+ $("keep").innerHTML=keep.map(k=>`<p style="margin:0 0 6px">${k}</p>`).join("")||`<p class="small">Нет</p>`;
+ const byBase=nm=>{const o={};for(const i of Object.values(a.items))if(i.base===nm)for(const[m,q]of Object.entries(i.byM))o[m]=(o[m]||0)+q;return o};
+ $("madd").innerHTML=ADD.map(([t,p,ns])=>`<div class="card"><h3>${t}</h3><p>${p}</p><p class="why">${ns.map(nm=>{const o=byBase(nm);return`${esc(nm)}: ${ms.map(m=>`${mShort(m)} ${n0(o[m]||0)}`).join(" · ")}`}).join("<br>")}</p></div>`).join("")}
+function ckStat(name){let q=0,g=0;for(const rep of current())for(const[it,,qq,gr]of rep.rows)if(it.trim()===name){q+=qq;g+=gr}return{q,price:q?g/q:null}}
+function renderCk(){
+ const names=Object.keys(st.rec);if(!st.rec[st.ck])st.ck=names[0];
+ $("ck").innerHTML=names.map(n=>`<option${n===st.ck?" selected":""}>${esc(n)}</option>`).join("");
+ const R=st.rec[st.ck],opts=id=>Object.entries(st.ing).map(([k,v])=>`<option value="${k}"${k===id?" selected":""}>${esc(v[0])}</option>`).join("");
+ $("rec").innerHTML=R.length?R.map(([id,amt],i)=>{const I=st.ing[id];return`<div class="ri"><select data-ri="${i}" aria-label="Ингредиент">${opts(id)}</select><input data-ra="${i}" type="number" inputmode="decimal" min="0" step="any" value="${amt}" aria-label="Количество, ${I?I[3]:""}"><span class="num">${eur(I?I[1]/I[2]*amt:0,2)}</span><button data-rd="${i}" aria-label="Удалить">×</button></div>`}).join(""):`<p class="neg" style="margin:4px 0">Состав не заведён — добавьте ингредиенты.</p>`;
+ const c=recCost(st.ck),{q,price}=ckStat(st.ck),net=price!=null?price/V():null,m=net!=null&&c!=null?net-c:null;
+ $("res").innerHTML=`<span class="small">Себестоимость порции</span><div class="big">${c!=null?eur(c,2):"—"}</div><div class="g"><div><b>${eur(price,2)}</b><span>цена в меню</span></div><div><b class="${net&&c/net>.25?"neg":""}">${pct(net&&c!=null?c/net:null)}</b><span>себест. от цены без НДС</span></div><div><b class="pos">${eur(m,2)}</b><span>остаток с порции</span></div><div><b class="pos">${m!=null?eur(m*q):"—"}</b><span>остаток · ${n0(q)} шт</span></div></div>`;
+ const rows=names.map(n=>{const c=recCost(n),{q,price}=ckStat(n),net=price!=null?price/V():null;return{n,c,q,price,m:net!=null&&c!=null?net-c:null,f:net&&c!=null?c/net:null}}).sort((x,y)=>y.q-x.q);
+ $("cklist").innerHTML=rows.map(r=>`<div class="ck" data-ck="${esc(r.n)}" aria-current="${r.n===st.ck}" role="button" tabindex="0"><span class="cn">${esc(r.n)}</span><b class="num pos">${r.m!=null?eur(r.m,2)+"/шт":"нет состава"}</b><span>${n0(r.q)} шт · ${eur(r.price,2)}</span><span class="num ${r.f>.25?"neg":""}">${r.f!=null?"себест. "+pct(r.f):""}</span></div>`).join("");
+ $("ing").innerHTML=Object.entries(st.ing).map(([k,[nm,p,v,u]])=>`<div class="ig"><span>${esc(nm)}</span><input data-ik="${k}" data-f="1" type="number" inputmode="decimal" step="any" min="0" value="${p}" aria-label="Цена ${esc(nm)}"><input data-ik="${k}" data-f="2" type="number" inputmode="decimal" step="any" min="0" value="${v}" aria-label="Объём, ${u}"></div>`).join("")}
+function renderReports(){st.reports.sort((a,b)=>a.month<b.month?1:-1);
+ $("rlist").innerHTML=st.reports.map(r=>{const q=r.rows.reduce((s,x)=>s+x[2],0),g=r.rows.reduce((s,x)=>s+x[3],0);return`<div class="rp"><b>${esc(mName(r.month))}</b><button data-del="${esc(r.month)}">Удалить</button><span>${n0(q)} шт · ${eur(g)}</span><span class="small">${esc(r.file)}</span></div>`}).join("")||`<p class="small">Пока ничего не загружено.</p>`}
+function renderAll(){renderPer();const a=agg(current());renderOverview(a);renderItems(a);renderMenu(a);renderCk();renderReports();save()}
+
+const VIEWS=["overview","items","menu","cocktails","reports"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"overview";for(const id of VIEWS)$(id).classList.toggle("on",id===v);document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.hash==="#"+v?"page":"false"));scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+const MRX=[[/(январ|enero)/,1],[/(феврал|febrero)/,2],[/(март|marzo)/,3],[/(апрел|abril)/,4],[/(ма[йя]|mayo)/,5],[/(июн|junio)/,6],[/(июл|julio)/,7],[/(август|agosto)/,8],[/(сентябр|septiembre)/,9],[/(октябр|octubre)/,10],[/(ноябр|noviembre)/,11],[/(декабр|diciembre)/,12]];
+function guessMonth(name){const n=name.toLowerCase(),now=new Date();let m=null;for(const[r,v]of MRX)if(r.test(n)){m=v;break}
+ let y=now.getFullYear();if(m==null){m=now.getMonth();if(m===0){m=12;y--}}else if(m>now.getMonth()+1)y--;return y+"-"+String(m).padStart(2,"0")}
+async function parse(f){const wb=XLSX.read(await f.arrayBuffer());const A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:null});
+ const h=A.findIndex(r=>r.some(c=>String(c??"").trim()==="Товар"));if(h<0)throw new Error("no header");const H=A[h].map(c=>String(c??"").trim()),ix=n=>H.indexOf(n);
+ const P=v=>{if(v==null)return 0;const x=parseFloat(String(v).replace(/\s/g,"").replace(/[^\d.,-]/g,"").replace(",","."));return isFinite(x)?x:0};
+ const rows=A.slice(h+1).filter(r=>r[ix("Товар")]).map(r=>[String(r[ix("Товар")]),String(r[ix("Модификатор")]??""),P(r[ix("Кол-во")]),P(r[ix("Валовый оборот")]),P(r[ix("Скидка")]),P(r[ix("Выручка")])]);
+ if(!rows.length)throw new Error("empty");return rows}
+async function addFiles(files){location.hash="reports";if(!window.XLSX){$("msg").textContent="Не загрузилась библиотека чтения Excel — проверьте интернет и обновите страницу.";return}
+ for(const f of files){try{pend.push({file:f.name,month:guessMonth(f.name),rows:await parse(f)})}catch(e){$("msg").textContent=`«${f.name}» не похож на отчёт «Товары»: нужны колонки Товар, Кол-во, Валовый оборот, Выручка.`}}renderPend()}
+function renderPend(){$("pend").innerHTML=pend.map((p,i)=>`<div><b>${esc(p.file)}</b><span class="small">${p.rows.length} позиций${st.reports.some(r=>r.month===p.month)?` · <span class="neg">заменит ${esc(mName(p.month))}</span>`:""}</span><div class="a"><input type="month" data-pm="${i}" value="${p.month}" aria-label="Месяц отчёта"><button class="pri" data-pa="${i}">Добавить</button><button data-px="${i}">Отмена</button></div></div>`).join("")}
+$("file").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+const drop=$("drop");["dragover","dragenter"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("on")}));["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("on")}));drop.addEventListener("drop",e=>addFiles([...e.dataTransfer.files]));
+
+document.addEventListener("click",e=>{const ckr=e.target.closest("[data-ck]");if(ckr){st.ck=ckr.dataset.ck;renderCk();save();scrollTo({top:0,behavior:"smooth"});return}
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if("up"in d)$("file").click();
+ else if(d.g){st.grp=d.g;st.sel="__all";renderAll()}
+ else if(d.f&&b.closest("#flt")){st.flt=d.f;showAll=false;renderItems(agg(current()));save()}
+ else if(d.m){st.mt=d.m;renderMenu(agg(current()));save()}
+ else if(b.id==="more"){showAll=!showAll;renderItems(agg(current()))}
+ else if(d.rd!=null){st.rec[st.ck].splice(+d.rd,1);renderAll()}
+ else if(b.id==="addIng"){st.rec[st.ck].push(["gin",30]);renderAll()}
+ else if(d.pa!=null){const p=pend[+d.pa];if(!/^\d{4}-\d{2}$/.test(p.month))return;const rep={month:p.month,file:p.file,rows:p.rows};b.disabled=true;
+  (online?api("PUT",{key:"report:"+p.month,value:rep}):Promise.resolve()).then(()=>{st.reports=st.reports.filter(r=>r.month!==p.month);st.reports.push(rep);pend.splice(pend.indexOf(p),1);st.sel="__all";renderPend();renderAll();$("msg").textContent=`Отчёт за ${mName(p.month)} добавлен.`}).catch(()=>{b.disabled=false;$("msg").textContent="Не удалось сохранить отчёт — попробуйте ещё раз."})}
+ else if(d.px!=null){pend.splice(+d.px,1);renderPend()}
+ else if(d.del!=null){if(d.ok){(online?api("DELETE",{key:"report:"+d.del}):Promise.resolve()).then(()=>{st.reports=st.reports.filter(x=>x.month!==d.del);renderAll()}).catch(()=>$("msg").textContent="Не удалось удалить — попробуйте ещё раз.")}else{d.ok=1;b.textContent="Точно?";b.classList.add("pri")}}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset?.ck){e.target.click()}});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
+ if(t.id==="per"){st.sel=t.value;renderAll()}
+ else if(t.id==="sort"){st.sort=t.value;renderItems(agg(current()));save()}
+ else if(t.id==="thr"){st.thr=t.value;renderMenu(agg(current()));save()}
+ else if(t.id==="vat"){st.vat=num(t.value)??21;renderAll()}
+ else if(t.id==="ck"){st.ck=t.value;renderCk();save()}
+ else if(d.cp){st.catp[d.cp]=num(t.value)??0;renderAll()}
+ else if(d.c!=null){const v=num(t.value);if(v==null)delete st.cost[d.c];else st.cost[d.c]=v;const k=d.c;renderAll();const el=[...document.querySelectorAll("#ilist [data-c]")].find(x=>x.dataset.c===k);if(el)el.closest("details").open=true}
+ else if(d.ri!=null){st.rec[st.ck][+d.ri][0]=t.value;renderAll()}
+ else if(d.ra!=null){st.rec[st.ck][+d.ra][1]=num(t.value)||0;renderAll()}
+ else if(d.ik){st.ing[d.ik][+d.f]=num(t.value)||0;renderAll()}
+ else if(d.pm!=null){pend[+d.pm].month=t.value;renderPend()}
+});
+$("q").oninput=()=>renderItems(agg(current()));
+route();renderAll();
+api("GET").then(o=>{online=true;st.reports=(o.reports||[]).filter(r=>r&&/^\d{4}-\d{2}$/.test(r.month)&&Array.isArray(r.rows));const s=o.settings||{};for(const k of SETK)if(s[k]!=null)st[k]=s[k];st.catp={...CATP,...st.catp};st.ing={...cp(ING_DEF),...st.ing};renderAll()}).catch(()=>{$("msg").textContent="Сервер недоступен: загруженные отчёты не сохранятся после перезагрузки."});
+}
+</script>
+</body>
+</html>
