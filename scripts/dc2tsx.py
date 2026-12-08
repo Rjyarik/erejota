@@ -362,8 +362,9 @@ def site_patch(key, html):
     # language menu in the header slot (the prototype keeps the slot empty)
     a = html.index('class="ej-langslot"')
     b = html.index(">", a) + 1
+    c = html.index("</details>", b) + len("</details>")
     size = "sm" if key == "Mobile" else "md"
-    html = html[:b] + f'<dc-import name="Langs" size="{size}"></dc-import>' + html[b:]
+    html = html[:b] + f'<dc-import name="Langs" size="{size}"></dc-import>' + html[c:]
     return html
 
 
