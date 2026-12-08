@@ -1,0 +1,129 @@
+# Files to copy from GitHub (raw.githubusercontent.com/Rjyarik/erejota/main/<path>) into the Lovable project, byte for byte
+AGENTS.md
+design/studio/Character.dc.html
+design/studio/Main.dc.html
+design/studio/Mobile.dc.html
+design/studio/Precios.dc.html
+design/studio/blobs.json
+design/studio/i18n.de.json
+design/studio/i18n.en.json
+design/studio/i18n.fr.json
+design/studio/i18n.it.json
+design/studio/i18n.ru.json
+design/studio/strings.json
+eslint.config.js
+public/llms.txt
+public/robots.txt
+public/studio/media/agente-salon-pv.mp4
+public/studio/media/agente-salon.jpg
+public/studio/media/agente-salon.mp4
+public/studio/media/agente-tour-pv.mp4
+public/studio/media/agente-tour.jpg
+public/studio/media/agente-tour.mp4
+public/studio/media/carta-1.jpg
+public/studio/media/carta-2.jpg
+public/studio/media/carta-3.jpg
+public/studio/media/carta-4.jpg
+public/studio/media/carta-5.jpg
+public/studio/media/demo-3d.jpg
+public/studio/media/exterior-pv.mp4
+public/studio/media/exterior.jpg
+public/studio/media/exterior.mp4
+public/studio/media/hotel-pv.mp4
+public/studio/media/hotel.jpg
+public/studio/media/hotel.mp4
+public/studio/media/interiores-pv.mp4
+public/studio/media/interiores.jpg
+public/studio/media/interiores.mp4
+public/studio/media/maqueta-3d-pv.mp4
+public/studio/media/maqueta-3d.jpg
+public/studio/media/maqueta-3d.mp4
+public/studio/media/otros-anuncio-pv.mp4
+public/studio/media/otros-anuncio.jpg
+public/studio/media/otros-anuncio.mp4
+public/studio/media/otros-cristal-pv.mp4
+public/studio/media/otros-cristal.jpg
+public/studio/media/otros-cristal.mp4
+public/studio/media/plano-a-casa-pv.mp4
+public/studio/media/plano-a-casa.jpg
+public/studio/media/plano-a-casa.mp4
+public/studio/media/plano-render-pv.mp4
+public/studio/media/plano-render.jpg
+public/studio/media/plano-render.mp4
+public/studio/media/recorrido-agente-pv.mp4
+public/studio/media/recorrido-agente.jpg
+public/studio/media/recorrido-agente.mp4
+public/studio/media/rj-jump.webp
+public/studio/media/rj-point.webp
+public/studio/media/rj-sit.webp
+public/studio/media/rj-stand.webp
+public/studio/media/rj-wave.webp
+public/studio/media/visita-916-pv.mp4
+public/studio/media/visita-916.jpg
+public/studio/media/visita-916.mp4
+public/studio/media/vuelo-sin-dron-pv.mp4
+public/studio/media/vuelo-sin-dron.jpg
+public/studio/media/vuelo-sin-dron.mp4
+public/studio/media/yate-pv.mp4
+public/studio/media/yate.jpg
+public/studio/media/yate.mp4
+scripts/dc2tsx.py
+src/components/site/Header.tsx
+src/components/site/Sections.tsx
+src/components/studio/StudioChat.tsx
+src/components/studio/StudioLangs.tsx
+src/components/studio/StudioPage.tsx
+src/components/studio/dc.tsx
+src/components/studio/gen/Character.tsx
+src/components/studio/gen/Main.tsx
+src/components/studio/gen/Mobile.tsx
+src/components/studio/gen/Precios.tsx
+src/components/studio/head.ts
+src/components/studio/i18n.ts
+src/components/studio/i18n/de.json
+src/components/studio/i18n/en.json
+src/components/studio/i18n/fr.json
+src/components/studio/i18n/it.json
+src/components/studio/i18n/ru.json
+src/content/index.ts
+src/routeTree.gen.ts
+src/routes/de.index.tsx
+src/routes/de.preise.tsx
+src/routes/en.index.tsx
+src/routes/en.pricing.tsx
+src/routes/es.index.tsx
+src/routes/es.precios.tsx
+src/routes/fr.index.tsx
+src/routes/fr.tarifs.tsx
+src/routes/it.index.tsx
+src/routes/it.prezzi.tsx
+src/routes/ru.ceny.tsx
+src/routes/ru.index.tsx
+src/routes/sitemap[.]xml.ts
+src/server.ts
+
+# Files to delete
+DELETE src/routes/de.faq.tsx
+DELETE src/routes/de.formate.tsx
+DELETE src/routes/de.kontakt.tsx
+DELETE src/routes/de.so-arbeiten-wir.tsx
+DELETE src/routes/en.contact.tsx
+DELETE src/routes/en.faq.tsx
+DELETE src/routes/en.formats.tsx
+DELETE src/routes/en.how-we-work.tsx
+DELETE src/routes/es.como-trabajamos.tsx
+DELETE src/routes/es.contacto.tsx
+DELETE src/routes/es.formatos.tsx
+DELETE src/routes/es.preguntas-frecuentes.tsx
+DELETE src/routes/fr.comment-nous-travaillons.tsx
+DELETE src/routes/fr.contact.tsx
+DELETE src/routes/fr.formats.tsx
+DELETE src/routes/fr.questions-frequentes.tsx
+DELETE src/routes/it.come-lavoriamo.tsx
+DELETE src/routes/it.contatti.tsx
+DELETE src/routes/it.domande-frequenti.tsx
+DELETE src/routes/it.formati.tsx
+DELETE src/routes/ru.formaty.tsx
+DELETE src/routes/ru.kak-my-rabotaem.tsx
+DELETE src/routes/ru.kontakty.tsx
+DELETE src/routes/ru.voprosy.tsx
