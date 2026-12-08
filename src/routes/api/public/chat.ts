@@ -104,17 +104,20 @@ function runTool(call: ToolCall, emit: Emit, turn: Turn): string {
 /** Short non-streamed model call that drafts the project summary for the confirmation question. */
 async function draftSummary(lang: Locale, history: { role: string; text: string }[], known: Known) {
   try {
-    const res = await openRouterChat({
-      messages: [
-        {
-          role: "system",
-          content: `Write a 1-3 sentence summary, in ${LANG_NAMES[lang]}, of what the visitor wants ERE JOTA to make, from the conversation and the saved brief fields. Plain text, second person is not needed, no prices, no invented details, no question. Saved fields: ${JSON.stringify(known)}`,
-        },
-        ...history.slice(-24).map((m) => ({ role: m.role, content: m.text })),
-      ],
-      max_tokens: 160,
-      temperature: 0.2,
-    }, "check");
+    const res = await openRouterChat(
+      {
+        messages: [
+          {
+            role: "system",
+            content: `Write a 1-3 sentence summary, in ${LANG_NAMES[lang]}, of what the visitor wants ERE JOTA to make, from the conversation and the saved brief fields. Plain text, second person is not needed, no prices, no invented details, no question. Saved fields: ${JSON.stringify(known)}`,
+          },
+          ...history.slice(-24).map((m) => ({ role: m.role, content: m.text })),
+        ],
+        max_tokens: 160,
+        temperature: 0.2,
+      },
+      "check",
+    );
     const j = (await res.json()) as any;
     const t = String(j.choices?.[0]?.message?.content ?? "").trim();
     if (t) return t.slice(0, 600);
@@ -197,7 +200,9 @@ export const Route = createFileRoute("/api/public/chat")({
 
         // Rate limit per hashed IP (20 / 10 min, 60 / day), atomically in the database.
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const ipHash = await sha256Hex(`${process.env["RATE_LIMIT_SALT"] ?? ""}:${clientIp(request)}`);
+        const ipHash = await sha256Hex(
+          `${process.env["RATE_LIMIT_SALT"] ?? ""}:${clientIp(request)}`,
+        );
         const { data: allowed, error: rlErr } = await supabaseAdmin.rpc("chat_rate_hit", {
           _ip_hash: ipHash,
         });
@@ -215,7 +220,9 @@ export const Route = createFileRoute("/api/public/chat")({
         const pending = body.pending ?? null;
         let summaryShown = body.summaryShown === true;
         const startedBefore =
-          Object.keys(known).length > 0 || pending !== null || agreedToBrief(lastAssistant, userText);
+          Object.keys(known).length > 0 ||
+          pending !== null ||
+          agreedToBrief(lastAssistant, userText);
 
         const stream = new ReadableStream({
           async start(controller) {
@@ -245,15 +252,24 @@ export const Route = createFileRoute("/api/public/chat")({
                 if (v !== null) {
                   known[pending] = v;
                   emit({ type: "field", key: pending, value: v });
-                } else if (pending === "email" && !PRICE_RE.test(userText) && !/\?\s*$/.test(userText)) {
+                } else if (
+                  pending === "email" &&
+                  !PRICE_RE.test(userText) &&
+                  !/\?\s*$/.test(userText)
+                ) {
                   invalidEmail = true;
                 }
               }
 
-              const started = () => startedBefore || turn.human || turn.asked.length > 0 ||
+              const started = () =>
+                startedBefore ||
+                turn.human ||
+                turn.asked.length > 0 ||
                 Object.keys(known).length > 0;
               const next0 = nextField(known);
-              const saved = Object.fromEntries(Object.entries(known).filter(([, v]) => v !== undefined));
+              const saved = Object.fromEntries(
+                Object.entries(known).filter(([, v]) => v !== undefined),
+              );
               const system =
                 buildSystemPrompt(lang, body.plan) +
                 (startedBefore
@@ -270,26 +286,36 @@ export const Route = createFileRoute("/api/public/chat")({
                 // 2a. Brief in progress: the server owns the questions. The model only extracts
                 // fields from complex answers and answers side questions, without asking anything.
                 const sideQuestion = /\?/.test(userText) || PRICE_RE.test(userText);
-                const answered = pending !== null && known[pending] !== undefined && !body.known?.[pending];
+                const answered =
+                  pending !== null && known[pending] !== undefined && !body.known?.[pending];
                 if (pending !== null && !answered) {
-                  const res = await openRouterChat({
-                    messages: [
-                      {
-                        role: "system",
-                        content: `${system}\nNow only extract: call save_brief_field for every brief field the visitor's last message answers (it may answer several, e.g. brand and name). The question just asked was: ${pending ?? "none"}. Do not write any text.`,
-                      },
-                      ...messages.slice(1),
-                    ],
-                    tools: TOOLS.filter((t) =>
-                      ["save_brief_field", "set_age_restricted", "request_human"].includes(t.function.name),
-                    ),
-                    max_tokens: 300,
-                    temperature: 0,
-                  }, "check");
+                  const res = await openRouterChat(
+                    {
+                      messages: [
+                        {
+                          role: "system",
+                          content: `${system}\nNow only extract: call save_brief_field for every brief field the visitor's last message answers (it may answer several, e.g. brand and name). The question just asked was: ${pending ?? "none"}. Do not write any text.`,
+                        },
+                        ...messages.slice(1),
+                      ],
+                      tools: TOOLS.filter((t) =>
+                        ["save_brief_field", "set_age_restricted", "request_human"].includes(
+                          t.function.name,
+                        ),
+                      ),
+                      max_tokens: 300,
+                      temperature: 0,
+                    },
+                    "check",
+                  );
                   const j = (await res.json()) as any;
                   for (const tc of j.choices?.[0]?.message?.tool_calls ?? [])
                     runTool(
-                      { id: tc.id, name: tc.function?.name ?? "", args: tc.function?.arguments ?? "" },
+                      {
+                        id: tc.id,
+                        name: tc.function?.name ?? "",
+                        args: tc.function?.arguments ?? "",
+                      },
                       emit,
                       turn,
                     );
@@ -305,7 +331,11 @@ export const Route = createFileRoute("/api/public/chat")({
                 // 2b. Free conversation: up to 2 rounds; if a round has only tool calls, one text-only continuation.
                 for (let round = 0; round < 2; round++) {
                   const toolsAllowed = round === 0;
-                  const { text, calls } = await streamOnce(messages, (t) => gate.push(t), toolsAllowed);
+                  const { text, calls } = await streamOnce(
+                    messages,
+                    (t) => gate.push(t),
+                    toolsAllowed,
+                  );
                   anyText ||= endText().length > 0;
                   if (!calls.length) {
                     if (anyText || !toolsAllowed) break;
@@ -321,7 +351,11 @@ export const Route = createFileRoute("/api/public/chat")({
                     })),
                   });
                   for (const c of calls)
-                    messages.push({ role: "tool", tool_call_id: c.id, content: runTool(c, emit, turn) });
+                    messages.push({
+                      role: "tool",
+                      tool_call_id: c.id,
+                      content: runTool(c, emit, turn),
+                    });
                   if (anyText) break;
                 }
               }
@@ -334,11 +368,12 @@ export const Route = createFileRoute("/api/public/chat")({
               if (!summaryShown && started()) {
                 if (next) {
                   if (invalidEmail && next === "email" && !anyText) say(d.chat.mock.invalid_email);
-                  const draft = next === "project_summary"
-                    ? pending === "project_summary" && body.draft
-                      ? body.draft
-                      : await draftSummary(lang, body.history, known)
-                    : "";
+                  const draft =
+                    next === "project_summary"
+                      ? pending === "project_summary" && body.draft
+                        ? body.draft
+                        : await draftSummary(lang, body.history, known)
+                      : "";
                   const q = questionFor(next, lang, draft);
                   // The model opened the brief this turn and already asked this exact field in its own words.
                   const modelAsked = !startedBefore && anyText && turn.asked.at(-1) === next;

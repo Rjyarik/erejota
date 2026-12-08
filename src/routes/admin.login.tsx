@@ -38,7 +38,10 @@ function LoginPage() {
       return;
     }
     setBusy(true);
-    const { data, error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    const { data, error: err } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
     setBusy(false);
     if (err || !data.user) {
       setError("Неверный адрес или пароль.");
@@ -54,20 +57,43 @@ function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-border p-6">
+      <form
+        onSubmit={submit}
+        className="w-full max-w-sm space-y-4 rounded-2xl border border-border p-6"
+      >
         <h1 className="text-xl font-semibold">Вход в админку</h1>
         <label className="block text-sm">
           Email
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 block min-h-11 w-full rounded-xl border border-input bg-background px-3" />
+          <input
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-1 block min-h-11 w-full rounded-xl border border-input bg-background px-3"
+          />
         </label>
         <label className="block text-sm">
           Пароль
-          <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 block min-h-11 w-full rounded-xl border border-input bg-background px-3" />
+          <input
+            type="password"
+            required
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="mt-1 block min-h-11 w-full rounded-xl border border-input bg-background px-3"
+          />
         </label>
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <button type="submit" disabled={busy} className="min-h-11 w-full rounded-full bg-primary font-medium text-primary-foreground disabled:opacity-60">
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className="min-h-11 w-full rounded-full bg-primary font-medium text-primary-foreground disabled:opacity-60"
+        >
           {busy ? "Входим…" : "Войти"}
         </button>
       </form>

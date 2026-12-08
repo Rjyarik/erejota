@@ -31,6 +31,8 @@ const PRICES_CSS = { __html: RESET + PreciosCss };
 
 const DEMO = (l: Locale) =>
   `https://estudio3d.prestongris.com/portfolio/demo/?lang=${l === "es" ? "es" : "en"}`;
+const HOTEL = (l: Locale) =>
+  `https://estudio3d.prestongris.com/hoteles/?lang=${l === "es" ? "es" : "en"}`;
 
 function useMobile() {
   const [m, setM] = useState<boolean | null>(null);
@@ -66,7 +68,9 @@ export function StudioHome({ locale }: { locale: Locale }) {
     page: "home" as const,
     home: paths[locale].home,
     prices: paths[locale].prices,
+    faq: paths[locale].faq,
     demo: DEMO(locale),
+    hotel: HOTEL(locale),
   };
   const mobile = useMobile();
   useZoom(mobile === true);
@@ -102,7 +106,9 @@ export function StudioPrices({ locale }: { locale: Locale }) {
     page: "prices" as const,
     home: paths[locale].home,
     prices: paths[locale].prices,
+    faq: paths[locale].faq,
     demo: DEMO(locale),
+    hotel: HOTEL(locale),
   };
   return (
     <div className="ej-studio">

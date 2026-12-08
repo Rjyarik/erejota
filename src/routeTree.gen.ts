@@ -22,10 +22,12 @@ import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as DeAgbRouteImport } from './routes/de.agb'
 import { Route as DeCookiesRouteImport } from './routes/de.cookies'
 import { Route as DeDatenschutzRouteImport } from './routes/de.datenschutz'
+import { Route as DeFaqRouteImport } from './routes/de.faq'
 import { Route as DeImpressumRouteImport } from './routes/de.impressum'
 import { Route as DePreiseRouteImport } from './routes/de.preise'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as EnCookiesRouteImport } from './routes/en.cookies'
+import { Route as EnFaqRouteImport } from './routes/en.faq'
 import { Route as EnLegalNoticeRouteImport } from './routes/en.legal-notice'
 import { Route as EnPricingRouteImport } from './routes/en.pricing'
 import { Route as EnPrivacyRouteImport } from './routes/en.privacy'
@@ -35,16 +37,19 @@ import { Route as EsAvisoLegalRouteImport } from './routes/es.aviso-legal'
 import { Route as EsCondicionesRouteImport } from './routes/es.condiciones'
 import { Route as EsCookiesRouteImport } from './routes/es.cookies'
 import { Route as EsPreciosRouteImport } from './routes/es.precios'
+import { Route as EsPreguntasFrecuentesRouteImport } from './routes/es.preguntas-frecuentes'
 import { Route as EsPrivacidadRouteImport } from './routes/es.privacidad'
 import { Route as FrIndexRouteImport } from './routes/fr.index'
 import { Route as FrConditionsRouteImport } from './routes/fr.conditions'
 import { Route as FrConfidentialiteRouteImport } from './routes/fr.confidentialite'
 import { Route as FrCookiesRouteImport } from './routes/fr.cookies'
 import { Route as FrMentionsLegalesRouteImport } from './routes/fr.mentions-legales'
+import { Route as FrQuestionsFrequentesRouteImport } from './routes/fr.questions-frequentes'
 import { Route as FrTarifsRouteImport } from './routes/fr.tarifs'
 import { Route as ItIndexRouteImport } from './routes/it.index'
 import { Route as ItCondizioniRouteImport } from './routes/it.condizioni'
 import { Route as ItCookieRouteImport } from './routes/it.cookie'
+import { Route as ItDomandeFrequentiRouteImport } from './routes/it.domande-frequenti'
 import { Route as ItNoteLegaliRouteImport } from './routes/it.note-legali'
 import { Route as ItPrezziRouteImport } from './routes/it.prezzi'
 import { Route as ItPrivacyRouteImport } from './routes/it.privacy'
@@ -54,6 +59,7 @@ import { Route as RuCookiesRouteImport } from './routes/ru.cookies'
 import { Route as RuKonfidencialnostRouteImport } from './routes/ru.konfidencialnost'
 import { Route as RuPravovayaInformaciyaRouteImport } from './routes/ru.pravovaya-informaciya'
 import { Route as RuUsloviyaRouteImport } from './routes/ru.usloviya'
+import { Route as RuVoprosyRouteImport } from './routes/ru.voprosy'
 import { Route as ApiOffstageDataRouteImport } from './routes/api/offstage/data'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicDriveRouteImport } from './routes/api/public/drive'
@@ -126,6 +132,11 @@ const DeDatenschutzRoute = DeDatenschutzRouteImport.update({
   path: '/de/datenschutz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeFaqRoute = DeFaqRouteImport.update({
+  id: '/de/faq',
+  path: '/de/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeImpressumRoute = DeImpressumRouteImport.update({
   id: '/de/impressum',
   path: '/de/impressum',
@@ -144,6 +155,11 @@ const EnIndexRoute = EnIndexRouteImport.update({
 const EnCookiesRoute = EnCookiesRouteImport.update({
   id: '/en/cookies',
   path: '/en/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnFaqRoute = EnFaqRouteImport.update({
+  id: '/en/faq',
+  path: '/en/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnLegalNoticeRoute = EnLegalNoticeRouteImport.update({
@@ -191,6 +207,11 @@ const EsPreciosRoute = EsPreciosRouteImport.update({
   path: '/es/precios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsPreguntasFrecuentesRoute = EsPreguntasFrecuentesRouteImport.update({
+  id: '/es/preguntas-frecuentes',
+  path: '/es/preguntas-frecuentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsPrivacidadRoute = EsPrivacidadRouteImport.update({
   id: '/es/privacidad',
   path: '/es/privacidad',
@@ -221,6 +242,11 @@ const FrMentionsLegalesRoute = FrMentionsLegalesRouteImport.update({
   path: '/fr/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FrQuestionsFrequentesRoute = FrQuestionsFrequentesRouteImport.update({
+  id: '/fr/questions-frequentes',
+  path: '/fr/questions-frequentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrTarifsRoute = FrTarifsRouteImport.update({
   id: '/fr/tarifs',
   path: '/fr/tarifs',
@@ -239,6 +265,11 @@ const ItCondizioniRoute = ItCondizioniRouteImport.update({
 const ItCookieRoute = ItCookieRouteImport.update({
   id: '/it/cookie',
   path: '/it/cookie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ItDomandeFrequentiRoute = ItDomandeFrequentiRouteImport.update({
+  id: '/it/domande-frequenti',
+  path: '/it/domande-frequenti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ItNoteLegaliRoute = ItNoteLegaliRouteImport.update({
@@ -286,6 +317,11 @@ const RuUsloviyaRoute = RuUsloviyaRouteImport.update({
   path: '/ru/usloviya',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RuVoprosyRoute = RuVoprosyRouteImport.update({
+  id: '/ru/voprosy',
+  path: '/ru/voprosy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOffstageDataRoute = ApiOffstageDataRouteImport.update({
   id: '/api/offstage/data',
   path: '/api/offstage/data',
@@ -329,9 +365,11 @@ export interface FileRoutesByFullPath {
   '/de/agb': typeof DeAgbRoute
   '/de/cookies': typeof DeCookiesRoute
   '/de/datenschutz': typeof DeDatenschutzRoute
+  '/de/faq': typeof DeFaqRoute
   '/de/impressum': typeof DeImpressumRoute
   '/de/preise': typeof DePreiseRoute
   '/en/cookies': typeof EnCookiesRoute
+  '/en/faq': typeof EnFaqRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -340,14 +378,17 @@ export interface FileRoutesByFullPath {
   '/es/condiciones': typeof EsCondicionesRoute
   '/es/cookies': typeof EsCookiesRoute
   '/es/precios': typeof EsPreciosRoute
+  '/es/preguntas-frecuentes': typeof EsPreguntasFrecuentesRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/fr/conditions': typeof FrConditionsRoute
   '/fr/confidentialite': typeof FrConfidentialiteRoute
   '/fr/cookies': typeof FrCookiesRoute
   '/fr/mentions-legales': typeof FrMentionsLegalesRoute
+  '/fr/questions-frequentes': typeof FrQuestionsFrequentesRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/it/condizioni': typeof ItCondizioniRoute
   '/it/cookie': typeof ItCookieRoute
+  '/it/domande-frequenti': typeof ItDomandeFrequentiRoute
   '/it/note-legali': typeof ItNoteLegaliRoute
   '/it/prezzi': typeof ItPrezziRoute
   '/it/privacy': typeof ItPrivacyRoute
@@ -356,6 +397,7 @@ export interface FileRoutesByFullPath {
   '/ru/konfidencialnost': typeof RuKonfidencialnostRoute
   '/ru/pravovaya-informaciya': typeof RuPravovayaInformaciyaRoute
   '/ru/usloviya': typeof RuUsloviyaRoute
+  '/ru/voprosy': typeof RuVoprosyRoute
   '/admin/': typeof AdminIndexRoute
   '/de/': typeof DeIndexRoute
   '/en/': typeof EnIndexRoute
@@ -382,9 +424,11 @@ export interface FileRoutesByTo {
   '/de/agb': typeof DeAgbRoute
   '/de/cookies': typeof DeCookiesRoute
   '/de/datenschutz': typeof DeDatenschutzRoute
+  '/de/faq': typeof DeFaqRoute
   '/de/impressum': typeof DeImpressumRoute
   '/de/preise': typeof DePreiseRoute
   '/en/cookies': typeof EnCookiesRoute
+  '/en/faq': typeof EnFaqRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -393,14 +437,17 @@ export interface FileRoutesByTo {
   '/es/condiciones': typeof EsCondicionesRoute
   '/es/cookies': typeof EsCookiesRoute
   '/es/precios': typeof EsPreciosRoute
+  '/es/preguntas-frecuentes': typeof EsPreguntasFrecuentesRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/fr/conditions': typeof FrConditionsRoute
   '/fr/confidentialite': typeof FrConfidentialiteRoute
   '/fr/cookies': typeof FrCookiesRoute
   '/fr/mentions-legales': typeof FrMentionsLegalesRoute
+  '/fr/questions-frequentes': typeof FrQuestionsFrequentesRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/it/condizioni': typeof ItCondizioniRoute
   '/it/cookie': typeof ItCookieRoute
+  '/it/domande-frequenti': typeof ItDomandeFrequentiRoute
   '/it/note-legali': typeof ItNoteLegaliRoute
   '/it/prezzi': typeof ItPrezziRoute
   '/it/privacy': typeof ItPrivacyRoute
@@ -409,6 +456,7 @@ export interface FileRoutesByTo {
   '/ru/konfidencialnost': typeof RuKonfidencialnostRoute
   '/ru/pravovaya-informaciya': typeof RuPravovayaInformaciyaRoute
   '/ru/usloviya': typeof RuUsloviyaRoute
+  '/ru/voprosy': typeof RuVoprosyRoute
   '/admin': typeof AdminIndexRoute
   '/de': typeof DeIndexRoute
   '/en': typeof EnIndexRoute
@@ -436,9 +484,11 @@ export interface FileRoutesById {
   '/de/agb': typeof DeAgbRoute
   '/de/cookies': typeof DeCookiesRoute
   '/de/datenschutz': typeof DeDatenschutzRoute
+  '/de/faq': typeof DeFaqRoute
   '/de/impressum': typeof DeImpressumRoute
   '/de/preise': typeof DePreiseRoute
   '/en/cookies': typeof EnCookiesRoute
+  '/en/faq': typeof EnFaqRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
   '/en/pricing': typeof EnPricingRoute
   '/en/privacy': typeof EnPrivacyRoute
@@ -447,14 +497,17 @@ export interface FileRoutesById {
   '/es/condiciones': typeof EsCondicionesRoute
   '/es/cookies': typeof EsCookiesRoute
   '/es/precios': typeof EsPreciosRoute
+  '/es/preguntas-frecuentes': typeof EsPreguntasFrecuentesRoute
   '/es/privacidad': typeof EsPrivacidadRoute
   '/fr/conditions': typeof FrConditionsRoute
   '/fr/confidentialite': typeof FrConfidentialiteRoute
   '/fr/cookies': typeof FrCookiesRoute
   '/fr/mentions-legales': typeof FrMentionsLegalesRoute
+  '/fr/questions-frequentes': typeof FrQuestionsFrequentesRoute
   '/fr/tarifs': typeof FrTarifsRoute
   '/it/condizioni': typeof ItCondizioniRoute
   '/it/cookie': typeof ItCookieRoute
+  '/it/domande-frequenti': typeof ItDomandeFrequentiRoute
   '/it/note-legali': typeof ItNoteLegaliRoute
   '/it/prezzi': typeof ItPrezziRoute
   '/it/privacy': typeof ItPrivacyRoute
@@ -463,6 +516,7 @@ export interface FileRoutesById {
   '/ru/konfidencialnost': typeof RuKonfidencialnostRoute
   '/ru/pravovaya-informaciya': typeof RuPravovayaInformaciyaRoute
   '/ru/usloviya': typeof RuUsloviyaRoute
+  '/ru/voprosy': typeof RuVoprosyRoute
   '/admin/': typeof AdminIndexRoute
   '/de/': typeof DeIndexRoute
   '/en/': typeof EnIndexRoute
@@ -491,9 +545,11 @@ export interface FileRouteTypes {
     | '/de/agb'
     | '/de/cookies'
     | '/de/datenschutz'
+    | '/de/faq'
     | '/de/impressum'
     | '/de/preise'
     | '/en/cookies'
+    | '/en/faq'
     | '/en/legal-notice'
     | '/en/pricing'
     | '/en/privacy'
@@ -502,14 +558,17 @@ export interface FileRouteTypes {
     | '/es/condiciones'
     | '/es/cookies'
     | '/es/precios'
+    | '/es/preguntas-frecuentes'
     | '/es/privacidad'
     | '/fr/conditions'
     | '/fr/confidentialite'
     | '/fr/cookies'
     | '/fr/mentions-legales'
+    | '/fr/questions-frequentes'
     | '/fr/tarifs'
     | '/it/condizioni'
     | '/it/cookie'
+    | '/it/domande-frequenti'
     | '/it/note-legali'
     | '/it/prezzi'
     | '/it/privacy'
@@ -518,6 +577,7 @@ export interface FileRouteTypes {
     | '/ru/konfidencialnost'
     | '/ru/pravovaya-informaciya'
     | '/ru/usloviya'
+    | '/ru/voprosy'
     | '/admin/'
     | '/de/'
     | '/en/'
@@ -544,9 +604,11 @@ export interface FileRouteTypes {
     | '/de/agb'
     | '/de/cookies'
     | '/de/datenschutz'
+    | '/de/faq'
     | '/de/impressum'
     | '/de/preise'
     | '/en/cookies'
+    | '/en/faq'
     | '/en/legal-notice'
     | '/en/pricing'
     | '/en/privacy'
@@ -555,14 +617,17 @@ export interface FileRouteTypes {
     | '/es/condiciones'
     | '/es/cookies'
     | '/es/precios'
+    | '/es/preguntas-frecuentes'
     | '/es/privacidad'
     | '/fr/conditions'
     | '/fr/confidentialite'
     | '/fr/cookies'
     | '/fr/mentions-legales'
+    | '/fr/questions-frequentes'
     | '/fr/tarifs'
     | '/it/condizioni'
     | '/it/cookie'
+    | '/it/domande-frequenti'
     | '/it/note-legali'
     | '/it/prezzi'
     | '/it/privacy'
@@ -571,6 +636,7 @@ export interface FileRouteTypes {
     | '/ru/konfidencialnost'
     | '/ru/pravovaya-informaciya'
     | '/ru/usloviya'
+    | '/ru/voprosy'
     | '/admin'
     | '/de'
     | '/en'
@@ -597,9 +663,11 @@ export interface FileRouteTypes {
     | '/de/agb'
     | '/de/cookies'
     | '/de/datenschutz'
+    | '/de/faq'
     | '/de/impressum'
     | '/de/preise'
     | '/en/cookies'
+    | '/en/faq'
     | '/en/legal-notice'
     | '/en/pricing'
     | '/en/privacy'
@@ -608,14 +676,17 @@ export interface FileRouteTypes {
     | '/es/condiciones'
     | '/es/cookies'
     | '/es/precios'
+    | '/es/preguntas-frecuentes'
     | '/es/privacidad'
     | '/fr/conditions'
     | '/fr/confidentialite'
     | '/fr/cookies'
     | '/fr/mentions-legales'
+    | '/fr/questions-frequentes'
     | '/fr/tarifs'
     | '/it/condizioni'
     | '/it/cookie'
+    | '/it/domande-frequenti'
     | '/it/note-legali'
     | '/it/prezzi'
     | '/it/privacy'
@@ -624,6 +695,7 @@ export interface FileRouteTypes {
     | '/ru/konfidencialnost'
     | '/ru/pravovaya-informaciya'
     | '/ru/usloviya'
+    | '/ru/voprosy'
     | '/admin/'
     | '/de/'
     | '/en/'
@@ -651,9 +723,11 @@ export interface RootRouteChildren {
   DeAgbRoute: typeof DeAgbRoute
   DeCookiesRoute: typeof DeCookiesRoute
   DeDatenschutzRoute: typeof DeDatenschutzRoute
+  DeFaqRoute: typeof DeFaqRoute
   DeImpressumRoute: typeof DeImpressumRoute
   DePreiseRoute: typeof DePreiseRoute
   EnCookiesRoute: typeof EnCookiesRoute
+  EnFaqRoute: typeof EnFaqRoute
   EnLegalNoticeRoute: typeof EnLegalNoticeRoute
   EnPricingRoute: typeof EnPricingRoute
   EnPrivacyRoute: typeof EnPrivacyRoute
@@ -662,14 +736,17 @@ export interface RootRouteChildren {
   EsCondicionesRoute: typeof EsCondicionesRoute
   EsCookiesRoute: typeof EsCookiesRoute
   EsPreciosRoute: typeof EsPreciosRoute
+  EsPreguntasFrecuentesRoute: typeof EsPreguntasFrecuentesRoute
   EsPrivacidadRoute: typeof EsPrivacidadRoute
   FrConditionsRoute: typeof FrConditionsRoute
   FrConfidentialiteRoute: typeof FrConfidentialiteRoute
   FrCookiesRoute: typeof FrCookiesRoute
   FrMentionsLegalesRoute: typeof FrMentionsLegalesRoute
+  FrQuestionsFrequentesRoute: typeof FrQuestionsFrequentesRoute
   FrTarifsRoute: typeof FrTarifsRoute
   ItCondizioniRoute: typeof ItCondizioniRoute
   ItCookieRoute: typeof ItCookieRoute
+  ItDomandeFrequentiRoute: typeof ItDomandeFrequentiRoute
   ItNoteLegaliRoute: typeof ItNoteLegaliRoute
   ItPrezziRoute: typeof ItPrezziRoute
   ItPrivacyRoute: typeof ItPrivacyRoute
@@ -678,6 +755,7 @@ export interface RootRouteChildren {
   RuKonfidencialnostRoute: typeof RuKonfidencialnostRoute
   RuPravovayaInformaciyaRoute: typeof RuPravovayaInformaciyaRoute
   RuUsloviyaRoute: typeof RuUsloviyaRoute
+  RuVoprosyRoute: typeof RuVoprosyRoute
   AdminIndexRoute: typeof AdminIndexRoute
   DeIndexRoute: typeof DeIndexRoute
   EnIndexRoute: typeof EnIndexRoute
@@ -786,6 +864,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeDatenschutzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/de/faq': {
+      id: '/de/faq'
+      path: '/de/faq'
+      fullPath: '/de/faq'
+      preLoaderRoute: typeof DeFaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/de/impressum': {
       id: '/de/impressum'
       path: '/de/impressum'
@@ -812,6 +897,13 @@ declare module '@tanstack/react-router' {
       path: '/en/cookies'
       fullPath: '/en/cookies'
       preLoaderRoute: typeof EnCookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/faq': {
+      id: '/en/faq'
+      path: '/en/faq'
+      fullPath: '/en/faq'
+      preLoaderRoute: typeof EnFaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/legal-notice': {
@@ -877,6 +969,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsPreciosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/preguntas-frecuentes': {
+      id: '/es/preguntas-frecuentes'
+      path: '/es/preguntas-frecuentes'
+      fullPath: '/es/preguntas-frecuentes'
+      preLoaderRoute: typeof EsPreguntasFrecuentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/privacidad': {
       id: '/es/privacidad'
       path: '/es/privacidad'
@@ -919,6 +1018,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrMentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fr/questions-frequentes': {
+      id: '/fr/questions-frequentes'
+      path: '/fr/questions-frequentes'
+      fullPath: '/fr/questions-frequentes'
+      preLoaderRoute: typeof FrQuestionsFrequentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/tarifs': {
       id: '/fr/tarifs'
       path: '/fr/tarifs'
@@ -945,6 +1051,13 @@ declare module '@tanstack/react-router' {
       path: '/it/cookie'
       fullPath: '/it/cookie'
       preLoaderRoute: typeof ItCookieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/it/domande-frequenti': {
+      id: '/it/domande-frequenti'
+      path: '/it/domande-frequenti'
+      fullPath: '/it/domande-frequenti'
+      preLoaderRoute: typeof ItDomandeFrequentiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/it/note-legali': {
@@ -1010,6 +1123,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RuUsloviyaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru/voprosy': {
+      id: '/ru/voprosy'
+      path: '/ru/voprosy'
+      fullPath: '/ru/voprosy'
+      preLoaderRoute: typeof RuVoprosyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/offstage/data': {
       id: '/api/offstage/data'
       path: '/api/offstage/data'
@@ -1067,9 +1187,11 @@ const rootRouteChildren: RootRouteChildren = {
   DeAgbRoute: DeAgbRoute,
   DeCookiesRoute: DeCookiesRoute,
   DeDatenschutzRoute: DeDatenschutzRoute,
+  DeFaqRoute: DeFaqRoute,
   DeImpressumRoute: DeImpressumRoute,
   DePreiseRoute: DePreiseRoute,
   EnCookiesRoute: EnCookiesRoute,
+  EnFaqRoute: EnFaqRoute,
   EnLegalNoticeRoute: EnLegalNoticeRoute,
   EnPricingRoute: EnPricingRoute,
   EnPrivacyRoute: EnPrivacyRoute,
@@ -1078,14 +1200,17 @@ const rootRouteChildren: RootRouteChildren = {
   EsCondicionesRoute: EsCondicionesRoute,
   EsCookiesRoute: EsCookiesRoute,
   EsPreciosRoute: EsPreciosRoute,
+  EsPreguntasFrecuentesRoute: EsPreguntasFrecuentesRoute,
   EsPrivacidadRoute: EsPrivacidadRoute,
   FrConditionsRoute: FrConditionsRoute,
   FrConfidentialiteRoute: FrConfidentialiteRoute,
   FrCookiesRoute: FrCookiesRoute,
   FrMentionsLegalesRoute: FrMentionsLegalesRoute,
+  FrQuestionsFrequentesRoute: FrQuestionsFrequentesRoute,
   FrTarifsRoute: FrTarifsRoute,
   ItCondizioniRoute: ItCondizioniRoute,
   ItCookieRoute: ItCookieRoute,
+  ItDomandeFrequentiRoute: ItDomandeFrequentiRoute,
   ItNoteLegaliRoute: ItNoteLegaliRoute,
   ItPrezziRoute: ItPrezziRoute,
   ItPrivacyRoute: ItPrivacyRoute,
@@ -1094,6 +1219,7 @@ const rootRouteChildren: RootRouteChildren = {
   RuKonfidencialnostRoute: RuKonfidencialnostRoute,
   RuPravovayaInformaciyaRoute: RuPravovayaInformaciyaRoute,
   RuUsloviyaRoute: RuUsloviyaRoute,
+  RuVoprosyRoute: RuVoprosyRoute,
   AdminIndexRoute: AdminIndexRoute,
   DeIndexRoute: DeIndexRoute,
   EnIndexRoute: EnIndexRoute,

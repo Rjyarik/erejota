@@ -87,7 +87,8 @@ export const Route = createFileRoute("/api/public/submit-lead")({
         try {
           const json = JSON.parse(raw);
           // Honeypot: bots filling the hidden field get a silent success and nothing is stored.
-          if (typeof json?.hp === "string" && json.hp.length > 0) return Response.json({ ok: true });
+          if (typeof json?.hp === "string" && json.hp.length > 0)
+            return Response.json({ ok: true });
           b = Body.parse(json);
         } catch {
           return Response.json({ ok: false, error: "invalid" }, { status: 400 });
@@ -125,7 +126,8 @@ export const Route = createFileRoute("/api/public/submit-lead")({
         let draft = "";
         try {
           draft = await draftProposal(b);
-          if (draft) await supabaseAdmin.from("leads").update({ proposal_draft: draft }).eq("id", row.id);
+          if (draft)
+            await supabaseAdmin.from("leads").update({ proposal_draft: draft }).eq("id", row.id);
         } catch (e) {
           console.error("proposal draft failed", e instanceof Error ? e.message : e);
         }

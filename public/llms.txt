@@ -1,18 +1,16 @@
 # EreJota
 
-> Creative studio in València, Spain (EreJota, also written Ere Jota). One team and one package for video, 3D, AI avatars, print, websites, SEO and GEO. Founder and creative director: Yaroslav Raspopov.
+> Creative studio in València, Spain (EreJota, also written Ere Jota). One team and one package for video, 3D, 360° tours, AI avatars, print and websites. Founder and creative director: Yaroslav Raspopov.
 
 ## What we make
-- Developers (new builds): 3D models from the floor plan, interiors without real photos, drone-free aerial flights, AI presenter in 26 languages.
+- Developers (new builds): 3D models from the floor plan, interiors without real photos, photorealistic renders, AI presenter in 26 languages.
 - Real estate agencies: studio-quality photos from phone photos, property videos, AI agent avatars, one account per language and audience, automatic posting.
-- Hotels and restaurants: hotel films, staff training, check-in tutorials, 360° tours, interviews, podcasts, printed menus and posters, a hundred pieces for social media from one shoot.
-- Yachts and charter: charter films, drone-free flights around the boat, reels on board, presenter for brokers in 26 languages.
-- Any business: websites, promotional material, auto-posting, SEO and GEO (being cited by ChatGPT, Gemini and Perplexity).
+- Hotels and restaurants: hotel films, staff training, check-in tutorials, interactive 360° hotel tours, interviews, podcasts, printed menus and posters, a hundred pieces for social media from one shoot.
 
 ## Pages
-- Spanish: https://erre-jota.com/es · pricing https://erre-jota.com/es/precios
-- English: https://erre-jota.com/en · pricing https://erre-jota.com/en/pricing
-- German: https://erre-jota.com/de · French: https://erre-jota.com/fr · Italian: https://erre-jota.com/it · Russian: https://erre-jota.com/ru
+- Spanish: https://erre-jota.com/es · pricing https://erre-jota.com/es/precios · FAQ https://erre-jota.com/es/preguntas-frecuentes
+- English: https://erre-jota.com/en · pricing https://erre-jota.com/en/pricing · FAQ https://erre-jota.com/en/faq
+- German: https://erre-jota.com/de (FAQ /de/faq) · French: https://erre-jota.com/fr (FAQ /fr/questions-frequentes) · Italian: https://erre-jota.com/it (FAQ /it/domande-frequenti) · Russian: https://erre-jota.com/ru (FAQ /ru/voprosy)
 
 ## Contact
 - mail@erre-jota.com · WhatsApp +34 641 959 330

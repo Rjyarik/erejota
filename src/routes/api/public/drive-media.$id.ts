@@ -6,8 +6,12 @@ export const Route = createFileRoute("/api/public/drive-media/$id")({
   server: {
     handlers: {
       GET: async ({ request, params }) => {
-        const { items, thumbs } = await listDrive().catch(() => ({ items: [], thumbs: new Map<string, string>() }));
-        if (!items.some((i) => i.id === params.id)) return new Response("Not found", { status: 404 });
+        const { items, thumbs } = await listDrive().catch(() => ({
+          items: [],
+          thumbs: new Map<string, string>(),
+        }));
+        if (!items.some((i) => i.id === params.id))
+          return new Response("Not found", { status: 404 });
         const thumb = new URL(request.url).searchParams.has("thumb");
         let upstream: Response;
         if (thumb) {

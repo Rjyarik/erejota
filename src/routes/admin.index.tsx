@@ -3,7 +3,14 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { TouchCard, type TouchRow } from "@/components/admin/TouchCard";
-import { groupTouches, isAllowedEmail, isoDate, type GroupKey, type Project, type StatusAction } from "@/lib/admin/queue";
+import {
+  groupTouches,
+  isAllowedEmail,
+  isoDate,
+  type GroupKey,
+  type Project,
+  type StatusAction,
+} from "@/lib/admin/queue";
 
 export const Route = createFileRoute("/admin/")({
   ssr: false,
@@ -64,15 +71,13 @@ function QueuePage() {
     setRows(null);
     let q = supabase.from("crm_touches").select(SELECT).eq("project", project);
     if (project === "rauyryu" && country !== "all") q = q.eq("account.country", country);
-    q
-      .order("created_at", { ascending: true })
-      .then(({ data, error: err }) => {
-        if (!alive) return;
-        if (err) {
-          setError("Не удалось загрузить касания: " + err.message);
-          setRows([]);
-        } else setRows((data ?? []) as unknown as TouchRow[]);
-      });
+    q.order("created_at", { ascending: true }).then(({ data, error: err }) => {
+      if (!alive) return;
+      if (err) {
+        setError("Не удалось загрузить касания: " + err.message);
+        setRows([]);
+      } else setRows((data ?? []) as unknown as TouchRow[]);
+    });
     return () => {
       alive = false;
     };
@@ -87,7 +92,9 @@ function QueuePage() {
     const { error: err } = await supabase.from("crm_touches").update(a.patch).eq("id", t.id);
     if (err) {
       setRows((rs) => rs?.map((r) => (r.id === t.id ? before : r)) ?? rs);
-      setError(`Не удалось сохранить «${a.label}» для ${t.account?.company ?? "касания"}: ${err.message}`);
+      setError(
+        `Не удалось сохранить «${a.label}» для ${t.account?.company ?? "касания"}: ${err.message}`,
+      );
     }
   }
 
@@ -102,7 +109,11 @@ function QueuePage() {
     <AdminShell email={email}>
       <h1 className="mt-6 text-2xl font-semibold tracking-tight">Очередь касаний</h1>
 
-      <div role="tablist" aria-label="Проект" className="mt-4 inline-flex rounded-full border border-border p-1">
+      <div
+        role="tablist"
+        aria-label="Проект"
+        className="mt-4 inline-flex rounded-full border border-border p-1"
+      >
         {PROJECTS.map((p) => (
           <button
             key={p.id}
@@ -111,7 +122,9 @@ function QueuePage() {
             onClick={() => setProject(p.id)}
             className={
               "min-h-10 rounded-full px-4 text-sm " +
-              (project === p.id ? "bg-primary font-medium text-primary-foreground" : "text-foreground")
+              (project === p.id
+                ? "bg-primary font-medium text-primary-foreground"
+                : "text-foreground")
             }
           >
             {p.label}
@@ -129,7 +142,9 @@ function QueuePage() {
               onClick={() => setCountry(c.id)}
               className={
                 "min-h-10 rounded-full border px-4 text-sm " +
-                (country === c.id ? "border-primary font-medium text-primary" : "border-border text-foreground")
+                (country === c.id
+                  ? "border-primary font-medium text-primary"
+                  : "border-border text-foreground")
               }
             >
               {c.label}
@@ -148,7 +163,10 @@ function QueuePage() {
       </div>
 
       {error && (
-        <div role="alert" className="mt-4 rounded-xl border border-destructive p-3 text-sm text-destructive">
+        <div
+          role="alert"
+          className="mt-4 rounded-xl border border-destructive p-3 text-sm text-destructive"
+        >
           {error}
         </div>
       )}

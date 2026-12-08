@@ -3,7 +3,15 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { isAllowedEmail, type Project } from "@/lib/admin/queue";
-import { NO_TOUCH, PRIORITY_LABEL, bestContact, sortLeads, touchLabel, withScheme, type LeadContact } from "@/lib/admin/leads";
+import {
+  NO_TOUCH,
+  PRIORITY_LABEL,
+  bestContact,
+  sortLeads,
+  touchLabel,
+  withScheme,
+  type LeadContact,
+} from "@/lib/admin/leads";
 
 export const Route = createFileRoute("/admin/leads")({
   ssr: false,
@@ -36,9 +44,17 @@ const PROJECTS: { id: Project; label: string }[] = [
 ];
 
 interface Lead {
-  id: string; company: string; priority: string | null; city: string | null; niche: string | null;
-  hook: string | null; website: string | null; instagram: string | null; linkedin: string | null;
-  source: string | null; created_at: string | null;
+  id: string;
+  company: string;
+  priority: string | null;
+  city: string | null;
+  niche: string | null;
+  hook: string | null;
+  website: string | null;
+  instagram: string | null;
+  linkedin: string | null;
+  source: string | null;
+  created_at: string | null;
   crm_contacts: LeadContact[];
   crm_touches: { step: number; status: string }[];
 }
@@ -50,23 +66,43 @@ const PILL: Record<string, string> = {
 };
 
 function distinct(rows: Lead[], k: "city" | "niche" | "priority") {
-  return Array.from(new Set(rows.map((r) => r[k]).filter((v): v is string => !!v))).sort((a, b) => a.localeCompare(b, "ru"));
+  return Array.from(new Set(rows.map((r) => r[k]).filter((v): v is string => !!v))).sort((a, b) =>
+    a.localeCompare(b, "ru"),
+  );
 }
 
 function Copy({ value }: { value: string }) {
   const [done, setDone] = useState(false);
   return (
-    <button type="button" onClick={(e) => { e.stopPropagation(); navigator.clipboard?.writeText(value).then(() => { setDone(true); setTimeout(() => setDone(false), 1200); }); }}
-      className="underline decoration-dotted underline-offset-2" title="Скопировать">
-      {value}{done && <span className="ml-2 text-xs text-muted-foreground">скопировано</span>}
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        navigator.clipboard?.writeText(value).then(() => {
+          setDone(true);
+          setTimeout(() => setDone(false), 1200);
+        });
+      }}
+      className="underline decoration-dotted underline-offset-2"
+      title="Скопировать"
+    >
+      {value}
+      {done && <span className="ml-2 text-xs text-muted-foreground">скопировано</span>}
     </button>
   );
 }
 
 function LinkBtn({ href, label }: { href: string; label: string }) {
   return (
-    <a href={withScheme(href)} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
-      className="inline-flex min-h-10 items-center rounded-full border border-border px-4 text-sm">{label}</a>
+    <a
+      href={withScheme(href)}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="inline-flex min-h-10 items-center rounded-full border border-border px-4 text-sm"
+    >
+      {label}
+    </a>
   );
 }
 
@@ -83,31 +119,56 @@ function LeadsPage() {
 
   useEffect(() => {
     let alive = true;
-    setRows(null); setError(null); setCity("all"); setNiche("all"); setPrio("all"); setOpen(null);
+    setRows(null);
+    setError(null);
+    setCity("all");
+    setNiche("all");
+    setPrio("all");
+    setOpen(null);
     supabase
       .from("crm_accounts")
-      .select("id, company, priority, city, niche, hook, website, instagram, linkedin, source, created_at, crm_contacts(person, role, email, phone, channel_url, created_at), crm_touches(step, status)")
+      .select(
+        "id, company, priority, city, niche, hook, website, instagram, linkedin, source, created_at, crm_contacts(person, role, email, phone, channel_url, created_at), crm_touches(step, status)",
+      )
       .eq("project", project)
       .range(0, 4999)
       .then(({ data, error: err }) => {
         if (!alive) return;
-        if (err) { setError("Не удалось загрузить компании: " + err.message); return; }
+        if (err) {
+          setError("Не удалось загрузить компании: " + err.message);
+          return;
+        }
         const list = ((data ?? []) as unknown as Lead[]).map((r) => ({
           ...r,
-          crm_contacts: [...r.crm_contacts].sort((a, b) => (a.created_at ?? "").localeCompare(b.created_at ?? "")),
+          crm_contacts: [...r.crm_contacts].sort((a, b) =>
+            (a.created_at ?? "").localeCompare(b.created_at ?? ""),
+          ),
         }));
         setRows(sortLeads(list));
       });
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+    };
   }, [project]);
 
   const all = rows ?? [];
-  const opts = useMemo(() => ({ city: distinct(all, "city"), niche: distinct(all, "niche"), priority: distinct(all, "priority") }), [rows]);
+  const opts = useMemo(
+    () => ({
+      city: distinct(all, "city"),
+      niche: distinct(all, "niche"),
+      priority: distinct(all, "priority"),
+    }),
+    [rows],
+  );
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return all.filter((r) =>
-      (!s || r.company.toLowerCase().includes(s)) &&
-      (city === "all" || r.city === city) && (niche === "all" || r.niche === niche) && (prio === "all" || r.priority === prio));
+    return all.filter(
+      (r) =>
+        (!s || r.company.toLowerCase().includes(s)) &&
+        (city === "all" || r.city === city) &&
+        (niche === "all" || r.niche === niche) &&
+        (prio === "all" || r.priority === prio),
+    );
   }, [rows, q, city, niche, prio]);
 
   const tiles = [
@@ -122,10 +183,24 @@ function LeadsPage() {
     <AdminShell email={email}>
       <h1 className="mt-6 text-2xl font-semibold tracking-tight">Лиды</h1>
 
-      <div role="tablist" aria-label="Проект" className="mt-4 inline-flex rounded-full border border-border p-1">
+      <div
+        role="tablist"
+        aria-label="Проект"
+        className="mt-4 inline-flex rounded-full border border-border p-1"
+      >
         {PROJECTS.map((p) => (
-          <button key={p.id} role="tab" aria-selected={project === p.id} onClick={() => setProject(p.id)}
-            className={"min-h-10 rounded-full px-4 text-sm " + (project === p.id ? "bg-primary font-medium text-primary-foreground" : "text-foreground")}>
+          <button
+            key={p.id}
+            role="tab"
+            aria-selected={project === p.id}
+            onClick={() => setProject(p.id)}
+            className={
+              "min-h-10 rounded-full px-4 text-sm " +
+              (project === p.id
+                ? "bg-primary font-medium text-primary-foreground"
+                : "text-foreground")
+            }
+          >
             {p.label}
           </button>
         ))}
@@ -141,7 +216,12 @@ function LeadsPage() {
       </div>
 
       {error ? (
-        <div role="alert" className="mt-6 rounded-xl border border-destructive p-3 text-sm text-destructive">{error}</div>
+        <div
+          role="alert"
+          className="mt-6 rounded-xl border border-destructive p-3 text-sm text-destructive"
+        >
+          {error}
+        </div>
       ) : rows === null ? (
         <p className="mt-8 text-sm text-muted-foreground">Загружаем…</p>
       ) : rows.length === 0 ? (
@@ -151,23 +231,64 @@ function LeadsPage() {
           <div className="mt-6 flex flex-wrap items-center gap-2">
             <label className="flex-1 min-w-[180px]">
               <span className="sr-only">Поиск по компании</span>
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск по компании" className={sel + " w-full"} />
+              <input
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Поиск по компании"
+                className={sel + " w-full"}
+              />
             </label>
-            <span className="text-sm text-muted-foreground">{filtered.length} из {rows.length}</span>
+            <span className="text-sm text-muted-foreground">
+              {filtered.length} из {rows.length}
+            </span>
           </div>
           <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <label><span className="sr-only">Город</span>
-              <select value={city} onChange={(e) => setCity(e.target.value)} className={sel + " w-full"}>
-                <option value="all">Город: все</option>{opts.city.map((v) => <option key={v} value={v}>{v}</option>)}
-              </select></label>
-            <label><span className="sr-only">Ниша</span>
-              <select value={niche} onChange={(e) => setNiche(e.target.value)} className={sel + " w-full"}>
-                <option value="all">Ниша: все</option>{opts.niche.map((v) => <option key={v} value={v}>{v}</option>)}
-              </select></label>
-            <label><span className="sr-only">Приоритет</span>
-              <select value={prio} onChange={(e) => setPrio(e.target.value)} className={sel + " w-full"}>
-                <option value="all">Приоритет: все</option>{opts.priority.map((v) => <option key={v} value={v}>{PRIORITY_LABEL[v] ?? v}</option>)}
-              </select></label>
+            <label>
+              <span className="sr-only">Город</span>
+              <select
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className={sel + " w-full"}
+              >
+                <option value="all">Город: все</option>
+                {opts.city.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">Ниша</span>
+              <select
+                value={niche}
+                onChange={(e) => setNiche(e.target.value)}
+                className={sel + " w-full"}
+              >
+                <option value="all">Ниша: все</option>
+                {opts.niche.map((v) => (
+                  <option key={v} value={v}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span className="sr-only">Приоритет</span>
+              <select
+                value={prio}
+                onChange={(e) => setPrio(e.target.value)}
+                className={sel + " w-full"}
+              >
+                <option value="all">Приоритет: все</option>
+                {opts.priority.map((v) => (
+                  <option key={v} value={v}>
+                    {PRIORITY_LABEL[v] ?? v}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           {filtered.length === 0 ? (
@@ -193,46 +314,111 @@ function LeadsPage() {
                     const contactLinks = r.crm_contacts.filter((c) => c.channel_url);
                     return (
                       <Fragment key={r.id}>
-                        <tr className="cursor-pointer border-b border-border align-top hover:bg-muted/50" onClick={() => setOpen(isOpen ? null : r.id)}
-                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(isOpen ? null : r.id); } }}
-                          tabIndex={0} aria-expanded={isOpen}>
+                        <tr
+                          className="cursor-pointer border-b border-border align-top hover:bg-muted/50"
+                          onClick={() => setOpen(isOpen ? null : r.id)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setOpen(isOpen ? null : r.id);
+                            }
+                          }}
+                          tabIndex={0}
+                          aria-expanded={isOpen}
+                        >
                           <td className="p-3 font-semibold">{r.company}</td>
-                          <td className="p-3">{r.priority && (
-                            <span className={"whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium " + (PILL[r.priority] ?? PILL["low"])}>
-                              {PRIORITY_LABEL[r.priority] ?? r.priority}</span>)}</td>
+                          <td className="p-3">
+                            {r.priority && (
+                              <span
+                                className={
+                                  "whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium " +
+                                  (PILL[r.priority] ?? PILL["low"])
+                                }
+                              >
+                                {PRIORITY_LABEL[r.priority] ?? r.priority}
+                              </span>
+                            )}
+                          </td>
                           <td className="hidden p-3 md:table-cell">{r.city}</td>
                           <td className="hidden p-3 md:table-cell">{r.niche}</td>
-                          <td className="hidden max-w-[180px] truncate p-3 md:table-cell">{bestContact(r.crm_contacts)}</td>
-                          <td className={"p-3 whitespace-nowrap " + (label === NO_TOUCH ? "text-muted-foreground" : "")}>{label}</td>
+                          <td className="hidden max-w-[180px] truncate p-3 md:table-cell">
+                            {bestContact(r.crm_contacts)}
+                          </td>
+                          <td
+                            className={
+                              "p-3 whitespace-nowrap " +
+                              (label === NO_TOUCH ? "text-muted-foreground" : "")
+                            }
+                          >
+                            {label}
+                          </td>
                         </tr>
                         {isOpen && (
                           <tr className="border-b border-border bg-muted/30">
                             <td colSpan={6} className="space-y-4 p-4">
                               <div className="flex flex-wrap gap-2 md:hidden text-xs">
-                                {[r.city, r.niche].filter(Boolean).map((v) => <span key={v} className="rounded-full border border-border px-2 py-0.5">{v}</span>)}
+                                {[r.city, r.niche].filter(Boolean).map((v) => (
+                                  <span
+                                    key={v}
+                                    className="rounded-full border border-border px-2 py-0.5"
+                                  >
+                                    {v}
+                                  </span>
+                                ))}
                               </div>
-                              {r.hook && <p className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed">{r.hook}</p>}
+                              {r.hook && (
+                                <p className="max-w-[65ch] whitespace-pre-line text-base leading-relaxed">
+                                  {r.hook}
+                                </p>
+                              )}
                               <div className="space-y-3">
-                                {r.crm_contacts.length ? r.crm_contacts.map((c, i) => (
-                                  <div key={i} className="space-y-0.5">
-                                    {c.person && <div className="font-medium">{c.person}</div>}
-                                    {c.role && <div className="text-muted-foreground">{c.role}</div>}
-                                    {c.email && <div><Copy value={c.email} /></div>}
-                                    {c.phone && <div><Copy value={c.phone} /></div>}
-                                  </div>
-                                )) : <div className="text-muted-foreground">Контактов нет</div>}
+                                {r.crm_contacts.length ? (
+                                  r.crm_contacts.map((c, i) => (
+                                    <div key={i} className="space-y-0.5">
+                                      {c.person && <div className="font-medium">{c.person}</div>}
+                                      {c.role && (
+                                        <div className="text-muted-foreground">{c.role}</div>
+                                      )}
+                                      {c.email && (
+                                        <div>
+                                          <Copy value={c.email} />
+                                        </div>
+                                      )}
+                                      {c.phone && (
+                                        <div>
+                                          <Copy value={c.phone} />
+                                        </div>
+                                      )}
+                                    </div>
+                                  ))
+                                ) : (
+                                  <div className="text-muted-foreground">Контактов нет</div>
+                                )}
                               </div>
-                              {(r.website || r.instagram || r.linkedin || contactLinks.length > 0) && (
+                              {(r.website ||
+                                r.instagram ||
+                                r.linkedin ||
+                                contactLinks.length > 0) && (
                                 <div className="flex flex-wrap gap-2">
                                   {r.website && <LinkBtn href={r.website} label="Сайт" />}
                                   {r.instagram && <LinkBtn href={r.instagram} label="Instagram" />}
                                   {r.linkedin && <LinkBtn href={r.linkedin} label="LinkedIn" />}
-                                  {contactLinks.map((c, i) => <LinkBtn key={i} href={c.channel_url!} label={c.person ? `Профиль: ${c.person}` : "Профиль"} />)}
+                                  {contactLinks.map((c, i) => (
+                                    <LinkBtn
+                                      key={i}
+                                      href={c.channel_url!}
+                                      label={c.person ? `Профиль: ${c.person}` : "Профиль"}
+                                    />
+                                  ))}
                                 </div>
                               )}
                               <div className="text-xs text-muted-foreground">
                                 {r.source && <div className="break-all">Источник: {r.source}</div>}
-                                {r.created_at && <div>Добавлено: {new Date(r.created_at).toLocaleDateString("ru-RU")}</div>}
+                                {r.created_at && (
+                                  <div>
+                                    Добавлено: {new Date(r.created_at).toLocaleDateString("ru-RU")}
+                                  </div>
+                                )}
                               </div>
                             </td>
                           </tr>

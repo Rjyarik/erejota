@@ -3,9 +3,9 @@ import { LOCALES, paths } from "@/content";
 
 const SITE = "https://erre-jota.com";
 
-// Home and pricing in every language, with hreflang alternates, for search engines and AI crawlers.
+// Home, pricing and FAQ in every language, with hreflang alternates, for search engines and AI crawlers.
 function sitemap() {
-  const pages = ["home", "prices"] as const;
+  const pages = ["home", "prices", "faq"] as const;
   const urls = pages.flatMap((p) =>
     LOCALES.map((l) => {
       const alts = LOCALES.map(

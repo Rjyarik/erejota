@@ -40,7 +40,11 @@ const COUNTRIES: { id: "all" | "es" | "ru"; label: string }[] = [
 ];
 const PAGE = 50;
 
-interface Contact { person: string | null; role: string | null; channel_url: string | null }
+interface Contact {
+  person: string | null;
+  role: string | null;
+  channel_url: string | null;
+}
 interface AccountRow {
   id: string;
   company: string;
@@ -54,7 +58,11 @@ interface AccountRow {
   crm_contacts: Contact[];
 }
 
-const LINK = { target: "_blank", rel: "noopener noreferrer", className: "text-primary underline underline-offset-2" } as const;
+const LINK = {
+  target: "_blank",
+  rel: "noopener noreferrer",
+  className: "text-primary underline underline-offset-2",
+} as const;
 
 function CompaniesPage() {
   const { email } = Route.useRouteContext();
@@ -72,7 +80,9 @@ function CompaniesPage() {
     setNiche("all");
     let q = supabase
       .from("crm_accounts")
-      .select("id, company, city, niche, hook, website, source, created_at, crm_touches(id), crm_contacts(person, role, channel_url)")
+      .select(
+        "id, company, city, niche, hook, website, source, created_at, crm_touches(id), crm_contacts(person, role, channel_url)",
+      )
       .eq("project", project);
     if (project === "rauyryu" && country !== "all") q = q.eq("country", country);
     q.order("created_at", { ascending: true })
@@ -83,9 +93,13 @@ function CompaniesPage() {
           setError("Не удалось загрузить компании: " + err.message);
           setRows([]);
         } else {
-          const list = ((data ?? []) as unknown as AccountRow[]).filter((a) => a.crm_touches.length === 0);
+          const list = ((data ?? []) as unknown as AccountRow[]).filter(
+            (a) => a.crm_touches.length === 0,
+          );
           // stable sort keeps created_at order inside each group
-          list.sort((a, b) => Number(b.crm_contacts.length > 0) - Number(a.crm_contacts.length > 0));
+          list.sort(
+            (a, b) => Number(b.crm_contacts.length > 0) - Number(a.crm_contacts.length > 0),
+          );
           setRows(list);
         }
       });
@@ -97,19 +111,39 @@ function CompaniesPage() {
   useEffect(() => setShown(PAGE), [project, country, niche]);
 
   const niches = useMemo(
-    () => Array.from(new Set((rows ?? []).map((r) => r.niche).filter((n): n is string => !!n))).sort((a, b) => a.localeCompare(b)),
+    () =>
+      Array.from(new Set((rows ?? []).map((r) => r.niche).filter((n): n is string => !!n))).sort(
+        (a, b) => a.localeCompare(b),
+      ),
     [rows],
   );
-  const filtered = useMemo(() => (rows ?? []).filter((r) => niche === "all" || r.niche === niche), [rows, niche]);
+  const filtered = useMemo(
+    () => (rows ?? []).filter((r) => niche === "all" || r.niche === niche),
+    [rows, niche],
+  );
 
   return (
     <AdminShell email={email}>
       <h1 className="mt-6 text-2xl font-semibold tracking-tight">Компании без касаний</h1>
 
-      <div role="tablist" aria-label="Проект" className="mt-4 inline-flex rounded-full border border-border p-1">
+      <div
+        role="tablist"
+        aria-label="Проект"
+        className="mt-4 inline-flex rounded-full border border-border p-1"
+      >
         {PROJECTS.map((p) => (
-          <button key={p.id} role="tab" aria-selected={project === p.id} onClick={() => setProject(p.id)}
-            className={"min-h-10 rounded-full px-4 text-sm " + (project === p.id ? "bg-primary font-medium text-primary-foreground" : "text-foreground")}>
+          <button
+            key={p.id}
+            role="tab"
+            aria-selected={project === p.id}
+            onClick={() => setProject(p.id)}
+            className={
+              "min-h-10 rounded-full px-4 text-sm " +
+              (project === p.id
+                ? "bg-primary font-medium text-primary-foreground"
+                : "text-foreground")
+            }
+          >
             {p.label}
           </button>
         ))}
@@ -118,8 +152,18 @@ function CompaniesPage() {
       {project === "rauyryu" && (
         <div role="tablist" aria-label="Страна" className="mt-3 ml-1 flex gap-2">
           {COUNTRIES.map((c) => (
-            <button key={c.id} role="tab" aria-selected={country === c.id} onClick={() => setCountry(c.id)}
-              className={"min-h-10 rounded-full border px-4 text-sm " + (country === c.id ? "border-primary font-medium text-primary" : "border-border text-foreground")}>
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={country === c.id}
+              onClick={() => setCountry(c.id)}
+              className={
+                "min-h-10 rounded-full border px-4 text-sm " +
+                (country === c.id
+                  ? "border-primary font-medium text-primary"
+                  : "border-border text-foreground")
+              }
+            >
               {c.label}
             </button>
           ))}
@@ -129,10 +173,17 @@ function CompaniesPage() {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="text-sm">
           <span className="sr-only">Ниша</span>
-          <select value={niche} onChange={(e) => setNiche(e.target.value)}
-            className="min-h-11 max-w-[280px] rounded-xl border border-input bg-background px-3 text-sm">
+          <select
+            value={niche}
+            onChange={(e) => setNiche(e.target.value)}
+            className="min-h-11 max-w-[280px] rounded-xl border border-input bg-background px-3 text-sm"
+          >
             <option value="all">Все ниши</option>
-            {niches.map((n) => <option key={n} value={n}>{n}</option>)}
+            {niches.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
           </select>
         </label>
         <div className="rounded-2xl border border-border px-3 py-2">
@@ -141,9 +192,18 @@ function CompaniesPage() {
         </div>
       </div>
 
-      {error && <div role="alert" className="mt-4 rounded-xl border border-destructive p-3 text-sm text-destructive">{error}</div>}
+      {error && (
+        <div
+          role="alert"
+          className="mt-4 rounded-xl border border-destructive p-3 text-sm text-destructive"
+        >
+          {error}
+        </div>
+      )}
       {rows === null && <p className="mt-8 text-sm text-muted-foreground">Загружаем…</p>}
-      {rows && filtered.length === 0 && !error && <p className="mt-8 text-sm text-muted-foreground">Таких компаний нет.</p>}
+      {rows && filtered.length === 0 && !error && (
+        <p className="mt-8 text-sm text-muted-foreground">Таких компаний нет.</p>
+      )}
 
       <div className="mt-6 space-y-3">
         {filtered.slice(0, shown).map((a) => (
@@ -152,7 +212,12 @@ function CompaniesPage() {
             {(a.city || a.niche) && (
               <div className="mt-2 flex flex-wrap gap-2">
                 {[a.city, a.niche].filter(Boolean).map((c) => (
-                  <span key={c} className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">{c}</span>
+                  <span
+                    key={c}
+                    className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground"
+                  >
+                    {c}
+                  </span>
                 ))}
               </div>
             )}
@@ -162,7 +227,15 @@ function CompaniesPage() {
                 a.crm_contacts.map((c, i) => (
                   <div key={i}>
                     {[c.person, c.role].filter(Boolean).join(" · ") || "Контакт"}
-                    {c.channel_url && <> · <a href={c.channel_url} {...LINK}>Профиль</a></>}
+                    {c.channel_url && (
+                      <>
+                        {" "}
+                        ·{" "}
+                        <a href={c.channel_url} {...LINK}>
+                          Профиль
+                        </a>
+                      </>
+                    )}
                   </div>
                 ))
               ) : (
@@ -171,8 +244,16 @@ function CompaniesPage() {
             </div>
             {(a.website || a.source) && (
               <div className="mt-2 flex gap-4 text-sm">
-                {a.website && <a href={a.website} {...LINK}>Сайт</a>}
-                {a.source && <a href={a.source} {...LINK}>Источник</a>}
+                {a.website && (
+                  <a href={a.website} {...LINK}>
+                    Сайт
+                  </a>
+                )}
+                {a.source && (
+                  <a href={a.source} {...LINK}>
+                    Источник
+                  </a>
+                )}
               </div>
             )}
           </article>
@@ -180,8 +261,10 @@ function CompaniesPage() {
       </div>
 
       {filtered.length > shown && (
-        <button onClick={() => setShown((s) => s + PAGE)}
-          className="mt-6 min-h-11 w-full rounded-full border border-border text-sm">
+        <button
+          onClick={() => setShown((s) => s + PAGE)}
+          className="mt-6 min-h-11 w-full rounded-full border border-border text-sm"
+        >
           Показать ещё ({filtered.length - shown})
         </button>
       )}

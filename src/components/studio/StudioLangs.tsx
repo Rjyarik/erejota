@@ -19,7 +19,7 @@ export function StudioLangs({
   P,
   size,
 }: {
-  P: { locale: Locale; page: "home" | "prices" };
+  P: { locale: Locale; page: "home" | "prices" | "faq" };
   size?: string;
 }) {
   const [open, setOpen] = useState(false);
