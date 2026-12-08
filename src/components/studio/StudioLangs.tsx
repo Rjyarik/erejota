@@ -57,9 +57,9 @@ export function StudioLangs({
           gap: sm ? 4 : 6,
           padding: sm ? "4px 7px" : "9px 12px",
           borderRadius: 3,
-          border: `1px solid ${open ? "#b07a43" : "#ffffff30"}`,
-          background: open ? "#5e3a1b" : "#0c0e12cc",
-          color: "#f4ecdc",
+          border: `1px solid ${open ? "#b07a43" : "#00000026"}`,
+          background: open ? "#f3e7d6" : "#ffffff",
+          color: "#16181d",
           font: `700 ${sm ? 11 : 13}px 'Inter Tight', sans-serif`,
           userSelect: "none",
         }}
@@ -97,9 +97,9 @@ export function StudioLangs({
           padding: 4,
           borderRadius: 4,
           border: "1px solid #8a5a2b",
-          background: "#0b0d10f5",
+          background: "#ffffff",
           backdropFilter: "blur(14px)",
-          boxShadow: "0 18px 40px -12px #000c",
+          boxShadow: "0 18px 40px -14px #0004",
         }}
       >
         {LOCALES.map((l) => (
@@ -117,7 +117,7 @@ export function StudioLangs({
               borderRadius: 3,
               background:
                 l === P.locale ? "linear-gradient(160deg, #b07a43, #5e3a1b)" : "transparent",
-              color: "#f4ecdc",
+              color: l === P.locale ? "#fbf3e4" : "#16181d",
               textDecoration: "none",
               font: "600 14px 'Inter Tight', sans-serif",
             }}

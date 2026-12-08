@@ -19,9 +19,9 @@ const field: CSSProperties = {
   boxSizing: "border-box",
   padding: "10px 12px",
   borderRadius: 12,
-  border: "1px solid #ffffff2e",
-  background: "#ffffff08",
-  color: "#f4ecdc",
+  border: "1px solid #0000002e",
+  background: "#00000008",
+  color: "#16181d",
   font: "15px 'Inter Tight', system-ui, sans-serif",
 };
 
@@ -155,8 +155,8 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
               alignSelf: m.role === "user" ? "flex-end" : "flex-start",
               padding: "10px 13px",
               borderRadius: m.role === "user" ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
-              background: m.role === "user" ? gold : "#ffffff10",
-              color: m.role === "user" ? "#fbf3e4" : "#f4ecdc",
+              background: m.role === "user" ? gold : "#00000010",
+              color: m.role === "user" ? "#fbf3e4" : "#16181d",
               fontSize: 15,
               lineHeight: 1.45,
               whiteSpace: "pre-wrap",
@@ -165,7 +165,7 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
             {m.text}
           </p>
         ))}
-        {typing && <p style={{ margin: 0, fontSize: 13, color: "#a39f95" }}>{d.chat.typing}</p>}
+        {typing && <p style={{ margin: 0, fontSize: 13, color: "#5d6068" }}>{d.chat.typing}</p>}
         {summary && state !== "ok" && (
           <div
             style={{
@@ -174,12 +174,12 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
               padding: 12,
               borderRadius: 14,
               border: "1px solid #8a5a2b",
-              background: "#ffffff06",
+              background: "#00000006",
             }}
           >
             <b style={{ fontSize: 15 }}>{d.chat.summary_title}</b>
             {BRIEF_KEYS.map((k, i) => (
-              <label key={k} style={{ display: "grid", gap: 4, fontSize: 12.5, color: "#c4bfb3" }}>
+              <label key={k} style={{ display: "grid", gap: 4, fontSize: 12.5, color: "#5d6068" }}>
                 <span>
                   {d.brief.labels[i]}
                   {OPTIONAL.includes(k) ? ` (${d.form.optional})` : ""}
@@ -199,7 +199,7 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
                     style={field}
                   />
                 )}
-                {errs[k] && <span style={{ color: "#ffb08a" }}>{errs[k]}</span>}
+                {errs[k] && <span style={{ color: "#c2410c" }}>{errs[k]}</span>}
               </label>
             ))}
             <label style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13.5 }}>
@@ -231,7 +231,7 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
         {state === "ok" && (
           <p style={{ margin: 0, fontSize: 15 }}>{fill(d.chat.success, { email: fields.email })}</p>
         )}
-        {error && <p style={{ margin: 0, fontSize: 13.5, color: "#ffb08a" }}>{error}</p>}
+        {error && <p style={{ margin: 0, fontSize: 13.5, color: "#c2410c" }}>{error}</p>}
       </div>
       {chips.length > 0 && (
         <div style={{ display: "flex", gap: 6, overflowX: "auto", scrollbarWidth: "none" }}>
@@ -244,9 +244,9 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
                 flex: "0 0 auto",
                 padding: "8px 11px",
                 borderRadius: 3,
-                border: "1px solid #ffffff30",
-                background: "#ffffff08",
-                color: "#f4ecdc",
+                border: "1px solid #00000030",
+                background: "#00000008",
+                color: "#16181d",
                 font: "600 13px 'Inter Tight', sans-serif",
               }}
             >
@@ -289,7 +289,7 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
           ↑
         </button>
       </form>
-      <p style={{ margin: 0, fontSize: 11.5, color: "#8f8a80", lineHeight: 1.4 }}>
+      <p style={{ margin: 0, fontSize: 11.5, color: "#5d6068", lineHeight: 1.4 }}>
         {d.chat.disclosure}
       </p>
     </div>

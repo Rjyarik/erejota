@@ -134,7 +134,7 @@ export function studioHead(locale: Locale, page: Page) {
     meta: [
       { title: m.title },
       { name: "description", content: m.description },
-      { name: "theme-color", content: "#07080a" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:title", content: m.title },
       { property: "og:description", content: m.description },
       { property: "og:type", content: "website" },

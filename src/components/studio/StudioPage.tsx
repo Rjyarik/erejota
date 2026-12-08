@@ -19,9 +19,9 @@ const RESET = `
 .ej-studio :where(a){text-decoration:underline}
 .ej-studio :where(button,input,textarea){font:inherit;color:inherit}
 .ej-studio [id]{scroll-margin-top:0}
-html:has(.ej-studio){scroll-behavior:auto;background:#07080a}
-body:has(.ej-studio){margin:0;background:#07080a;color:#f4ecdc}
-.ej-m{position:fixed;inset:0;overflow:hidden;background:#07080a}
+html:has(.ej-studio){scroll-behavior:auto;background:#ffffff}
+body:has(.ej-studio){margin:0;background:#ffffff;color:#16181d}
+.ej-m{position:fixed;inset:0;overflow:hidden;background:#ffffff}
 .ej-m>.ej-z{zoom:var(--z,1);width:390px;height:calc(100dvh / var(--z,1));margin:0 auto}
 .ej-m>.ej-z>div{height:100%!important;width:390px!important}
 @media (max-width:820px){.ej-desk-wait{visibility:hidden}}
