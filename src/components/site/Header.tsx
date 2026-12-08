@@ -11,7 +11,10 @@ export function LangSwitch({ className }: { className?: string }) {
   const { locale, page, d } = useSite();
   const [open, setOpen] = useState(false);
   return (
-    <nav aria-label={d.nav.lang_label} className={cn("relative text-[13px] font-medium", className)}>
+    <nav
+      aria-label={d.nav.lang_label}
+      className={cn("relative text-[13px] font-medium", className)}
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -22,14 +25,17 @@ export function LangSwitch({ className }: { className?: string }) {
       >
         <span className="sr-only">{d.nav.lang_label}: </span>
         {locale}
-        <ChevronDown className={cn("size-3.5 transition-transform", open && "rotate-180")} aria-hidden="true" />
+        <ChevronDown
+          className={cn("size-3.5 transition-transform", open && "rotate-180")}
+          aria-hidden="true"
+        />
       </button>
       {open && (
         <ul className="glass absolute right-0 top-full z-50 mt-1 grid min-w-40 rounded-[16px] bg-background/90! p-1.5 font-semibold">
           {LOCALES.map((l) => (
             <li key={l}>
               <Link
-                to={paths[l][page]}
+                to={paths[l][page] as string as never}
                 hrefLang={l}
                 lang={l}
                 onClick={() => setOpen(false)}
@@ -51,7 +57,13 @@ export function LangSwitch({ className }: { className?: string }) {
 }
 
 export const navLabel = (d: Dict, k: InnerPage) =>
-  ({ formats: d.nav.formats, how: d.nav.pricing, prices: d.nav.prices, faq: d.nav.faq, contact: d.nav.contact })[k];
+  ({
+    formats: d.nav.formats,
+    how: d.nav.pricing,
+    prices: d.nav.prices,
+    faq: d.nav.faq,
+    contact: d.nav.contact,
+  })[k];
 
 export function Header() {
   const { d, openChat, locale, page } = useSite();
@@ -62,11 +74,14 @@ export function Header() {
   return (
     <header className="hero-chrome fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6">
       <div className="glass mx-auto grid h-16 max-w-[1440px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:gap-4 rounded-[28px] px-3 text-ink transition-[background,box-shadow,border-color] duration-300 xl:px-5">
-        <nav aria-label={d.nav.main_label} className="hidden min-w-0 items-center gap-5 justify-self-start xl:flex">
+        <nav
+          aria-label={d.nav.main_label}
+          className="hidden min-w-0 items-center gap-5 justify-self-start xl:flex"
+        >
           {links.map(([k, label]) => (
             <Link
               key={k}
-              to={paths[locale][k]}
+              to={paths[locale][k] as string as never}
               aria-current={page === k ? "page" : undefined}
               className={cn(
                 "inline-flex min-h-11 items-center whitespace-nowrap text-[12.5px] font-medium uppercase tracking-[0.12em] hover:opacity-75",
@@ -93,13 +108,13 @@ export function Header() {
         <div className="col-start-3 flex min-w-0 items-center justify-end justify-self-end gap-2 xl:gap-4">
           <LangSwitch className="hidden xl:flex" />
           <span className="hidden xl:contents">
-          <button
-            type="button"
-            onClick={() => openChat("start_300")}
-            className={cn("btn-secondary px-4 text-[13px] md:text-[14px]")}
-          >
-            {d.nav.cta}
-          </button>
+            <button
+              type="button"
+              onClick={() => openChat("start_300")}
+              className={cn("btn-secondary px-4 text-[13px] md:text-[14px]")}
+            >
+              {d.nav.cta}
+            </button>
           </span>
           <Dialog.Root open={menu} onOpenChange={setMenu}>
             <Dialog.Trigger
@@ -127,7 +142,7 @@ export function Header() {
                   {links.map(([k, label]) => (
                     <Link
                       key={k}
-                      to={paths[locale][k]}
+                      to={paths[locale][k] as string as never}
                       onClick={() => setMenu(false)}
                       aria-current={page === k ? "page" : undefined}
                       className={cn(

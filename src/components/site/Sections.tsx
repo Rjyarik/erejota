@@ -94,9 +94,7 @@ function FormatCard({ work, className }: { work: Work; className?: string }) {
   const { d } = useSite();
   return (
     <article className={cn("flex flex-col", className)}>
-      <div
-        className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-mist-100"
-      >
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-mist-100">
         {work.format === "web" && (
           <div
             className="absolute inset-x-0 top-0 z-10 flex h-8 items-center gap-1.5 bg-background/80 px-4"
@@ -158,7 +156,11 @@ export function Formats({ level = "h2" }: { level?: "h1" | "h2" }) {
         <H className="headline mt-16 max-w-[16ch] text-[clamp(40px,5vw,80px)]">{d.formats.h2}</H>
         <div className="no-scrollbar -mx-6 mt-12 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto scroll-px-6 px-6 pb-2 md:gap-6">
           {ordered.map((w) => (
-            <FormatCard key={w.id} work={w} className="w-[62vw] max-w-[320px] shrink-0 snap-start md:w-[300px]" />
+            <FormatCard
+              key={w.id}
+              work={w}
+              className="w-[62vw] max-w-[320px] shrink-0 snap-start md:w-[300px]"
+            />
           ))}
           <DriveTiles />
         </div>
@@ -288,7 +290,7 @@ export function Faq({ level = "h2" }: { level?: "h1" | "h2" }) {
                     {f.links.map((page) => (
                       <Link
                         key={page}
-                        to={paths[locale][page as FaqPage]}
+                        to={paths[locale][page as FaqPage] as string as never}
                         className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-[14px] font-medium text-indigo-700 hover:bg-mist-100"
                       >
                         {d.nav[page === "how" ? "pricing" : (page as Exclude<FaqPage, "how">)]} →
@@ -317,24 +319,48 @@ export function Contact({ level = "h2" }: { level?: "h1" | "h2" }) {
       <H className="headline text-[clamp(36px,4vw,64px)]">{d.contact.h2}</H>
       <p className="mt-5 text-[18px]">{d.contact.text}</p>
       <div className="mt-8 flex flex-col items-start gap-3">
-        <a href={`mailto:${d.contact.email}`} className="inline-flex min-h-11 max-w-full items-center gap-3 text-[20px] font-medium underline decoration-violet-500 underline-offset-4 hover:text-indigo-700">
+        <a
+          href={`mailto:${d.contact.email}`}
+          className="inline-flex min-h-11 max-w-full items-center gap-3 text-[20px] font-medium underline decoration-violet-500 underline-offset-4 hover:text-indigo-700"
+        >
           <Mail className="size-5 shrink-0" aria-hidden="true" />
           <span className="break-all">{d.contact.email}</span>
         </a>
-        <a href={`tel:${d.contact.phone}`} className="inline-flex min-h-11 items-center gap-3 text-[20px] font-medium underline decoration-violet-500 underline-offset-4 hover:text-indigo-700">
+        <a
+          href={`tel:${d.contact.phone}`}
+          className="inline-flex min-h-11 items-center gap-3 text-[20px] font-medium underline decoration-violet-500 underline-offset-4 hover:text-indigo-700"
+        >
           <Phone className="size-5 shrink-0" aria-hidden="true" />
           {d.contact.phone}
         </a>
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href={`https://wa.me/${d.contact.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn-secondary gap-2">
-          <MessageCircle className="size-5" aria-hidden="true" />{d.contact.whatsapp_label}
+        <a
+          href={`https://wa.me/${d.contact.phone.replace(/\D/g, "")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary gap-2"
+        >
+          <MessageCircle className="size-5" aria-hidden="true" />
+          {d.contact.whatsapp_label}
         </a>
-        <a href={`https://t.me/${d.contact.telegram}`} target="_blank" rel="noopener noreferrer" className="btn-secondary gap-2">
-          <Send className="size-5" aria-hidden="true" />{d.contact.telegram_label}
+        <a
+          href={`https://t.me/${d.contact.telegram}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary gap-2"
+        >
+          <Send className="size-5" aria-hidden="true" />
+          {d.contact.telegram_label}
         </a>
-        <a href={d.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn-secondary gap-2">
-          <Linkedin className="size-5" aria-hidden="true" />{d.contact.linkedin_label}
+        <a
+          href={d.contact.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary gap-2"
+        >
+          <Linkedin className="size-5" aria-hidden="true" />
+          {d.contact.linkedin_label}
         </a>
       </div>
       <button type="button" className="btn-secondary mt-8" onClick={() => openChat()}>
@@ -493,7 +519,10 @@ export function PriceList() {
         {estateExtras.map((x) => {
           const xc = c.estate.extras[x.key];
           return (
-            <li key={x.key} className="flex items-start justify-between gap-6 border-b border-hairline py-4">
+            <li
+              key={x.key}
+              className="flex items-start justify-between gap-6 border-b border-hairline py-4"
+            >
               <div>
                 <p className="text-[17px] font-medium text-ink">{xc.name}</p>
                 <p className="mt-1 text-[14px] text-muted-foreground">{xc.note}</p>

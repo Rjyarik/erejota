@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>RJ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.idle{animation:idle 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.idle{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 120px; height: 170px">
+  <span aria-hidden="true" style="{{ shadow }}"></span>
+  <div class="idle" style="{{ wrap }}">
+    <img src="/_blob/b6023f9d3f86747e3e9e081cfce6c8d5" alt="RJ saludando" style="{{ s.wave }}">
+    <img src="/_blob/3c7e15d3dd369a4b57964f98288a6b6a" alt="RJ señalando" style="{{ s.point }}">
+    <img src="/_blob/5baf5da69db4eac92891a7ab5a0b6bd4" alt="RJ saltando" style="{{ s.jump }}">
+    <img src="/_blob/5e7be237f6fcc76294c1076ad1eca31b" alt="RJ de pie" style="{{ s.stand }}">
+    <img src="/_blob/cf2809106173c3300cd4ba911afc3108" alt="RJ trabajando con el portátil" style="{{ s.sit }}">
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"pose":{"editor":"enum","options":["stand","wave","jump","point","sit"],"default":"wave"},"look":{"editor":"enum","options":["center","left","right"],"default":"center"},"$preview":{"width":120,"height":170}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pose = this.props.pose ?? 'wave', look = this.props.look ?? 'center';
+    const flip = false;
+    const one = (k) => `position: absolute; left: 50%; bottom: 0; height: ${k === 'sit' ? 150 : 170}px; width: auto; max-width: 140px; transform: translateX(-50%) ${flip ? 'scaleX(-1)' : ''}; opacity: ${pose === k ? 1 : 0}; transition: opacity .12s; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45))`;
+    return {
+      s: { wave: one('wave'), point: one('point'), jump: one('jump'), stand: one('stand'), sit: one('sit') },
+      wrap: 'position: absolute; inset: 0',
+      shadow: `position: absolute; left: 50%; bottom: -2px; width: 70px; height: 10px; margin-left: -35px; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.5), transparent 70%); opacity: ${pose === 'jump' ? 0.2 : 0.8}`
+    };
+  }
+}
+</script>
+</body>
+</html>

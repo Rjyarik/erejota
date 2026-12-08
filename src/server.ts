@@ -8,6 +8,34 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+/** Old inner pages, now sections of the one-page home in each language: permanent redirects keep their links and search ranking. */
+const MOVED: Record<string, string> = {
+  "/es/formatos": "/es",
+  "/es/como-trabajamos": "/es",
+  "/es/preguntas-frecuentes": "/es",
+  "/es/contacto": "/es",
+  "/en/formats": "/en",
+  "/en/how-we-work": "/en",
+  "/en/faq": "/en",
+  "/en/contact": "/en",
+  "/de/formate": "/de",
+  "/de/so-arbeiten-wir": "/de",
+  "/de/faq": "/de",
+  "/de/kontakt": "/de",
+  "/fr/formats": "/fr",
+  "/fr/comment-nous-travaillons": "/fr",
+  "/fr/questions-frequentes": "/fr",
+  "/fr/contact": "/fr",
+  "/it/formati": "/it",
+  "/it/come-lavoriamo": "/it",
+  "/it/domande-frequenti": "/it",
+  "/it/contatti": "/it",
+  "/ru/formaty": "/ru",
+  "/ru/kak-my-rabotaem": "/ru",
+  "/ru/voprosy": "/ru",
+  "/ru/kontakty": "/ru",
+};
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -49,6 +77,8 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // rj.erre-jota.com serves the personal link-in-bio page at its root.
     if (isRjHostRoot(request)) return rjResponse();
+    const moved = MOVED[new URL(request.url).pathname.replace(/\/$/, "")];
+    if (moved) return new Response(null, { status: 301, headers: { Location: moved } });
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

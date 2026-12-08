@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/content";
-import { InnerPageView } from "@/components/site/Pages";
+import { StudioPrices } from "@/components/studio/StudioPage";
+import { studioHead } from "@/components/studio/head";
 
 export const Route = createFileRoute("/fr/tarifs")({
-  head: () => pageHead("fr", "prices"),
-  component: () => <InnerPageView locale="fr" page="prices" />,
+  head: () => studioHead("fr", "prices"),
+  component: () => <StudioPrices locale="fr" />,
 });

@@ -32,7 +32,7 @@ export type PageKey =
   | "terms";
 export type InnerPage = "formats" | "how" | "prices" | "faq" | "contact";
 export type LegalKey = "notice" | "privacy" | "cookies" | "terms";
-export const innerPages: InnerPage[] = ["formats", "how", "prices", "faq", "contact"];
+export const innerPages: InnerPage[] = ["prices"];
 export const isLegal = (p: PageKey): p is LegalKey =>
   p === "notice" || p === "privacy" || p === "cookies" || p === "terms";
 

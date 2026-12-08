@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/content";
-import { HomePage } from "@/components/site/Pages";
+import { StudioHome } from "@/components/studio/StudioPage";
+import { studioHead } from "@/components/studio/head";
 
 export const Route = createFileRoute("/it/")({
-  head: () => pageHead("it", "home"),
-  component: () => <HomePage locale="it" />,
+  head: () => studioHead("it", "home"),
+  component: () => <StudioHome locale="it" />,
 });
