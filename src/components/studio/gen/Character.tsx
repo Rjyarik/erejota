@@ -5,6 +5,8 @@ import { DCLogic, useDC, sx, txt, av, type Tr } from "../dc";
 
 export const CharacterCss = "\nbody{margin:0}\n@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}\n.idle{animation:idle 2.6s ease-in-out infinite}\n@media (prefers-reduced-motion:reduce){.idle{animation:none}}\n";
 
+
+
 const cache = new Map<Tr, any>();
 function logicFor(T: Tr) {
   let C = cache.get(T);

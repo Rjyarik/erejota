@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { paths, type Locale } from "@/content";
 import { Main, MainCss } from "./gen/Main";
 import { Mobile, MobileCss } from "./gen/Mobile";
@@ -25,6 +25,8 @@ body:has(.ej-studio){margin:0;background:#07080a;color:#f4ecdc}
 .ej-m>.ej-z>div{height:100%!important;width:390px!important}
 @media (max-width:820px){.ej-desk-wait{visibility:hidden}}
 `;
+
+const PRICES_CSS = { __html: RESET + PreciosCss };
 
 const DEMO = (l: Locale) =>
   `https://estudio3d.prestongris.com/portfolio/demo/?lang=${l === "es" ? "es" : "en"}`;
@@ -67,6 +69,10 @@ export function StudioHome({ locale }: { locale: Locale }) {
   };
   const mobile = useMobile();
   useZoom(mobile === true);
+  const css = useMemo(
+    () => ({ __html: RESET + CharacterCss + (mobile ? MobileCss : MainCss) }),
+    [mobile],
+  );
   return (
     <div className="ej-studio">
       <style
@@ -99,7 +105,7 @@ export function StudioPrices({ locale }: { locale: Locale }) {
   };
   return (
     <div className="ej-studio">
-      <style dangerouslySetInnerHTML={{ __html: RESET + PreciosCss }} />
+      <style dangerouslySetInnerHTML={PRICES_CSS} />
       <Precios T={T} P={P} />
     </div>
   );
