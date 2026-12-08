@@ -8,6 +8,7 @@ import { studioT } from "./i18n";
 
 // The design was drawn with browser defaults; undo the site-wide Tailwind base inside the studio pages.
 const RESET = `
+.ej-studio summary::-webkit-details-marker{display:none}
 .ej-studio,.ej-studio *,.ej-studio *::before,.ej-studio *::after{box-sizing:content-box}
 .ej-studio :where(h1){font-size:2em;font-weight:bold;margin:.67em 0;font-family:inherit}
 .ej-studio :where(h2){font-size:1.5em;font-weight:bold;margin:.83em 0;font-family:inherit}

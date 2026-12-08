@@ -359,9 +359,11 @@ def site_patch(key, html):
         i = html.index('<img src="/_blob/25ba6e7801627caa97c180ed93b69d2a"', a)
         j = html.index("</p>", i) + 4
         html = html[:i] + '<iframe src="PG_DEMO" title="Maqueta 3D interactiva" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f0ec"></iframe>' + html[j:]
-    a = html.index("<footer")
+    # language menu in the header slot (the prototype keeps the slot empty)
+    a = html.index('class="ej-langslot"')
     b = html.index(">", a) + 1
-    html = html[:b] + '<dc-import name="Langs"></dc-import>' + html[b:]
+    size = "sm" if key == "Mobile" else "md"
+    html = html[:b] + f'<dc-import name="Langs" size="{size}"></dc-import>' + html[b:]
     return html
 
 

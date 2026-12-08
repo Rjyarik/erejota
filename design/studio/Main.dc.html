@@ -74,6 +74,7 @@ a{color:#f4ecdc}a:hover{color:#ffffff}
         <button onClick="{{ s.pick }}" onMouseEnter="{{ s.hin }}" onMouseLeave="{{ s.hout }}" aria-pressed="{{ s.on }}" aria-label="{{ s.chip }}" title="{{ s.chip }}" style="{{ s.pill }}"><span style="display: inline-flex; align-items: center; justify-content: center; gap: 7px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="{{ s.icSt }}"><path d="{{ s.icon }}" fill="none" stroke="currentColor" style="stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"></path></svg><span style="{{ s.lblSt }}">{{ s.chip }}</span></span></button>
       </sc-for>
     </nav>
+    <div class="ej-langslot" style="{{ langSt }}"></div>
   </header>
 
   <section id="top" style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 90px 28px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: end">
@@ -475,6 +476,7 @@ class Component extends DCLogic {
     const ring = s.ring || !!s.hov.id;
     return {
       hdr: s.sy > 60 ? 'position: sticky; top: 8px; z-index: 20; margin: 8px auto 0; width: 340px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 6px 5px; transition: all .45s cubic-bezier(.16,1,.3,1)' : 'position: sticky; top: 14px; z-index: 20; margin: 14px auto 0; width: min(1240px, calc(100% - 28px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 24px; transition: all .45s cubic-bezier(.16,1,.3,1)',
+      langSt: s.sy > 60 ? 'position: absolute; top: 3px; right: 6px; z-index: 3; transform: scale(.66); transform-origin: top right' : 'position: relative; flex: none',
       wmSt: `font: 500 ${s.sy > 60 ? 16 : 27}px 'Playfair Display', Georgia, serif; letter-spacing: -0.035em; text-decoration: none; color: #f4ecdc; transition: font-size .45s cubic-bezier(.16,1,.3,1)`, navW: s.sy > 60 ? '300px' : 'min(800px, 100%)',
       nextSec: () => { const ids = ['top', 'servicios', 'trabajos', 'como', 'comparativa', 'paquete', 'equipo', 'contacto']; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top > 90) { window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 80, behavior: 'smooth' }); return; } } },
       downO: s.sec === 'contacto' ? 0.35 : 1,
