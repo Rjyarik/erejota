@@ -8,12 +8,16 @@ describe("pricing packages", () => {
   const p = buildSystemPrompt("es", null);
   it("starter video total is 1 min 30 s", () => expect(p).toContain("1 min 30 s"));
   it("1000 plan has up to 5 min video", () => expect(p).toMatch(/1\.000 €\/month[^]*?up to 5 min/));
-  it("3000 plan has up to 20 min video", () => expect(p).toMatch(/3\.000 €\/month[^]*?up to 20 min/));
+  it("3000 plan has up to 20 min video", () =>
+    expect(p).toMatch(/3\.000 €\/month[^]*?up to 20 min/));
   it("starter alternatives: 20 images, 10-page deck", () => {
     expect(p).toContain("20 product images");
     expect(p).toContain("10-page presentation");
   });
-  it("no 5000 package in the chat", () => expect(p).not.toContain("5.000 €"));
+  it("all-inclusive 5000 package matches the pricing page", () =>
+    expect(p).toMatch(/5\.000 €\/month[^]*?marketing and social media team/));
+  it("no services the studio dropped", () =>
+    expect(p).not.toMatch(/drone-free aerial|podcast \d/i));
   it("real estate prices 150/350/690/1290", () => {
     expect(estatePlans.map((x) => x.amount)).toEqual([150, 350, 690, 1290]);
     expect(p).toContain("Luxury Signature 1.290 €/month");

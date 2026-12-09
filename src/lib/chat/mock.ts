@@ -33,9 +33,7 @@ function guessServices(text: string): Service[] {
   const hits = order.filter(([, r]) => r.test(t)).map(([s]) => s);
   const all: Service[] = ["ads", "social", "ecommerce", "presentations", "web"];
   // Only services that actually have a piece to show, so the cards are never empty.
-  return [...new Set([...hits, ...all])]
-    .filter((s) => worksByService(s).length > 0)
-    .slice(0, 2);
+  return [...new Set([...hits, ...all])].filter((s) => worksByService(s).length > 0).slice(0, 2);
 }
 
 /** Scripted demo flow. Keeps its own position in the brief. */

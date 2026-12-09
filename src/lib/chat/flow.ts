@@ -27,7 +27,9 @@ const AFFIRM_RE =
 
 /** True when the visitor agrees to an offer of the brief made in the previous assistant message. */
 export function agreedToBrief(lastAssistant: string, userText: string) {
-  return /brief/i.test(lastAssistant) && /\?\s*$/.test(lastAssistant.trim()) && AFFIRM_RE.test(userText);
+  return (
+    /brief/i.test(lastAssistant) && /\?\s*$/.test(lastAssistant.trim()) && AFFIRM_RE.test(userText)
+  );
 }
 
 const isSkip = (text: string) => {

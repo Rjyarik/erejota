@@ -11,7 +11,9 @@ export const LIMITS = {
 } as const;
 
 /** Returns why a conversation must be refused, or null when it may continue. */
-export function checkConversation(history: ChatMessage[]): "too_long" | "input_too_long" | "empty" | null {
+export function checkConversation(
+  history: ChatMessage[],
+): "too_long" | "input_too_long" | "empty" | null {
   if (history.length === 0) return "empty";
   if (history.length > LIMITS.maxConversationMessages) return "too_long";
   const last = history[history.length - 1]!;

@@ -9,6 +9,7 @@ import {
 } from "@/lib/chat/adapter";
 import { captureUtm, RealChatAdapter } from "@/lib/chat/real";
 import { validateBrief } from "../chat/BriefForm";
+import { useSpeech } from "../chat/useSpeech";
 
 type Msg = { id: number; role: "user" | "assistant"; text: string };
 
@@ -46,6 +47,8 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
   const sentAt = useRef<number[]>([]);
 
   useEffect(() => captureUtm(), []);
+  // Voice input: recorded in the browser, transcribed on the server (Whisper on Groq).
+  const speech = useSpeech(P.locale, (t) => setInput((v) => (v ? `${v} ${t}` : t)));
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
@@ -63,6 +66,7 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
     sentAt.current = sentAt.current.filter((t) => now - t < 60_000);
     if (sentAt.current.length >= 10) return setError(d.chat.error_limit);
     sentAt.current.push(now);
+    if (speech.listening) speech.stop();
     setError(null);
     setChips([]);
     setInput("");
@@ -85,7 +89,19 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
             setMessages((m) => m.map((x) => (x.id === sid ? { ...x, text: x.text + ev.text } : x)));
           continue;
         }
+        const ended = streamId.current;
         streamId.current = null;
+        if (ended !== null)
+          // Drop a streamed message that only repeats the assistant message right before it.
+          setMessages((m) => {
+            const i = m.findIndex((x) => x.id === ended);
+            const prev = i > 0 ? m[i - 1] : undefined;
+            const cur = m[i];
+            return cur && prev?.role === "assistant" && prev.text.trim() === cur.text.trim()
+              ? m.filter((x) => x.id !== ended)
+              : m;
+          });
+        if (ev.type === "text_end") continue;
         if (ev.type === "text")
           setMessages((m) =>
             m[m.length - 1]?.role === "assistant" && m[m.length - 1]?.text.trim() === ev.text.trim()
@@ -271,6 +287,46 @@ export function StudioChat({ P, compact }: { P: { locale: Locale }; compact?: st
             style={{ ...field, padding: "13px 14px", borderRadius: 14, fontSize: 16 }}
           />
         </label>
+        {speech.supported ? (
+          <button
+            type="button"
+            onClick={() => (speech.listening ? speech.stop() : void speech.start())}
+            aria-label={speech.listening ? d.chat.mic_listening : d.chat.mic_label}
+            aria-pressed={speech.listening}
+            style={{
+              width: 48,
+              height: 48,
+              flex: "0 0 auto",
+              borderRadius: "50%",
+              border: speech.listening ? 0 : "1px solid #0000002e",
+              background: speech.listening ? "#c2410c" : "#ffffff",
+              color: speech.listening ? "#fff" : "#16181d",
+              display: "grid",
+              placeItems: "center",
+              animation: speech.listening ? "ping 1.6s infinite" : undefined,
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="9"
+                y="3"
+                width="6"
+                height="11"
+                rx="3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              />
+              <path
+                d="M5 11a7 7 0 0 0 14 0M12 18v3"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
+        ) : null}
         <button
           type="submit"
           aria-label={d.chat.send_label}

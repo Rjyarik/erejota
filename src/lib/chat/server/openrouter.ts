@@ -16,7 +16,26 @@ function reasoningOpts(model: string): Record<string, unknown> {
   return {};
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Seconds Groq asks us to wait after a 429 (Retry-After header or "try again in 1.2s"), capped. */
+async function waitFor(res: Response): Promise<number> {
+  const h = Number(res.headers.get("retry-after"));
+  if (h > 0) return Math.min(h, 8);
+  const m = (await res.clone().text()).match(/try again in ([\d.]+)\s*(ms|s)/i);
+  if (m) return Math.min(Number(m[1]) / (m[2] === "ms" ? 1000 : 1), 8);
+  return 2;
+}
+
+/** One call; on a rate limit (429) waits as Groq asks (up to 8 s) and tries once more. */
 async function call(key: string, model: string, body: Record<string, unknown>) {
+  const res = await call1(key, model, body);
+  if (res.status !== 429) return res;
+  await sleep((await waitFor(res)) * 1000 + 250);
+  return call1(key, model, body);
+}
+
+async function call1(key: string, model: string, body: Record<string, unknown>) {
   const { max_tokens, ...rest } = body;
   return fetch(`${GROQ_URL}/chat/completions`, {
     method: "POST",
@@ -34,7 +53,10 @@ async function call(key: string, model: string, body: Record<string, unknown>) {
  * Chat completion. role "main" = conversation model; role "check" = verification model
  * (field extraction, summary drafts). If the chosen model fails, the other one answers.
  */
-export async function openRouterChat(body: Record<string, unknown>, role: "main" | "check" = "main") {
+export async function openRouterChat(
+  body: Record<string, unknown>,
+  role: "main" | "check" = "main",
+) {
   const { key, model, checkModel } = groqConfig();
   const first = role === "main" ? model : checkModel;
   const second = role === "main" ? checkModel : model;
