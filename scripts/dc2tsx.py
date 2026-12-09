@@ -340,8 +340,8 @@ def human(s):
 
 
 # ---------------------------------------------------------------- per file
-IMPORTS = {"Character": ("./Character", "Character"), "Chat": ("../StudioChat", "StudioChat"), "Langs": ("../StudioLangs", "StudioLangs")}
-SPECIAL_HREF = {"Precios.dc.html": "P.prices", "Faq.dc.html": "P.faq", "Main.dc.html": "P.home", "PG_DEMO": "P.demo", "PG_HOTEL": "P.hotel"}
+IMPORTS = {"Character": ("./Character", "Character"), "Chat": ("../StudioChat", "StudioChat"), "Langs": ("../StudioLangs", "StudioLangs"), "Hotel360": ("../StudioHotel360", "StudioHotel360")}
+SPECIAL_HREF = {"Precios.dc.html": "P.prices", "Faq.dc.html": "P.faq", "Main.dc.html": "P.home", "PG_DEMO": "P.demo"}
 
 
 def site_patch(key, html):
@@ -360,7 +360,7 @@ def site_patch(key, html):
         j = html.index("</p>", i) + 4
         fr = '<iframe src="{src}" title="{t}" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f0ec"></iframe>'
         # the apartment demo or the hotel 360 tour, whichever card opened the overlay
-        html = html[:i] + '<sc-if value="{{ demoHouse }}">' + fr.format(src="PG_DEMO", t="Maqueta 3D interactiva") + '</sc-if><sc-if value="{{ demoHotel }}">' + fr.format(src="PG_HOTEL", t="Hotel 360") + '</sc-if>' + html[j:]
+        html = html[:i] + '<sc-if value="{{ demoHouse }}">' + fr.format(src="PG_DEMO", t="Maqueta 3D interactiva") + '</sc-if><sc-if value="{{ demoHotel }}"><dc-import name="Hotel360"></dc-import></sc-if>' + html[j:]
     # language menu in the header slot (the prototype keeps the slot empty)
     a = html.index('class="ej-langslot"')
     b = html.index(">", a) + 1

@@ -16,12 +16,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Estudio creativo en València: vídeo, 3D, avatares IA y webs",
       description:
-        "Contenido para promotoras, inmobiliarias, hoteles y restaurantes: maquetas 3D, tours 360°, interiores desde el plano, avatares IA en 26 idiomas, vídeo, impresos y webs. Un equipo y un paquete.",
+        "Contenido para promotoras, inmobiliarias, hoteles y restaurantes: maquetas 3D, tours 360°, interiores desde el plano, avatares IA en 26 idiomas, vídeo y webs. Un equipo y un paquete.",
     },
     prices: {
       title: "Precios · ERRE JOTA, estudio creativo en València",
       description:
-        "Precios de partida sin IVA: proyecto de arranque desde 300 €, planes mensuales de contenido, paquete Todo incluido, impresos, podcast, rodaje y documental. Para inmobiliarias, desde 150 €.",
+        "Precios de partida sin IVA: proyecto de arranque desde 300 €, planes mensuales de contenido, paquete Todo incluido y rodaje en vivo. Para inmobiliarias, desde 150 €.",
     },
     faq: {
       title: "Preguntas frecuentes · ERRE JOTA, estudio creativo en València",
@@ -33,12 +33,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Creative studio in València: video, 3D, AI avatars and websites",
       description:
-        "Content for developers, real estate agencies, hotels and restaurants: 3D models, 360° tours, interiors from the floor plan, AI avatars in 26 languages, video, print and websites. One team, one package.",
+        "Content for developers, real estate agencies, hotels and restaurants: 3D models, 360° tours, interiors from the floor plan, AI avatars in 26 languages, video and websites. One team, one package.",
     },
     prices: {
       title: "Pricing · ERRE JOTA, creative studio in València",
       description:
-        "Starting prices excluding VAT: starter project from €300, monthly content plans, the All-inclusive package, print, podcast, shoots and documentaries. For real estate agencies, from €150.",
+        "Starting prices excluding VAT: starter project from €300, monthly content plans, the All-inclusive package and live shoots. For real estate agencies, from €150.",
     },
     faq: {
       title: "FAQ · ERRE JOTA, creative studio in València",
@@ -50,12 +50,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Kreativstudio in València: Video, 3D, KI-Avatare und Websites",
       description:
-        "Content für Bauträger, Immobilienmakler, Hotels und Restaurants: 3D-Modelle, 360°-Touren, Innenräume aus dem Grundriss, KI-Avatare in 26 Sprachen, Video, Druck und Websites. Ein Team, ein Paket.",
+        "Content für Bauträger, Immobilienmakler, Hotels und Restaurants: 3D-Modelle, 360°-Touren, Innenräume aus dem Grundriss, KI-Avatare in 26 Sprachen, Video und Websites. Ein Team, ein Paket.",
     },
     prices: {
       title: "Preise · ERRE JOTA, Kreativstudio in València",
       description:
-        "Einstiegspreise ohne MwSt.: Startprojekt ab 300 €, monatliche Content-Pakete, Alles-inklusive-Paket, Druck, Podcast, Dreh und Dokumentarfilm. Für Immobilienmakler ab 150 €.",
+        "Einstiegspreise ohne MwSt.: Startprojekt ab 300 €, monatliche Content-Pakete, Alles-inklusive-Paket und Dreh vor Ort. Für Immobilienmakler ab 150 €.",
     },
     faq: {
       title: "Häufige Fragen · ERRE JOTA, Kreativstudio in València",
@@ -67,12 +67,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Studio créatif à València : vidéo, 3D, avatars IA et sites web",
       description:
-        "Du contenu pour promoteurs, agences immobilières, hôtels et restaurants : maquettes 3D, visites 360°, intérieurs à partir du plan, avatars IA en 26 langues, vidéo, imprimés et sites web. Une équipe, un pack.",
+        "Du contenu pour promoteurs, agences immobilières, hôtels et restaurants : maquettes 3D, visites 360°, intérieurs à partir du plan, avatars IA en 26 langues, vidéo et sites web. Une équipe, un pack.",
     },
     prices: {
       title: "Tarifs · ERRE JOTA, studio créatif à València",
       description:
-        "Prix de départ hors TVA : projet de démarrage dès 300 €, formules mensuelles, pack Tout compris, imprimés, podcast, tournage et documentaire. Pour les agences immobilières, dès 150 €.",
+        "Prix de départ hors TVA : projet de démarrage dès 300 €, formules mensuelles, pack Tout compris et tournage sur place. Pour les agences immobilières, dès 150 €.",
     },
     faq: {
       title: "Questions fréquentes · ERRE JOTA, studio créatif à València",
@@ -84,12 +84,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Studio creativo a València: video, 3D, avatar IA e siti web",
       description:
-        "Contenuti per costruttori, agenzie immobiliari, hotel e ristoranti: plastici 3D, tour 360°, interni dalla pianta, avatar IA in 26 lingue, video, stampa e siti web. Un team, un pacchetto.",
+        "Contenuti per costruttori, agenzie immobiliari, hotel e ristoranti: plastici 3D, tour 360°, interni dalla pianta, avatar IA in 26 lingue, video e siti web. Un team, un pacchetto.",
     },
     prices: {
       title: "Prezzi · ERRE JOTA, studio creativo a València",
       description:
-        "Prezzi di partenza IVA esclusa: progetto di avvio da 300 €, piani mensili di contenuti, pacchetto Tutto incluso, stampa, podcast, riprese e documentario. Per agenzie immobiliari da 150 €.",
+        "Prezzi di partenza IVA esclusa: progetto di avvio da 300 €, piani mensili di contenuti, pacchetto Tutto incluso e riprese dal vivo. Per agenzie immobiliari da 150 €.",
     },
     faq: {
       title: "Domande frequenti · ERRE JOTA, studio creativo a València",
@@ -101,12 +101,12 @@ const META: Record<Locale, Record<Page, { title: string; description: string }>>
     home: {
       title: "ERRE JOTA · Креативная студия в Валенсии: видео, 3D, ИИ-аватары и сайты",
       description:
-        "Контент для застройщиков, риелторов, отелей и ресторанов: 3D-макеты, туры 360°, интерьеры по плану, ИИ-аватары на 26 языках, видео, печать и сайты. Одна команда, один пакет.",
+        "Контент для застройщиков, риелторов, отелей и ресторанов: 3D-макеты, туры 360°, интерьеры по плану, ИИ-аватары на 26 языках, видео и сайты. Одна команда, один пакет.",
     },
     prices: {
       title: "Цены · ERRE JOTA, креативная студия в Валенсии",
       description:
-        "Стартовые цены без НДС: стартовый проект от 300 €, ежемесячные тарифы на контент, пакет «Всё включено», печать, подкаст, съёмки и документальный фильм. Для риелторов — от 150 €.",
+        "Стартовые цены без НДС: стартовый проект от 300 €, ежемесячные тарифы на контент, пакет «Всё включено» и выездные съёмки. Для риелторов — от 150 €.",
     },
     faq: {
       title: "Частые вопросы · ERRE JOTA, креативная студия в Валенсии",

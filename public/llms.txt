@@ -1,11 +1,11 @@
 # ERRE JOTA
 
-> Creative studio in València, Spain (ERRE JOTA, also written ERRE JOTA). One team and one package for video, 3D, 360° tours, AI avatars, print and websites.
+> Creative studio in València, Spain (ERRE JOTA, also written ERRE JOTA). One team and one package for video, 3D, 360° tours, AI avatars and websites.
 
 ## What we make
 - Developers (new builds): 3D models from the floor plan, interiors without real photos, photorealistic renders, AI presenter in 26 languages.
 - Real estate agencies: studio-quality photos from phone photos, property videos, AI agent avatars, one account per language and audience, automatic posting.
-- Hotels and restaurants: hotel films, staff training, check-in tutorials, interactive 360° hotel tours, interviews, podcasts, printed menus and posters, a hundred pieces for social media from one shoot.
+- Hotels and restaurants: hotel films, staff training, check-in tutorials, interactive 360° tours of every room and a 3D model of the building.
 
 ## Pages
 - Spanish: https://erre-jota.com/es · pricing https://erre-jota.com/es/precios · FAQ https://erre-jota.com/es/preguntas-frecuentes

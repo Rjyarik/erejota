@@ -23,14 +23,10 @@ function logicFor(T: Tr) {
       { tag: T('Para empezar'), name: T('Proyecto de arranque'), line: T('Una pieza para probarnos.'), price: '300 €', per: T('pago único'), items: [T('Vídeo: 1 min 30 s en total, en uno, tres o seis vídeos'), T('o un prototipo de web'), T('o 20 imágenes de producto'), T('o una presentación de 10 páginas')] },
       { tag: T('Mensual'), name: T('Contenido para redes'), line: T('Estrategia y contenido constante.'), price: '1.000 €', per: T('/ mes'), items: [T('Posicionamiento, análisis de redes y plan de contenido'), T('Hasta 5 min de vídeo al mes'), T('Imágenes y presentaciones ×4 del arranque'), T('Web con catálogo y búsqueda con IA'), T('Una cuenta en varias redes')] },
       { tag: T('Mensual'), name: T('Estudio creativo completo'), line: T('Varias cuentas y una web que vende.'), price: '3.000 €', per: T('/ mes'), items: [T('Todo lo del plan anterior'), T('Varias cuentas en redes'), T('Web con pagos, carrito y base de datos'), T('Registro de usuarios y seguridad'), T('Hasta 20 min de vídeo al mes')] },
-      { tag: T('Todo incluido'), name: T('Departamento creativo'), line: T('Todos nuestros servicios en un paquete.'), price: '5.000 €', per: T('/ mes'), hi: true, items: [T('Todo lo del plan de 3.000 €'), T('Material impreso y revista de marca'), T('Podcast y rodaje en vivo'), T('Documental con entrevistas y 100 piezas para redes'), T('Equipo de marketing y redes'), T('Publicidad en redes configurada')] }
+      { tag: T('Todo incluido'), name: T('Departamento creativo'), line: T('Todos nuestros servicios en un paquete.'), price: '5.000 €', per: T('/ mes'), hi: true, items: [T('Todo lo del plan de 3.000 €'), T('Tour 360° y plano 3D del edificio'), T('Equipo de marketing y redes'), T('Publicidad en redes configurada')] }
     ].map((p) => ({ ...p, st: card(p.hi), tagC: p.hi ? '#8a5a2b' : '#1f6fb2' }));
     const extras = [
-      [T('Material impreso'), T('desde 250 €'), T('Flyers, catálogos, cartas, carteles y lonas, con diseño e impresión coordinada.')],
-      [T('Revista de marca'), T('desde 900 €'), T('Revista o dossier de hasta 16 páginas: textos, fotos, maquetación y archivo para imprenta.')],
-      [T('Podcast'), T('desde 450 € / episodio'), T('Grabación con nuestro equipo de sonido, edición y cortes listos para redes.')],
       [T('Rodaje en vivo'), T('desde 600 €'), T('Media jornada de rodaje en tu espacio con cámara de cine, luz y sonido, y una pieza editada.')],
-      [T('Documental con entrevistas'), T('desde 3.500 €'), T('Tu historia contada por tu gente. Del documental sacamos 100 piezas para Instagram, TikTok, YouTube y LinkedIn.')],
       [T('Web a medida'), T('desde 1.000 €'), T('Web en los idiomas que necesites, conectada a tu contenido, con soporte mensual opcional.')]
     ].map(([name, price, note]) => ({ name, price, note }));
     const estate = [
