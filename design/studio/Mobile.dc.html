@@ -124,8 +124,8 @@ a{color:#16181d}
       </section>
 
       <section id="msec2" style="{{ sec2 }}; position: absolute; left: 16px; right: 16px">
-        <h2 class="mz" style="margin: 0 0 10px; font-size: 32px; line-height: 0.98; letter-spacing: -0.05em; font-weight: 900">Más atención. Más ventas.</h2>
-        <p class="rd" style="margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: #3d4048">Lo que miden los estudios cuando un anuncio tiene tour 3D y fotos profesionales.</p>
+        <h2 class="mz" style="margin: 0 0 10px; font-size: 32px; line-height: 0.98; letter-spacing: -0.05em; font-weight: 900">{{ num.h }}</h2>
+        <p class="rd" style="margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: #3d4048">{{ num.p }}</p>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
           <sc-for list="{{ team }}" as="r" hint-placeholder-count="6">
             <article style="padding: 13px; border-radius: 4px; border: 1px solid #0000001f; background: #f5f4f0e8; {{ r.st }}">
@@ -135,15 +135,16 @@ a{color:#16181d}
             </article>
           </sc-for>
         </div>
-        <article style="margin-top: 10px; padding: 14px; border-radius: 4px; border: 1px solid #b07a43; background: #fbf5ec">
-          <p style="margin: 0 0 4px; font-size: 11.5px; color: #8a5a2b; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Promotora</p>
-          <p style="margin: 0 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.04em">≈ +660.000 €</p>
-          <p style="margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: #3d4048">por promoción de 40 viviendas de 90 m² a 4.584 €/m²: un 4% más de precio son unos 16.500 € por vivienda.</p>
-          <p style="margin: 0 0 4px; font-size: 11.5px; color: #8a5a2b; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Inmobiliaria</p>
-          <p style="margin: 0 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.04em">≈ +16.400 €</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3d4048">para el propietario en una vivienda media de 410.297 €, unos 490 € más de comisión al 3% por venta y hasta un 31% menos de días en el mercado: más operaciones al año con la misma cartera.</p>
+        <article style="margin-top: 10px; padding: 14px 14px 2px; border-radius: 4px; border: 1px solid #b07a43; background: #fbf5ec">
+          <sc-for list="{{ num.calc }}" as="c" hint-placeholder-count="2">
+            <div style="margin-bottom: 12px">
+              <p style="margin: 0 0 4px; font-size: 11.5px; color: #8a5a2b; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">{{ c.t }}</p>
+              <p style="margin: 0 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.04em">{{ c.v }}</p>
+              <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3d4048">{{ c.d }}</p>
+            </div>
+          </sc-for>
         </article>
-        <p class="rd" style="margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #5d6068">Cálculo orientativo con el extremo bajo de los estudios (+4%). Precios de València: Brains Real Estate, 3T 2026. No es una garantía de resultado.</p>
+        <p class="rd" style="margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #5d6068">{{ num.note }}</p>
       </section>
 
       <footer id="msec3" style="{{ sec3 }}; position: absolute; left: 16px; right: 16px; text-align: center">
@@ -324,7 +325,8 @@ class Component extends DCLogic {
       isoSt: `position: absolute; inset: 6%; transform-style: preserve-3d; transform: ${iso ? 'rotateX(56deg) rotateZ(-32deg) scale(.86)' : 'none'}; transition: transform 1.1s cubic-bezier(.16,1,.3,1)`,
       walls: Array.from({ length: 8 }, (_, i) => ({ st: `position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(${iso ? i * 2 : 0}px); transition: transform 1s cubic-bezier(.16,1,.3,1) ${iso ? i * 40 : 0}ms`, col: `color: ${i === 7 || !iso ? '#16181d' : 'hsl(38, 18%, ' + (40 + i * 5) + '%)'}` })),
       chatOpen: s.chat, chatClosed: !s.chat, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      team: [['+43%', 'más visitas al anuncio con tour 3D, y un 55% más de guardados', 'Zillow, 2021–2022'], ['−31%', 'hasta un 31% menos de días en el mercado con tour 3D', 'Matterport · datos MLS, EE. UU.'], ['+4–9%', 'precio final de venta con tour 3D, según el mercado', 'Matterport · datos MLS, EE. UU.'], ['92%', 'de los compradores, más dispuestos a comprar si hay tour 3D', 'Matterport · encuesta'], ['+61%', 'más visitas al anuncio con fotografía profesional', 'Redfin'], ['32%', 'más rápido se venden las viviendas con fotos profesionales', 'VHT Studios']].map(([who, t, d], i) => { const y = SECY[2] + 190 + Math.floor(i / 2) * 110, p = Math.max(0, Math.min(1, (st + H - y - 20) / 220)), e = 1 - Math.pow(1 - p, 3); return { who, t, d, st: `opacity: ${(0.1 + 0.9 * e).toFixed(3)}; transform: translate(${((i % 2 ? 1 : -1) * 140 * (1 - e)).toFixed(1)}px, ${(-60 * (1 - e)).toFixed(1)}px) rotate(${((i % 2 ? 1 : -1) * 8 * (1 - e)).toFixed(2)}deg)` }; })
+      num: s.seg === 2 ? { h: 'Más reservas directas.', p: 'Lo que miden los estudios cuando un hotel o un restaurante enseña sus espacios con tour 360° y vídeo.', calc: [{ t: 'Hotel de 40 habitaciones', v: '≈ +15.200 € al año', d: 'en comisiones que no pagas si un 10% de las reservas pasan de Booking a tu web (tarifa media 100,7 €, ocupación 69,1%, comisión del 15%).' }, { t: 'Un punto más de ocupación', v: '≈ +14.700 € al año', d: 'para el mismo hotel de 40 habitaciones: unas 146 noches más vendidas a la tarifa media de la Comunitat Valenciana.' }], note: 'Cálculo orientativo con datos de 2025 de la Comunitat Valenciana (Turisme Comunitat Valenciana) y la comisión media de Booking (15%). No es una garantía de resultado.' } : { h: 'Más atención. Más ventas.', p: 'Lo que miden los estudios cuando un anuncio tiene tour 3D y fotos profesionales.', calc: [{ t: 'Promotora', v: '≈ +660.000 €', d: 'por promoción de 40 viviendas de 90 m² a 4.584 €/m²: un 4% más de precio son unos 16.500 € por vivienda.' }, { t: 'Inmobiliaria', v: '≈ +16.400 €', d: 'para el propietario en una vivienda media de 410.297 €, unos 490 € más de comisión al 3% por venta y hasta un 31% menos de días en el mercado: más operaciones al año con la misma cartera.' }], note: 'Cálculo orientativo con el extremo bajo de los estudios (+4%). Precios de València: Brains Real Estate, 3T 2026. No es una garantía de resultado.' },
+      team: (s.seg === 2 ? [['×2', 'más interés en una ficha de hotel o restaurante con fotos y tour virtual', 'Google, estudio 2015'], ['+67%', 'más probabilidad de reservar online cuando se ofrece un tour 360°', 'Omni Hotels'], ['+16%', 'más reservas en hoteles con tour virtual', 'TIG Global'], ['+30%', 'más clics a reservar en restaurantes con tour virtual en Google', 'Google · Restaurant Week NYC'], ['84%', 'de los clientes dicen que el tour virtual influyó al elegir restaurante', 'Google · encuesta'], ['15%', 'de comisión media de Booking por reserva: lo que ahorras en cada reserva directa', 'Booking.com · media del sector']] : [['+43%', 'más visitas al anuncio con tour 3D, y un 55% más de guardados', 'Zillow, 2021–2022'], ['−31%', 'hasta un 31% menos de días en el mercado con tour 3D', 'Matterport · datos MLS, EE. UU.'], ['+4–9%', 'precio final de venta con tour 3D, según el mercado', 'Matterport · datos MLS, EE. UU.'], ['92%', 'de los compradores, más dispuestos a comprar si hay tour 3D', 'Matterport · encuesta'], ['+61%', 'más visitas al anuncio con fotografía profesional', 'Redfin'], ['32%', 'más rápido se venden las viviendas con fotos profesionales', 'VHT Studios']]).map(([who, t, d], i) => { const y = SECY[2] + 190 + Math.floor(i / 2) * 110, p = Math.max(0, Math.min(1, (st + H - y - 20) / 220)), e = 1 - Math.pow(1 - p, 3); return { who, t, d, st: `opacity: ${(0.1 + 0.9 * e).toFixed(3)}; transform: translate(${((i % 2 ? 1 : -1) * 140 * (1 - e)).toFixed(1)}px, ${(-60 * (1 - e)).toFixed(1)}px) rotate(${((i % 2 ? 1 : -1) * 8 * (1 - e)).toFixed(2)}deg)` }; })
     };
   }
 }
