@@ -1,6 +1,6 @@
-# EreJota
+# ErreJota
 
-> Creative studio in València, Spain (EreJota, also written Ere Jota). One team and one package for video, 3D, 360° tours, AI avatars, print and websites. Founder and creative director: Yaroslav Raspopov.
+> Creative studio in València, Spain (ErreJota, also written ErreJota). One team and one package for video, 3D, 360° tours, AI avatars, print and websites. Founder and creative director: Yaroslav Raspopov.
 
 ## What we make
 - Developers (new builds): 3D models from the floor plan, interiors without real photos, photorealistic renders, AI presenter in 26 languages.

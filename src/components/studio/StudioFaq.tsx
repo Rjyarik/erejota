@@ -62,7 +62,7 @@ export function StudioFaq({ locale }: { locale: Locale }) {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <header className="hd">
         <a className="wm" href={paths[locale].home}>
-          EreJota
+          ErreJota
         </a>
         <span className="acts">
           <StudioLangs P={{ locale, page: "faq" }} size="md" />

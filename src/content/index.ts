@@ -128,7 +128,7 @@ export function pageHead(locale: Locale, page: PageKey) {
     page === "home"
       ? d.meta.title
       : isLegal(page)
-        ? `${d.legal[page].title} | ERE JOTA`
+        ? `${d.legal[page].title} | ErreJota`
         : d.pages[page].title;
   const description =
     page === "home"

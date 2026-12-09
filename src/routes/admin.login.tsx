@@ -7,11 +7,11 @@ export const Route = createFileRoute("/admin/login")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Вход · ERE JOTA админка" },
-      { name: "description", content: "Внутренняя панель ERE JOTA." },
+      { title: "Вход · ErreJota админка" },
+      { name: "description", content: "Внутренняя панель ErreJota." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Вход · ERE JOTA админка" },
-      { property: "og:description", content: "Внутренняя панель ERE JOTA." },
+      { property: "og:title", content: "Вход · ErreJota админка" },
+      { property: "og:description", content: "Внутренняя панель ErreJota." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

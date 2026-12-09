@@ -2,7 +2,7 @@ import type { Dict } from "./es";
 
 export const fr: Dict = {
   "meta": {
-    "title": "ERE JOTA | Agence créative avec IA à Valence",
+    "title": "ErreJota | Agence créative avec IA à Valence",
     "description": "Agence créative avec IA à Valence : publicités, vidéos pour les réseaux sociaux, photos de produits, présentations et sites web. Chaque création est pilotée par une équipe, l’IA accélère la production. Commencez par une seule création."
   },
   "email": {
@@ -59,10 +59,10 @@ export const fr: Dict = {
   },
   "chat": {
     "intro": "Écrivez ou dictez votre idée. L’assistant vous montre des réalisations similaires, vous explique comment nous procéderions et prépare le brief avec vous.",
-    "header": "Assistant ERE JOTA",
+    "header": "Assistant ErreJota",
     "badge": "IA",
     "demo": "Mode démo",
-    "greeting": "Je suis RJ, l’assistant IA d’ERE JOTA. Créons quelque chose pour votre entreprise. Par quoi souhaitez-vous commencer ?",
+    "greeting": "Je suis RJ, l’assistant IA d’ErreJota. Créons quelque chose pour votre entreprise. Par quoi souhaitez-vous commencer ?",
     "chips": [
       "Une publicité",
       "Des vidéos pour les réseaux sociaux",
@@ -259,34 +259,34 @@ export const fr: Dict = {
   faq: {
     h2: "Questions fréquentes",
     items: [
-      { q: "Combien coûte une vidéo promotionnelle pour une entreprise ?", a: "Le prix dépend de la durée, du nombre de versions et du besoin de tournage. Chez ERE JOTA, vous pouvez commencer par une seule pièce, par exemple jusqu'à 90 secondes de vidéo en un, trois ou six clips, puis décider de continuer ou non. Les formules actuelles sont sur la page des tarifs.", links: ["prices"] },
-      { q: "Combien coûte un site web pour une petite entreprise ?", a: "Cela dépend du périmètre : une landing page d'une page, un site avec catalogue et recherche par IA, ou une boutique en ligne avec panier, paiement et comptes clients. ERE JOTA commence généralement par un prototype cliquable, pour que vous voyiez le site avant d'investir davantage. Les formules sont sur la page des tarifs.", links: ["prices"] },
-      { q: "Comment commencer avec une agence créative sans gros engagement ?", a: "L'option la moins risquée est une pièce d'essai payante. ERE JOTA réalise d'abord une pièce (une courte série de vidéos, un prototype de site, un lot d'images produit ou une présentation de 10 pages), et un contrat mensuel ne suit que si le résultat vous plaît. Détails sur les pages tarifs et méthode.", links: ["prices", "how"] },
-      { q: "Que comprend un plan mensuel de contenu créatif ?", a: "Un plan mensuel type comprend le positionnement de marque, l'analyse de vos réseaux sociaux, un calendrier éditorial et la production qui en découle : vidéos, images, présentations et mises à jour du site. Chez ERE JOTA, la capacité augmente par niveau, d'un compte social à plusieurs comptes, un site complet et une équipe marketing entière. Voir la page des tarifs.", links: ["prices", "how"] },
-      { q: "Combien de temps faut-il pour produire une vidéo publicitaire ?", a: "Une courte vidéo pour les réseaux prend en général quelques jours, une publicité cinématographique avec tournage davantage. ERE JOTA confirme le délai exact par écrit dans chaque proposition, avant de commencer.", links: ["how"] },
-      { q: "Combien de révisions sont incluses dans un projet vidéo ou design ?", a: "Les agences prévoient généralement un nombre fixe de séries de retouches par pièce. Chez ERE JOTA, ce nombre est fixé par écrit dans la proposition, pour savoir à l'avance ce qui est inclus.", links: ["how"] },
-      { q: "À qui appartiennent les droits du contenu créé par une agence ?", a: "Les droits d'utilisation sont définis dans le contrat : où le contenu peut être utilisé, pendant combien de temps et sur quels canaux. ERE JOTA le précise par écrit pour chaque projet.", links: ["how"] },
-      { q: "Le budget publicitaire est-il inclus dans le prix d'une agence de contenu ?", a: "En général non. Les honoraires couvrent la création du contenu ; le budget des annonces sur Meta, Google ou TikTok est payé directement à chaque plateforme. ERE JOTA fonctionne aussi ainsi. Les formules avec gestion des publicités sont sur la page des tarifs.", links: ["prices"] },
-      { q: "Qu'est-ce que la publication automatique sur les réseaux sociaux et comment ça marche ?", a: "La publication automatique consiste à programmer les posts à l'avance pour qu'ils paraissent seuls au meilleur moment sur chaque réseau. Dans les plans mensuels d'ERE JOTA, l'équipe prépare le calendrier éditorial, produit les posts et les programme sur Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn et d'autres canaux : vos profils restent actifs sans travail manuel quotidien. Voir les pages tarifs et portfolio.", links: ["prices", "formats"] },
-      { q: "Comment gérer les réseaux sociaux d'une entreprise sans équipe interne ?", a: "En les confiant à un studio qui gère stratégie, production et publication. ERE JOTA analyse vos comptes, définit le positionnement, rédige le calendrier éditorial, crée Reels, TikToks, Shorts, carrousels et posts, et les programme sur chaque réseau. Les plans vont d'un compte à plusieurs marques et canaux ; voir la page des tarifs.", links: ["prices", "formats"] },
-      { q: "Comment développer sa marque personnelle sur les réseaux sociaux ?", a: "Définissez un sujet et un public clairs, publiez régulièrement et privilégiez la vidéo courte : Reels, TikTok, Shorts et posts LinkedIn. ERE JOTA accompagne experts, fondateurs et créateurs : positionnement, scripts, tournage ou vidéo à partir de photos existantes, montage et publication programmée. Exemples sur la page portfolio.", links: ["formats", "prices"] },
-      { q: "Sur quels réseaux sociaux une entreprise doit-elle être présente ?", a: "Cela dépend du public : Instagram et TikTok pour les marques grand public, LinkedIn pour le B2B et la marque personnelle, YouTube Shorts pour la portée, Facebook pour le public local, Pinterest pour les produits visuels et Telegram pour les communautés. ERE JOTA peut gérer un ou plusieurs de ces réseaux avec un contenu adapté à chaque format.", links: ["formats"] },
-      { q: "À quelle fréquence une entreprise doit-elle publier sur Instagram et TikTok ?", a: "La plupart des marques obtiennent des résultats avec 3 à 5 publications par semaine et par réseau, en privilégiant la vidéo courte. La régularité compte plus que le volume. Dans les plans mensuels d'ERE JOTA, le rythme est fixé dans le calendrier éditorial et géré par publication automatique.", links: ["prices"] },
-      { q: "L'IA peut-elle faire une vidéo publicitaire professionnelle ?", a: "Oui, si des humains la dirigent. ERE JOTA utilise des outils d'IA pour produire plus vite et tester plus de versions, tandis que l'équipe gère le concept, le script, la réalisation et le montage final. Le résultat est un contenu commercial soigné, pas un clip IA générique.", links: ["formats"] },
-      { q: "Comment faire une vidéo à partir de photos produit ?", a: "Grâce à l'animation par IA et au montage, des photos existantes deviennent des publicités, des Reels ou des présentations sans nouveau shooting. ERE JOTA le fait pour des produits, des espaces et des biens immobiliers ; exemples sur la page portfolio.", links: ["formats"] },
-      { q: "Comment obtenir des photos produit pour une boutique en ligne sans shooting ?", a: "Les images produit peuvent être générées ou retouchées à partir de vos photos : fonds studio, mises en situation et lots catalogue pour les marketplaces. ERE JOTA produit ainsi des images produit et catalogue, et peut aussi photographier sur place si besoin.", links: ["formats"] },
-      { q: "Qu'est-ce qu'une visite virtuelle 360° en immobilier ?", a: "Une visite interactive d'un bien, comme Google Street View : l'acheteur passe d'une pièce à l'autre sur son téléphone ou son ordinateur. Elle filtre les visites et aide à vendre plus vite. ERE JOTA crée des visites 360° et des vidéos 360° ; exemples sur la page portfolio.", links: ["formats"] },
-      { q: "Qu'est-ce que le home staging virtuel ?", a: "Meubler et décorer numériquement un bien vide ou daté à partir de ses photos, pour que l'acheteur voie son potentiel. ERE JOTA montre des comparaisons avant/après sur la page portfolio.", links: ["formats"] },
-      { q: "À quoi servent les rendus 3D photoréalistes d'intérieur ?", a: "À vendre sur plan, présenter une rénovation ou montrer des espaces qui n'existent pas encore avec des images qui ressemblent à de vraies photos. ERE JOTA crée des rendus 3D d'intérieur et transforme des plans 2D en vidéo 3D.", links: ["formats"] },
-      { q: "Comment faire une présentation commerciale qui vend ?", a: "Commencez par le problème du client, montrez le résultat avec des visuels clairs, une idée par diapositive, et terminez par une étape concrète. ERE JOTA conçoit des présentations commerciales, des decks investisseurs et des lancements de produit avec textes, graphiques et visuels à votre image.", links: ["formats"] },
-      { q: "Comment créer des vidéos de formation pour les employés ?", a: "Découpez le sujet en modules courts, utilisez des visuels clairs et limitez chaque vidéo à quelques minutes. ERE JOTA produit des vidéos de formation, des présentations et des guides visuels pour les équipes, dans le style de l'entreprise.", links: ["formats"] },
-      { q: "Que doit contenir le site web d'une entreprise ?", a: "Une offre claire dès le premier écran, des preuves de travail, un moyen simple de contacter ou d'acheter, un chargement rapide et une bonne visibilité sur Google et les assistants IA. ERE JOTA, studio à Valence, conçoit et développe landing pages, sites catalogue et boutiques en ligne pour des entreprises en Espagne et à l'étranger.", links: ["formats", "prices"] },
-      { q: "Une seule agence peut-elle gérer toute la marque d'une entreprise ?", a: "Oui. ERE JOTA peut être votre département créatif : site, application, flyers, présentations, vidéo de lancement, photos et réseaux sociaux, avec un style cohérent. Les plans supérieurs incluent une équipe marketing complète ; voir méthode et tarifs.", links: ["how", "prices"] },
-      { q: "Un studio créatif peut-il tourner sur place à Valence ?", a: "Oui. ERE JOTA peut venir dans votre entreprise à Valence pour un shooting photo et vidéo professionnel, ou travailler uniquement avec vos photos et images existantes.", links: ["formats"] },
-      { q: "Comment les marques 18+ peuvent-elles faire de la publicité sur les réseaux sociaux ?", a: "Les secteurs soumis à restriction d'âge, comme les spiritueux, la vie nocturne, les applis de rencontre, la lingerie ou le bien-être intime, doivent respecter la loi sur la publicité et les règles de chaque plateforme, avec ciblage par âge et créations neutres. ERE JOTA travaille avec ces marques et partage des exemples en privé, sur demande.", links: ["formats"] },
-      { q: "Existe-t-il une agence créative en Espagne qui travaille en plusieurs langues ?", a: "ERE JOTA travaille en espagnol, anglais, allemand, français, italien et russe : scripts, textes et sous-titres, chaque pièce étant adaptée à son marché. Vous pouvez contacter le studio dans chacune de ces langues.", links: ["contact"] },
-      { q: "Comment rédiger un brief pour une agence créative ?", a: "Expliquez l'objectif, le public, le format souhaité, le délai et vos références. Sur le site d'ERE JOTA, l'assistant du chat vous pose ces questions et l'équipe répond par une proposition.", links: ["how"] },
-      { q: "L'assistant du chat d'ERE JOTA est-il une personne ou une IA ?", a: "C'est un assistant IA appelé RJ. Il vous aide à préparer le brief, et une personne de l'équipe vérifie chaque proposition avant qu'elle ne vous parvienne.", links: ["how"] },
+      { q: "Combien coûte une vidéo promotionnelle pour une entreprise ?", a: "Le prix dépend de la durée, du nombre de versions et du besoin de tournage. Chez ErreJota, vous pouvez commencer par une seule pièce, par exemple jusqu'à 90 secondes de vidéo en un, trois ou six clips, puis décider de continuer ou non. Les formules actuelles sont sur la page des tarifs.", links: ["prices"] },
+      { q: "Combien coûte un site web pour une petite entreprise ?", a: "Cela dépend du périmètre : une landing page d'une page, un site avec catalogue et recherche par IA, ou une boutique en ligne avec panier, paiement et comptes clients. ErreJota commence généralement par un prototype cliquable, pour que vous voyiez le site avant d'investir davantage. Les formules sont sur la page des tarifs.", links: ["prices"] },
+      { q: "Comment commencer avec une agence créative sans gros engagement ?", a: "L'option la moins risquée est une pièce d'essai payante. ErreJota réalise d'abord une pièce (une courte série de vidéos, un prototype de site, un lot d'images produit ou une présentation de 10 pages), et un contrat mensuel ne suit que si le résultat vous plaît. Détails sur les pages tarifs et méthode.", links: ["prices", "how"] },
+      { q: "Que comprend un plan mensuel de contenu créatif ?", a: "Un plan mensuel type comprend le positionnement de marque, l'analyse de vos réseaux sociaux, un calendrier éditorial et la production qui en découle : vidéos, images, présentations et mises à jour du site. Chez ErreJota, la capacité augmente par niveau, d'un compte social à plusieurs comptes, un site complet et une équipe marketing entière. Voir la page des tarifs.", links: ["prices", "how"] },
+      { q: "Combien de temps faut-il pour produire une vidéo publicitaire ?", a: "Une courte vidéo pour les réseaux prend en général quelques jours, une publicité cinématographique avec tournage davantage. ErreJota confirme le délai exact par écrit dans chaque proposition, avant de commencer.", links: ["how"] },
+      { q: "Combien de révisions sont incluses dans un projet vidéo ou design ?", a: "Les agences prévoient généralement un nombre fixe de séries de retouches par pièce. Chez ErreJota, ce nombre est fixé par écrit dans la proposition, pour savoir à l'avance ce qui est inclus.", links: ["how"] },
+      { q: "À qui appartiennent les droits du contenu créé par une agence ?", a: "Les droits d'utilisation sont définis dans le contrat : où le contenu peut être utilisé, pendant combien de temps et sur quels canaux. ErreJota le précise par écrit pour chaque projet.", links: ["how"] },
+      { q: "Le budget publicitaire est-il inclus dans le prix d'une agence de contenu ?", a: "En général non. Les honoraires couvrent la création du contenu ; le budget des annonces sur Meta, Google ou TikTok est payé directement à chaque plateforme. ErreJota fonctionne aussi ainsi. Les formules avec gestion des publicités sont sur la page des tarifs.", links: ["prices"] },
+      { q: "Qu'est-ce que la publication automatique sur les réseaux sociaux et comment ça marche ?", a: "La publication automatique consiste à programmer les posts à l'avance pour qu'ils paraissent seuls au meilleur moment sur chaque réseau. Dans les plans mensuels d'ErreJota, l'équipe prépare le calendrier éditorial, produit les posts et les programme sur Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn et d'autres canaux : vos profils restent actifs sans travail manuel quotidien. Voir les pages tarifs et portfolio.", links: ["prices", "formats"] },
+      { q: "Comment gérer les réseaux sociaux d'une entreprise sans équipe interne ?", a: "En les confiant à un studio qui gère stratégie, production et publication. ErreJota analyse vos comptes, définit le positionnement, rédige le calendrier éditorial, crée Reels, TikToks, Shorts, carrousels et posts, et les programme sur chaque réseau. Les plans vont d'un compte à plusieurs marques et canaux ; voir la page des tarifs.", links: ["prices", "formats"] },
+      { q: "Comment développer sa marque personnelle sur les réseaux sociaux ?", a: "Définissez un sujet et un public clairs, publiez régulièrement et privilégiez la vidéo courte : Reels, TikTok, Shorts et posts LinkedIn. ErreJota accompagne experts, fondateurs et créateurs : positionnement, scripts, tournage ou vidéo à partir de photos existantes, montage et publication programmée. Exemples sur la page portfolio.", links: ["formats", "prices"] },
+      { q: "Sur quels réseaux sociaux une entreprise doit-elle être présente ?", a: "Cela dépend du public : Instagram et TikTok pour les marques grand public, LinkedIn pour le B2B et la marque personnelle, YouTube Shorts pour la portée, Facebook pour le public local, Pinterest pour les produits visuels et Telegram pour les communautés. ErreJota peut gérer un ou plusieurs de ces réseaux avec un contenu adapté à chaque format.", links: ["formats"] },
+      { q: "À quelle fréquence une entreprise doit-elle publier sur Instagram et TikTok ?", a: "La plupart des marques obtiennent des résultats avec 3 à 5 publications par semaine et par réseau, en privilégiant la vidéo courte. La régularité compte plus que le volume. Dans les plans mensuels d'ErreJota, le rythme est fixé dans le calendrier éditorial et géré par publication automatique.", links: ["prices"] },
+      { q: "L'IA peut-elle faire une vidéo publicitaire professionnelle ?", a: "Oui, si des humains la dirigent. ErreJota utilise des outils d'IA pour produire plus vite et tester plus de versions, tandis que l'équipe gère le concept, le script, la réalisation et le montage final. Le résultat est un contenu commercial soigné, pas un clip IA générique.", links: ["formats"] },
+      { q: "Comment faire une vidéo à partir de photos produit ?", a: "Grâce à l'animation par IA et au montage, des photos existantes deviennent des publicités, des Reels ou des présentations sans nouveau shooting. ErreJota le fait pour des produits, des espaces et des biens immobiliers ; exemples sur la page portfolio.", links: ["formats"] },
+      { q: "Comment obtenir des photos produit pour une boutique en ligne sans shooting ?", a: "Les images produit peuvent être générées ou retouchées à partir de vos photos : fonds studio, mises en situation et lots catalogue pour les marketplaces. ErreJota produit ainsi des images produit et catalogue, et peut aussi photographier sur place si besoin.", links: ["formats"] },
+      { q: "Qu'est-ce qu'une visite virtuelle 360° en immobilier ?", a: "Une visite interactive d'un bien, comme Google Street View : l'acheteur passe d'une pièce à l'autre sur son téléphone ou son ordinateur. Elle filtre les visites et aide à vendre plus vite. ErreJota crée des visites 360° et des vidéos 360° ; exemples sur la page portfolio.", links: ["formats"] },
+      { q: "Qu'est-ce que le home staging virtuel ?", a: "Meubler et décorer numériquement un bien vide ou daté à partir de ses photos, pour que l'acheteur voie son potentiel. ErreJota montre des comparaisons avant/après sur la page portfolio.", links: ["formats"] },
+      { q: "À quoi servent les rendus 3D photoréalistes d'intérieur ?", a: "À vendre sur plan, présenter une rénovation ou montrer des espaces qui n'existent pas encore avec des images qui ressemblent à de vraies photos. ErreJota crée des rendus 3D d'intérieur et transforme des plans 2D en vidéo 3D.", links: ["formats"] },
+      { q: "Comment faire une présentation commerciale qui vend ?", a: "Commencez par le problème du client, montrez le résultat avec des visuels clairs, une idée par diapositive, et terminez par une étape concrète. ErreJota conçoit des présentations commerciales, des decks investisseurs et des lancements de produit avec textes, graphiques et visuels à votre image.", links: ["formats"] },
+      { q: "Comment créer des vidéos de formation pour les employés ?", a: "Découpez le sujet en modules courts, utilisez des visuels clairs et limitez chaque vidéo à quelques minutes. ErreJota produit des vidéos de formation, des présentations et des guides visuels pour les équipes, dans le style de l'entreprise.", links: ["formats"] },
+      { q: "Que doit contenir le site web d'une entreprise ?", a: "Une offre claire dès le premier écran, des preuves de travail, un moyen simple de contacter ou d'acheter, un chargement rapide et une bonne visibilité sur Google et les assistants IA. ErreJota, studio à Valence, conçoit et développe landing pages, sites catalogue et boutiques en ligne pour des entreprises en Espagne et à l'étranger.", links: ["formats", "prices"] },
+      { q: "Une seule agence peut-elle gérer toute la marque d'une entreprise ?", a: "Oui. ErreJota peut être votre département créatif : site, application, flyers, présentations, vidéo de lancement, photos et réseaux sociaux, avec un style cohérent. Les plans supérieurs incluent une équipe marketing complète ; voir méthode et tarifs.", links: ["how", "prices"] },
+      { q: "Un studio créatif peut-il tourner sur place à Valence ?", a: "Oui. ErreJota peut venir dans votre entreprise à Valence pour un shooting photo et vidéo professionnel, ou travailler uniquement avec vos photos et images existantes.", links: ["formats"] },
+      { q: "Comment les marques 18+ peuvent-elles faire de la publicité sur les réseaux sociaux ?", a: "Les secteurs soumis à restriction d'âge, comme les spiritueux, la vie nocturne, les applis de rencontre, la lingerie ou le bien-être intime, doivent respecter la loi sur la publicité et les règles de chaque plateforme, avec ciblage par âge et créations neutres. ErreJota travaille avec ces marques et partage des exemples en privé, sur demande.", links: ["formats"] },
+      { q: "Existe-t-il une agence créative en Espagne qui travaille en plusieurs langues ?", a: "ErreJota travaille en espagnol, anglais, allemand, français, italien et russe : scripts, textes et sous-titres, chaque pièce étant adaptée à son marché. Vous pouvez contacter le studio dans chacune de ces langues.", links: ["contact"] },
+      { q: "Comment rédiger un brief pour une agence créative ?", a: "Expliquez l'objectif, le public, le format souhaité, le délai et vos références. Sur le site d'ErreJota, l'assistant du chat vous pose ces questions et l'équipe répond par une proposition.", links: ["how"] },
+      { q: "L'assistant du chat d'ErreJota est-il une personne ou une IA ?", a: "C'est un assistant IA appelé RJ. Il vous aide à préparer le brief, et une personne de l'équipe vérifie chaque proposition avant qu'elle ne vous parvienne.", links: ["how"] },
     ],
   },
   "contact": {
@@ -312,7 +312,7 @@ export const fr: Dict = {
       "Conditions"
     ],
     "ai_note": "L’assistant du chat est une intelligence artificielle.",
-    "copyright": "© 2026 ERE JOTA"
+    "copyright": "© 2026 ErreJota"
   },
   "showreel": {
     "title": "Showreel",
@@ -323,7 +323,7 @@ export const fr: Dict = {
     "back": "Retour à l’accueil",
     "notice": {
       "title": "Mentions légales",
-      "description": "Informations sur l’éditeur du site ERE JOTA conformément à la loi espagnole LSSI-CE.",
+      "description": "Informations sur l’éditeur du site ErreJota conformément à la loi espagnole LSSI-CE.",
       "sections": [
         {
           "h": "Éditeur du site",
@@ -335,7 +335,7 @@ export const fr: Dict = {
         {
           "h": "Objet",
           "p": [
-            "Ce site présente les services de production créative d’ERE JOTA et vous permet d’envoyer un brief pour recevoir une proposition. Aucun paiement n’est demandé sur ce site."
+            "Ce site présente les services de production créative d’ErreJota et vous permet d’envoyer un brief pour recevoir une proposition. Aucun paiement n’est demandé sur ce site."
           ]
         },
         {
@@ -348,7 +348,7 @@ export const fr: Dict = {
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "description": "Comment ERE JOTA traite vos données personnelles conformément au RGPD et à la loi espagnole LOPDGDD.",
+      "description": "Comment ErreJota traite vos données personnelles conformément au RGPD et à la loi espagnole LOPDGDD.",
       "sections": [
         {
           "h": "Responsable du traitement",
@@ -396,7 +396,7 @@ export const fr: Dict = {
     },
     "cookies": {
       "title": "Politique relative aux cookies",
-      "description": "Les cookies utilisés par le site ERE JOTA.",
+      "description": "Les cookies utilisés par le site ErreJota.",
       "sections": [
         {
           "h": "Cookies que nous utilisons",
@@ -409,7 +409,7 @@ export const fr: Dict = {
     },
     "terms": {
       "title": "Conditions d’utilisation",
-      "description": "Conditions d’utilisation du site et de l’assistant IA d’ERE JOTA.",
+      "description": "Conditions d’utilisation du site et de l’assistant IA d’ErreJota.",
       "sections": [
         {
           "h": "Assistant IA",
@@ -420,7 +420,7 @@ export const fr: Dict = {
         {
           "h": "Propositions",
           "p": [
-            "Les conditions définitives (périmètre de la prestation, prix, délais, révisions et droits d’utilisation) ne sont valables que dans le cadre d’une proposition écrite envoyée par ERE JOTA et acceptée par vous."
+            "Les conditions définitives (périmètre de la prestation, prix, délais, révisions et droits d’utilisation) ne sont valables que dans le cadre d’une proposition écrite envoyée par ErreJota et acceptée par vous."
           ]
         },
         {
@@ -570,24 +570,24 @@ export const fr: Dict = {
   },
   "pages": {
     "prices": {
-      "title": "Tarifs | ERE JOTA",
-      "description": "Les tarifs d’ERE JOTA : un projet de démarrage et des forfaits mensuels de contenu, de création web et de marketing avec l’IA, avec le détail de chaque offre."
+      "title": "Tarifs | ErreJota",
+      "description": "Les tarifs d’ErreJota : un projet de démarrage et des forfaits mensuels de contenu, de création web et de marketing avec l’IA, avec le détail de chaque offre."
     },
     "formats": {
-      "title": "Portfolio | ERE JOTA",
-      "description": "Publicités, vidéos pour les réseaux sociaux, visuels de produits, présentations et sites web : les cinq formats produits par ERE JOTA, illustrés par des projets conceptuels."
+      "title": "Portfolio | ErreJota",
+      "description": "Publicités, vidéos pour les réseaux sociaux, visuels de produits, présentations et sites web : les cinq formats produits par ErreJota, illustrés par des projets conceptuels."
     },
     "how": {
-      "title": "Notre méthode | ERE JOTA",
-      "description": "Commencez par une seule création et, si le résultat vous convient, passez à un forfait mensuel adapté à votre volume. Découvrez comment travaille ERE JOTA, étape par étape."
+      "title": "Notre méthode | ErreJota",
+      "description": "Commencez par une seule création et, si le résultat vous convient, passez à un forfait mensuel adapté à votre volume. Découvrez comment travaille ErreJota, étape par étape."
     },
     "faq": {
-      "title": "Questions fréquentes | ERE JOTA",
-      "description": "Les réponses à vos questions sur la première création, les forfaits mensuels, les retouches, les délais et la propriété des contenus chez ERE JOTA."
+      "title": "Questions fréquentes | ErreJota",
+      "description": "Les réponses à vos questions sur la première création, les forfaits mensuels, les retouches, les délais et la propriété des contenus chez ErreJota."
     },
     "contact": {
-      "title": "Contact | ERE JOTA",
-      "description": "Contactez ERE JOTA, studio de production créative à Valence, en Espagne, ou parlez de votre projet à l’assistant du chat."
+      "title": "Contact | ErreJota",
+      "description": "Contactez ErreJota, studio de production créative à Valence, en Espagne, ou parlez de votre projet à l’assistant du chat."
     }
   },
   "notFound": {
