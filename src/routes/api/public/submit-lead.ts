@@ -42,11 +42,11 @@ async function draftProposal(b: Lead) {
     messages: [
       {
         role: "system",
-        content: `You write internal proposal drafts for ErreJota, a creative production studio in Valencia. Write in ${lang}, plain text, under 250 words, no markdown headings, no emojis. Structure:
+        content: `You write internal proposal drafts for ERRE JOTA, a creative production studio in Valencia. Write in ${lang}, plain text, under 250 words, no markdown headings, no emojis. Structure:
 1) What they asked for, in their own words.
 2) Suggested first piece and what it would include, marked "to be confirmed" (in the draft language).
 3) Which monthly plan could fit later and why.
-4) Next step: a call with the ErreJota team.
+4) Next step: a call with the ERRE JOTA team.
 Prices: the first piece is 300 € paid upfront, credited to the first month of the contract. Monthly plans: 1.000 € Social content, 3.000 € Full creative studio, the top package (English: €1,000 / €3,000). Real estate: Pilot 150 €, Essential 350 €/mo, Professional 690 €/mo, Luxury Signature 1.290 €/mo, 360° virtual tour from 300 €. Never invent results, clients, guarantees or delivery dates.`,
       },
       {
@@ -187,7 +187,7 @@ export const Route = createFileRoute("/api/public/submit-lead")({
 <p>${m.told}</p>
 <p><b>${esc(f.brand)}</b> · ${esc(f.first_product)}<br>${esc(f.project_summary)}</p>
 <p>${m.next}</p>
-<p>ErreJota</p>`,
+<p>ERRE JOTA</p>`,
           });
         } catch (e) {
           console.error("client email failed", e instanceof Error ? e.message : e);

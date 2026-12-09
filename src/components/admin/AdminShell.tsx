@@ -19,7 +19,7 @@ export function AdminShell({ email, children }: { email: string; children: React
     <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto w-full max-w-[720px] px-4 pb-16 pt-5">
         <header className="flex items-center justify-between gap-3">
-          <span className="text-sm font-semibold tracking-tight">ErreJota · админка</span>
+          <span className="text-sm font-semibold tracking-tight">ERRE JOTA · админка</span>
           <div className="flex items-center gap-3 text-xs text-muted-foreground">
             <span className="hidden truncate sm:inline">{email}</span>
             <button onClick={signOut} className="min-h-11 rounded-full border border-border px-4 text-foreground">

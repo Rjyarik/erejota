@@ -17,7 +17,11 @@ export const plans: Plan[] = [
 ];
 
 /** Real-estate packages (shown on the pricing page). */
-export interface EstatePlan { key: "pilot" | "essential" | "professional" | "luxury"; amount: number; billing: "one_off" | "monthly" }
+export interface EstatePlan {
+  key: "pilot" | "essential" | "professional" | "luxury";
+  amount: number;
+  billing: "one_off" | "monthly";
+}
 export const estatePlans: EstatePlan[] = [
   { key: "pilot", amount: 150, billing: "one_off" },
   { key: "essential", amount: 350, billing: "monthly" },
@@ -42,9 +46,10 @@ export const monthlyPlans = plans.filter((p) => p.billing === "monthly");
 export function formatAmount(amount: number, locale: Locale) {
   if (locale === "en") return `€${amount.toLocaleString("en-GB")}`;
   // es/de/it group with "."; fr/ru with a space. Fixed so 1000 always groups (es-ES does not).
-  const grouped = locale === "fr" || locale === "ru"
-    ? amount.toLocaleString("fr-FR").replace(/\s/g, "\u00a0")
-    : amount.toLocaleString("de-DE");
+  const grouped =
+    locale === "fr" || locale === "ru"
+      ? amount.toLocaleString("fr-FR").replace(/\s/g, "\u00a0")
+      : amount.toLocaleString("de-DE");
   return `${grouped}\u00a0€`;
 }
 

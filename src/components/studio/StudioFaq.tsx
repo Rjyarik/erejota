@@ -7,18 +7,18 @@ import { StudioLangs } from "./StudioLangs";
 const SKIP = new Set([21]);
 
 const MORE: Record<Locale, { h: string; p: string }> = {
-  es: { h: "¿No encuentras tu pregunta?", p: "Escríbenos y te responde Yaroslav en persona." },
-  en: { h: "Can't find your question?", p: "Write to us and Yaroslav will answer you in person." },
+  es: { h: "¿No encuentras tu pregunta?", p: "Escríbenos y te respondemos en persona." },
+  en: { h: "Can't find your question?", p: "Write to us and we'll answer you in person." },
   de: {
     h: "Ihre Frage ist nicht dabei?",
-    p: "Schreiben Sie uns, Yaroslav antwortet Ihnen persönlich.",
+    p: "Schreiben Sie uns, wir antworten Ihnen persönlich.",
   },
   fr: {
     h: "Vous ne trouvez pas votre question ?",
-    p: "Écrivez-nous, Yaroslav vous répond en personne.",
+    p: "Écrivez-nous, nous vous répondons en personne.",
   },
-  it: { h: "Non trovi la tua domanda?", p: "Scrivici e ti risponde Yaroslav di persona." },
-  ru: { h: "Не нашли свой вопрос?", p: "Напишите нам, и Ярослав ответит вам лично." },
+  it: { h: "Non trovi la tua domanda?", p: "Scrivici e ti rispondiamo di persona." },
+  ru: { h: "Не нашли свой вопрос?", p: "Напишите нам, и мы ответим вам лично." },
 };
 
 const CSS = `
@@ -62,7 +62,7 @@ export function StudioFaq({ locale }: { locale: Locale }) {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <header className="hd">
         <a className="wm" href={paths[locale].home}>
-          ErreJota
+          ERRE JOTA
         </a>
         <span className="acts">
           <StudioLangs P={{ locale, page: "faq" }} size="md" />
@@ -101,7 +101,7 @@ export function StudioFaq({ locale }: { locale: Locale }) {
           <p>{more.p}</p>
           <span className="acts">
             <a className="b cu" href="https://wa.me/34641959330">
-              WhatsApp +34 641 959 330
+              WhatsApp
             </a>
             <a className="b" href="https://t.me/soy_yaroslav">
               Telegram

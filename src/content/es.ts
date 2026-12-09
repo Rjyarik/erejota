@@ -1,6 +1,6 @@
 export const es = {
   meta: {
-    title: "ErreJota | Agencia creativa con IA en Valencia",
+    title: "ERRE JOTA | Agencia creativa con IA en Valencia",
     description:
       "Agencia creativa con IA en Valencia: anuncios, vídeos para redes, fotos de producto, presentaciones y webs. Personas dirigen cada pieza, la IA la hace rápida. Empieza con una sola pieza.",
   },
@@ -51,11 +51,11 @@ export const es = {
   chat: {
     intro:
       "Escríbelo o díctalo. El asistente te enseña trabajos parecidos, te explica cómo lo haríamos y prepara el brief contigo.",
-    header: "Asistente de ErreJota",
+    header: "Asistente de ERRE JOTA",
     badge: "IA",
     demo: "Modo demo",
     greeting:
-      "Soy RJ, el asistente con IA de ErreJota. Creemos algo para tu negocio. ¿Cómo empezamos a trabajar juntos?",
+      "Soy RJ, el asistente con IA de ERRE JOTA. Creemos algo para tu negocio. ¿Cómo empezamos a trabajar juntos?",
     chips: ["Un anuncio", "Vídeos para redes", "Fotos de producto", "Una web", "Una presentación"],
     placeholder: "Escribe aquí o pulsa el micro",
     mic_label: "Dictar mensaje",
@@ -68,7 +68,8 @@ export const es = {
     submit: "Enviar mi brief",
     success: "Brief recibido. Te escribiremos a {email} con tu propuesta.",
     demo_note: "Modo demo: todavía no enviamos datos.",
-    error_send: "No hemos podido enviar el brief. Inténtalo de nuevo o escríbenos a mail@erejotta.tech.",
+    error_send:
+      "No hemos podido enviar el brief. Inténtalo de nuevo o escríbenos a mail@erejotta.tech.",
     error_ai: "El asistente no responde ahora mismo. Puedes dejarnos el brief en el formulario.",
     error_limit: "Has enviado muchos mensajes seguidos. Espera un minuto o usa el formulario.",
     disclosure:
@@ -133,17 +134,36 @@ export const es = {
       source: "Ejemplos de Preston Gris · Estudio 3D",
       tour: "Tour virtual 360° interactivo",
       rooms: ["Salón", "Cocina y comedor", "Recepción", "Dormitorio"],
-      openTour: "Abrir recorrido 360°", loading: "Cargando recorrido…", error: "No se pudo abrir el recorrido", retry: "Volver a intentar",
-      left: "Mirar a la izquierda", right: "Mirar a la derecha", zoomIn: "Acercar", zoomOut: "Alejar", fullscreen: "Pantalla completa",
-      staging: "Home staging virtual", empty: "Sin muebles", furnished: "Amueblado", compare: "Comparar sin muebles y amueblado",
+      openTour: "Abrir recorrido 360°",
+      loading: "Cargando recorrido…",
+      error: "No se pudo abrir el recorrido",
+      retry: "Volver a intentar",
+      left: "Mirar a la izquierda",
+      right: "Mirar a la derecha",
+      zoomIn: "Acercar",
+      zoomOut: "Alejar",
+      fullscreen: "Pantalla completa",
+      staging: "Home staging virtual",
+      empty: "Sin muebles",
+      furnished: "Amueblado",
+      compare: "Comparar sin muebles y amueblado",
       properties: ["Vivienda · Valencia", "Ático · Costa del Sol"],
-      model: "Del plano 2D al modelo 3D", play: "Reproducir vídeo 3D", render: "Render 3D fotorrealista de interiores",
-      widget: "Presentación interactiva", openWidget: "Abrir presentación", closeWidget: "Cerrar presentación",
+      model: "Del plano 2D al modelo 3D",
+      play: "Reproducir vídeo 3D",
+      render: "Render 3D fotorrealista de interiores",
+      widget: "Presentación interactiva",
+      openWidget: "Abrir presentación",
+      closeWidget: "Cerrar presentación",
       modelNote: "La maqueta 3D externa requiere acceso en la web de Preston Gris.",
     },
     sound_off: "Sonido: no",
     sound_on: "Sonido: sí",
-    purposes: {"instagram": "Promoción en Instagram", "promo": "Promo de producto", "presentation": "Presentación de producto", "podcast": "Pódcast"},
+    purposes: {
+      instagram: "Promoción en Instagram",
+      promo: "Promo de producto",
+      presentation: "Presentación de producto",
+      podcast: "Pódcast",
+    },
     concept_tag: "Concepto",
     ads: {
       title: "Publicidad cinematográfica",
@@ -209,39 +229,155 @@ export const es = {
       },
     ],
   },
-  instagram: { h2: "Síguenos en Instagram", open: "Ver Instagram en Instagram", title: "Publicaciones de Instagram de Instagram" },
+  instagram: {
+    h2: "Síguenos en Instagram",
+    open: "Ver Instagram en Instagram",
+    title: "Publicaciones de Instagram de Instagram",
+  },
   drive: { h2: "Trabajos recientes", play: "Reproducir vídeo" },
   faq: {
     h2: "Preguntas frecuentes",
     items: [
-      { q: "¿Cuánto cuesta un vídeo promocional para una empresa?", a: "El precio depende de la duración, el número de versiones y si hace falta rodaje. En ErreJota puedes empezar con una sola pieza, por ejemplo hasta 90 segundos de vídeo en uno, tres o seis clips, y decidir después si continuar. Los paquetes actuales están en la página de precios.", links: ["prices"] },
-      { q: "¿Cuánto cuesta una página web para una pequeña empresa?", a: "Depende del alcance: una landing de una página, una web con catálogo y búsqueda con IA, o una tienda online con carrito, pagos y cuentas de usuario. ErreJota suele empezar con un prototipo navegable para que veas la web antes de invertir más. Los paquetes están en la página de precios.", links: ["prices"] },
-      { q: "¿Cómo empezar con una agencia creativa sin un gran compromiso?", a: "La opción con menos riesgo es una pieza de prueba de pago. ErreJota hace primero una pieza (una serie corta de vídeos, un prototipo web, un set de imágenes de producto o una presentación de 10 páginas) y el contrato mensual llega solo si te gusta el resultado. Los detalles están en las páginas de precios y de cómo trabajamos.", links: ["prices", "how"] },
-      { q: "¿Qué incluye un plan mensual de contenido creativo?", a: "Un plan mensual típico incluye posicionamiento de marca, revisión de tus redes, un plan de contenidos y la producción que lo sigue: vídeos, imágenes, presentaciones y mejoras web. En ErreJota la capacidad crece por nivel, desde una cuenta social hasta varias cuentas, una web completa y un equipo de marketing entero. Mira la página de precios.", links: ["prices", "how"] },
-      { q: "¿Cuánto se tarda en producir un vídeo publicitario?", a: "Un vídeo corto para redes suele llevar unos días y un anuncio cinematográfico con rodaje, más. ErreJota confirma el plazo exacto por escrito en cada propuesta, antes de empezar.", links: ["how"] },
-      { q: "¿Cuántas revisiones incluye un proyecto de vídeo o diseño?", a: "Las agencias suelen incluir un número fijo de rondas de cambios por pieza. En ErreJota ese número se acuerda por escrito en la propuesta, para que sepas de antemano qué incluye.", links: ["how"] },
-      { q: "¿De quién son los derechos del contenido que hace una agencia?", a: "Los derechos de uso se fijan en el contrato: dónde se puede usar el contenido, durante cuánto tiempo y en qué canales. ErreJota lo especifica por escrito en cada proyecto.", links: ["how"] },
-      { q: "¿Está incluida la inversión publicitaria en el precio de una agencia de contenido?", a: "Normalmente no. La tarifa de la agencia cubre la creación del contenido; el presupuesto de anuncios en Meta, Google o TikTok se paga directamente a cada plataforma. Así trabaja también ErreJota. Los planes que incluyen gestión de anuncios están en la página de precios.", links: ["prices"] },
-      { q: "¿Qué es la publicación automática en redes sociales y cómo funciona?", a: "La publicación automática consiste en programar las publicaciones con antelación para que salgan solas en el mejor momento en cada red. En los planes mensuales de ErreJota el equipo prepara el plan de contenidos, produce las publicaciones y las programa en Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn y otros canales, así tus perfiles siguen activos sin trabajo manual diario. Mira las páginas de precios y portfolio.", links: ["prices", "formats"] },
-      { q: "¿Cómo gestionar las redes sociales de una empresa sin equipo propio?", a: "Externalizándolas a un estudio que se encargue de estrategia, producción y publicación. ErreJota revisa tus cuentas, define el posicionamiento, escribe el plan de contenidos, crea Reels, TikToks, Shorts, carruseles y posts, y los programa en cada red. Los planes van desde una cuenta hasta varias marcas y canales; mira la página de precios.", links: ["prices", "formats"] },
-      { q: "¿Cómo hacer crecer una marca personal en redes sociales?", a: "Define un tema y un público claros, publica con constancia y prioriza el vídeo corto: Reels, TikTok, Shorts y posts en LinkedIn. ErreJota ayuda a expertos, fundadores y creadores con posicionamiento, guiones, rodaje o vídeo a partir de fotos existentes, edición y publicación programada. Hay ejemplos en la página de portfolio.", links: ["formats", "prices"] },
-      { q: "¿En qué redes sociales debe estar una empresa?", a: "Depende del público: Instagram y TikTok para marcas de consumo, LinkedIn para B2B y marca personal, YouTube Shorts para alcance, Facebook para público local, Pinterest para productos visuales y Telegram para comunidades. ErreJota puede llevar una o varias de estas redes con contenido adaptado a cada formato.", links: ["formats"] },
-      { q: "¿Cada cuánto debe publicar una empresa en Instagram y TikTok?", a: "La mayoría de marcas obtiene resultados con 3 a 5 publicaciones por semana y red, priorizando el vídeo corto. La constancia importa más que el volumen. En los planes mensuales de ErreJota el ritmo se fija en el plan de contenidos y se gestiona con publicación automática.", links: ["prices"] },
-      { q: "¿Puede la IA hacer un vídeo publicitario profesional?", a: "Sí, si lo dirigen personas. ErreJota usa herramientas de IA para producir más rápido y probar más versiones, mientras el equipo se encarga del concepto, el guion, la dirección y el montaje final. El resultado es contenido comercial cuidado, no un clip genérico de IA.", links: ["formats"] },
-      { q: "¿Cómo hacer un vídeo a partir de fotos de producto?", a: "Con animación por IA y edición puedes convertir fotos existentes en anuncios, Reels o presentaciones sin una nueva sesión. ErreJota lo hace con productos, espacios e inmuebles; mira ejemplos en la página de portfolio.", links: ["formats"] },
-      { q: "¿Cómo conseguir fotos de producto para una tienda online sin sesión de fotos?", a: "Las imágenes de producto se pueden generar o editar a partir de tus fotos: fondos de estudio, escenas de uso y sets de catálogo para marketplaces. ErreJota produce así imágenes de producto y catálogo, y también puede fotografiar en tu local si hace falta.", links: ["formats"] },
-      { q: "¿Qué es un tour virtual 360° inmobiliario?", a: "Un recorrido interactivo por un inmueble, parecido a Google Street View: el comprador pasa de una estancia a otra desde el móvil o el ordenador. Filtra visitas y ayuda a vender antes. ErreJota crea tours 360° y vídeo 360°; mira los ejemplos en la página de portfolio.", links: ["formats"] },
-      { q: "¿Qué es el home staging virtual?", a: "Amueblar y decorar digitalmente un inmueble vacío o anticuado a partir de sus fotos, para que el comprador vea su potencial. ErreJota muestra comparativas de antes y después en la página de portfolio.", links: ["formats"] },
-      { q: "¿Para qué sirven los renders 3D fotorrealistas de interiores?", a: "Para vender sobre plano, presentar una reforma o mostrar espacios que aún no existen con imágenes que parecen fotos reales. ErreJota crea renders 3D de interiores y convierte planos 2D en vídeo 3D.", links: ["formats"] },
-      { q: "¿Cómo hacer una presentación comercial que venda?", a: "Empieza por el problema del cliente, muestra el resultado con visuales claros, una idea por diapositiva y termina con un siguiente paso concreto. ErreJota diseña presentaciones comerciales, para inversores y lanzamientos de producto con textos, gráficos y visuales con tu estilo de marca.", links: ["formats"] },
-      { q: "¿Cómo crear vídeos de formación para empleados?", a: "Divide el tema en módulos cortos, usa visuales claros y mantén cada vídeo en pocos minutos. ErreJota produce vídeos de formación, presentaciones y guías visuales para equipos con el estilo de la empresa.", links: ["formats"] },
-      { q: "¿Qué debe tener la web de una empresa?", a: "Una oferta clara en la primera pantalla, pruebas de trabajo, una forma sencilla de contactar o comprar, carga rápida y buena visibilidad en Google y en asistentes de IA. ErreJota, estudio en Valencia, diseña y desarrolla landings, webs con catálogo y tiendas online para empresas de España y del extranjero.", links: ["formats", "prices"] },
-      { q: "¿Puede una sola agencia llevar toda la marca de una empresa?", a: "Sí. ErreJota puede ser tu departamento creativo: web, app, flyers, presentaciones, vídeo de lanzamiento, fotos y redes sociales, con un estilo coherente. Los planes mayores incluyen un equipo de marketing completo; mira cómo trabajamos y los precios.", links: ["how", "prices"] },
-      { q: "¿Puede un estudio creativo grabar en tu negocio en Valencia?", a: "Sí. ErreJota puede ir a tu negocio en Valencia para una sesión profesional de foto y vídeo, o trabajar solo con las fotos y el material que ya tienes.", links: ["formats"] },
-      { q: "¿Cómo pueden anunciarse las marcas +18 en redes sociales?", a: "Sectores con restricción de edad como bebidas alcohólicas, ocio nocturno, apps de citas, lencería o bienestar íntimo deben cumplir la ley de publicidad y las normas de cada plataforma, con segmentación por edad y creatividades neutras. ErreJota trabaja con estas marcas y comparte ejemplos en privado, bajo petición.", links: ["formats"] },
-      { q: "¿Hay alguna agencia creativa en España que trabaje en varios idiomas?", a: "ErreJota trabaja en español, inglés, alemán, francés, italiano y ruso: escribe guiones, textos y subtítulos y adapta cada pieza a su mercado. Puedes contactar con el estudio en cualquiera de estos idiomas.", links: ["contact"] },
-      { q: "¿Cómo hacer un brief para una agencia creativa?", a: "Explica el objetivo, el público, el formato que necesitas, el plazo y las referencias. En la web de ErreJota el asistente del chat te hace estas preguntas y el equipo responde con una propuesta.", links: ["how"] },
-      { q: "¿El asistente del chat de ErreJota es una persona o una IA?", a: "Es un asistente de IA llamado RJ. Te ayuda a preparar el brief y una persona del equipo revisa cada propuesta antes de que te llegue.", links: ["how"] },
+      {
+        q: "¿Cuánto cuesta un vídeo promocional para una empresa?",
+        a: "El precio depende de la duración, el número de versiones y si hace falta rodaje. En ERRE JOTA puedes empezar con una sola pieza, por ejemplo hasta 90 segundos de vídeo en uno, tres o seis clips, y decidir después si continuar. Los paquetes actuales están en la página de precios.",
+        links: ["prices"],
+      },
+      {
+        q: "¿Cuánto cuesta una página web para una pequeña empresa?",
+        a: "Depende del alcance: una landing de una página, una web con catálogo y búsqueda con IA, o una tienda online con carrito, pagos y cuentas de usuario. ERRE JOTA suele empezar con un prototipo navegable para que veas la web antes de invertir más. Los paquetes están en la página de precios.",
+        links: ["prices"],
+      },
+      {
+        q: "¿Cómo empezar con una agencia creativa sin un gran compromiso?",
+        a: "La opción con menos riesgo es una pieza de prueba de pago. ERRE JOTA hace primero una pieza (una serie corta de vídeos, un prototipo web, un set de imágenes de producto o una presentación de 10 páginas) y el contrato mensual llega solo si te gusta el resultado. Los detalles están en las páginas de precios y de cómo trabajamos.",
+        links: ["prices", "how"],
+      },
+      {
+        q: "¿Qué incluye un plan mensual de contenido creativo?",
+        a: "Un plan mensual típico incluye posicionamiento de marca, revisión de tus redes, un plan de contenidos y la producción que lo sigue: vídeos, imágenes, presentaciones y mejoras web. En ERRE JOTA la capacidad crece por nivel, desde una cuenta social hasta varias cuentas, una web completa y un equipo de marketing entero. Mira la página de precios.",
+        links: ["prices", "how"],
+      },
+      {
+        q: "¿Cuánto se tarda en producir un vídeo publicitario?",
+        a: "Un vídeo corto para redes suele llevar unos días y un anuncio cinematográfico con rodaje, más. ERRE JOTA confirma el plazo exacto por escrito en cada propuesta, antes de empezar.",
+        links: ["how"],
+      },
+      {
+        q: "¿Cuántas revisiones incluye un proyecto de vídeo o diseño?",
+        a: "Las agencias suelen incluir un número fijo de rondas de cambios por pieza. En ERRE JOTA ese número se acuerda por escrito en la propuesta, para que sepas de antemano qué incluye.",
+        links: ["how"],
+      },
+      {
+        q: "¿De quién son los derechos del contenido que hace una agencia?",
+        a: "Los derechos de uso se fijan en el contrato: dónde se puede usar el contenido, durante cuánto tiempo y en qué canales. ERRE JOTA lo especifica por escrito en cada proyecto.",
+        links: ["how"],
+      },
+      {
+        q: "¿Está incluida la inversión publicitaria en el precio de una agencia de contenido?",
+        a: "Normalmente no. La tarifa de la agencia cubre la creación del contenido; el presupuesto de anuncios en Meta, Google o TikTok se paga directamente a cada plataforma. Así trabaja también ERRE JOTA. Los planes que incluyen gestión de anuncios están en la página de precios.",
+        links: ["prices"],
+      },
+      {
+        q: "¿Qué es la publicación automática en redes sociales y cómo funciona?",
+        a: "La publicación automática consiste en programar las publicaciones con antelación para que salgan solas en el mejor momento en cada red. En los planes mensuales de ERRE JOTA el equipo prepara el plan de contenidos, produce las publicaciones y las programa en Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn y otros canales, así tus perfiles siguen activos sin trabajo manual diario. Mira las páginas de precios y portfolio.",
+        links: ["prices", "formats"],
+      },
+      {
+        q: "¿Cómo gestionar las redes sociales de una empresa sin equipo propio?",
+        a: "Externalizándolas a un estudio que se encargue de estrategia, producción y publicación. ERRE JOTA revisa tus cuentas, define el posicionamiento, escribe el plan de contenidos, crea Reels, TikToks, Shorts, carruseles y posts, y los programa en cada red. Los planes van desde una cuenta hasta varias marcas y canales; mira la página de precios.",
+        links: ["prices", "formats"],
+      },
+      {
+        q: "¿Cómo hacer crecer una marca personal en redes sociales?",
+        a: "Define un tema y un público claros, publica con constancia y prioriza el vídeo corto: Reels, TikTok, Shorts y posts en LinkedIn. ERRE JOTA ayuda a expertos, fundadores y creadores con posicionamiento, guiones, rodaje o vídeo a partir de fotos existentes, edición y publicación programada. Hay ejemplos en la página de portfolio.",
+        links: ["formats", "prices"],
+      },
+      {
+        q: "¿En qué redes sociales debe estar una empresa?",
+        a: "Depende del público: Instagram y TikTok para marcas de consumo, LinkedIn para B2B y marca personal, YouTube Shorts para alcance, Facebook para público local, Pinterest para productos visuales y Telegram para comunidades. ERRE JOTA puede llevar una o varias de estas redes con contenido adaptado a cada formato.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cada cuánto debe publicar una empresa en Instagram y TikTok?",
+        a: "La mayoría de marcas obtiene resultados con 3 a 5 publicaciones por semana y red, priorizando el vídeo corto. La constancia importa más que el volumen. En los planes mensuales de ERRE JOTA el ritmo se fija en el plan de contenidos y se gestiona con publicación automática.",
+        links: ["prices"],
+      },
+      {
+        q: "¿Puede la IA hacer un vídeo publicitario profesional?",
+        a: "Sí, si lo dirigen personas. ERRE JOTA usa herramientas de IA para producir más rápido y probar más versiones, mientras el equipo se encarga del concepto, el guion, la dirección y el montaje final. El resultado es contenido comercial cuidado, no un clip genérico de IA.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cómo hacer un vídeo a partir de fotos de producto?",
+        a: "Con animación por IA y edición puedes convertir fotos existentes en anuncios, Reels o presentaciones sin una nueva sesión. ERRE JOTA lo hace con productos, espacios e inmuebles; mira ejemplos en la página de portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cómo conseguir fotos de producto para una tienda online sin sesión de fotos?",
+        a: "Las imágenes de producto se pueden generar o editar a partir de tus fotos: fondos de estudio, escenas de uso y sets de catálogo para marketplaces. ERRE JOTA produce así imágenes de producto y catálogo, y también puede fotografiar en tu local si hace falta.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Qué es un tour virtual 360° inmobiliario?",
+        a: "Un recorrido interactivo por un inmueble, parecido a Google Street View: el comprador pasa de una estancia a otra desde el móvil o el ordenador. Filtra visitas y ayuda a vender antes. ERRE JOTA crea tours 360° y vídeo 360°; mira los ejemplos en la página de portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Qué es el home staging virtual?",
+        a: "Amueblar y decorar digitalmente un inmueble vacío o anticuado a partir de sus fotos, para que el comprador vea su potencial. ERRE JOTA muestra comparativas de antes y después en la página de portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Para qué sirven los renders 3D fotorrealistas de interiores?",
+        a: "Para vender sobre plano, presentar una reforma o mostrar espacios que aún no existen con imágenes que parecen fotos reales. ERRE JOTA crea renders 3D de interiores y convierte planos 2D en vídeo 3D.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cómo hacer una presentación comercial que venda?",
+        a: "Empieza por el problema del cliente, muestra el resultado con visuales claros, una idea por diapositiva y termina con un siguiente paso concreto. ERRE JOTA diseña presentaciones comerciales, para inversores y lanzamientos de producto con textos, gráficos y visuales con tu estilo de marca.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cómo crear vídeos de formación para empleados?",
+        a: "Divide el tema en módulos cortos, usa visuales claros y mantén cada vídeo en pocos minutos. ERRE JOTA produce vídeos de formación, presentaciones y guías visuales para equipos con el estilo de la empresa.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Qué debe tener la web de una empresa?",
+        a: "Una oferta clara en la primera pantalla, pruebas de trabajo, una forma sencilla de contactar o comprar, carga rápida y buena visibilidad en Google y en asistentes de IA. ERRE JOTA, estudio en Valencia, diseña y desarrolla landings, webs con catálogo y tiendas online para empresas de España y del extranjero.",
+        links: ["formats", "prices"],
+      },
+      {
+        q: "¿Puede una sola agencia llevar toda la marca de una empresa?",
+        a: "Sí. ERRE JOTA puede ser tu departamento creativo: web, app, flyers, presentaciones, vídeo de lanzamiento, fotos y redes sociales, con un estilo coherente. Los planes mayores incluyen un equipo de marketing completo; mira cómo trabajamos y los precios.",
+        links: ["how", "prices"],
+      },
+      {
+        q: "¿Puede un estudio creativo grabar en tu negocio en Valencia?",
+        a: "Sí. ERRE JOTA puede ir a tu negocio en Valencia para una sesión profesional de foto y vídeo, o trabajar solo con las fotos y el material que ya tienes.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Cómo pueden anunciarse las marcas +18 en redes sociales?",
+        a: "Sectores con restricción de edad como bebidas alcohólicas, ocio nocturno, apps de citas, lencería o bienestar íntimo deben cumplir la ley de publicidad y las normas de cada plataforma, con segmentación por edad y creatividades neutras. ERRE JOTA trabaja con estas marcas y comparte ejemplos en privado, bajo petición.",
+        links: ["formats"],
+      },
+      {
+        q: "¿Hay alguna agencia creativa en España que trabaje en varios idiomas?",
+        a: "ERRE JOTA trabaja en español, inglés, alemán, francés, italiano y ruso: escribe guiones, textos y subtítulos y adapta cada pieza a su mercado. Puedes contactar con el estudio en cualquiera de estos idiomas.",
+        links: ["contact"],
+      },
+      {
+        q: "¿Cómo hacer un brief para una agencia creativa?",
+        a: "Explica el objetivo, el público, el formato que necesitas, el plazo y las referencias. En la web de ERRE JOTA el asistente del chat te hace estas preguntas y el equipo responde con una propuesta.",
+        links: ["how"],
+      },
+      {
+        q: "¿El asistente del chat de ERRE JOTA es una persona o una IA?",
+        a: "Es un asistente de IA llamado RJ. Te ayuda a preparar el brief y una persona del equipo revisa cada propuesta antes de que te llegue.",
+        links: ["how"],
+      },
     ],
   },
   contact: {
@@ -262,7 +398,7 @@ export const es = {
     cta: "Pide tu propuesta",
     legal: ["Aviso legal", "Privacidad", "Cookies", "Condiciones"],
     ai_note: "El asistente del chat es una inteligencia artificial.",
-    copyright: "© 2026 ErreJota",
+    copyright: "© 2026 ERRE JOTA",
   },
   showreel: { title: "Showreel", close: "Cerrar" },
   legal: {
@@ -270,7 +406,7 @@ export const es = {
     back: "Volver al inicio",
     notice: {
       title: "Aviso legal",
-      description: "Datos del titular del sitio web de ErreJota según la LSSI-CE.",
+      description: "Datos del titular del sitio web de ERRE JOTA según la LSSI-CE.",
       sections: [
         {
           h: "Titular del sitio web",
@@ -282,7 +418,7 @@ export const es = {
         {
           h: "Objeto",
           p: [
-            "Este sitio web presenta los servicios de producción creativa de ErreJota y permite enviar un brief para recibir una propuesta. En esta web no se cobra nada.",
+            "Este sitio web presenta los servicios de producción creativa de ERRE JOTA y permite enviar un brief para recibir una propuesta. En esta web no se cobra nada.",
           ],
         },
         {
@@ -295,11 +431,13 @@ export const es = {
     },
     privacy: {
       title: "Política de privacidad",
-      description: "Cómo trata ErreJota tus datos personales según el RGPD y la LOPDGDD.",
+      description: "Cómo trata ERRE JOTA tus datos personales según el RGPD y la LOPDGDD.",
       sections: [
         {
           h: "Responsable del tratamiento",
-          p: ["[RAZÓN SOCIAL], NIF [NIF], con domicilio en [DIRECCIÓN]. Contacto: mail@erejotta.tech."],
+          p: [
+            "[RAZÓN SOCIAL], NIF [NIF], con domicilio en [DIRECCIÓN]. Contacto: mail@erejotta.tech.",
+          ],
         },
         {
           h: "Finalidades",
@@ -339,7 +477,7 @@ export const es = {
     },
     cookies: {
       title: "Política de cookies",
-      description: "Qué cookies usa el sitio web de ErreJota.",
+      description: "Qué cookies usa el sitio web de ERRE JOTA.",
       sections: [
         {
           h: "Cookies que usamos",
@@ -352,7 +490,7 @@ export const es = {
     },
     terms: {
       title: "Condiciones de uso",
-      description: "Condiciones de uso del sitio web y del asistente de IA de ErreJota.",
+      description: "Condiciones de uso del sitio web y del asistente de IA de ERRE JOTA.",
       sections: [
         {
           h: "Asistente de IA",
@@ -363,7 +501,7 @@ export const es = {
         {
           h: "Propuestas",
           p: [
-            "Las condiciones finales (alcance, precio, plazos, revisiones y derechos de uso) solo son válidas en una propuesta escrita enviada por ErreJota y aceptada por ti.",
+            "Las condiciones finales (alcance, precio, plazos, revisiones y derechos de uso) solo son válidas en una propuesta escrita enviada por ERRE JOTA y aceptada por ti.",
           ],
         },
         {
@@ -431,46 +569,102 @@ export const es = {
       h2: "Inmobiliarias",
       lead: "Vídeo, fotos, recorridos virtuales 360° y renders 3D para vender inmuebles. Precios sin IVA.",
       plans: {
-        pilot: { name: "Piloto", items: ["1 vídeo de presentación: vista aérea sin dron o con avatar IA", "o 4 reels", "20 fotos"] },
-        essential: { name: "Essential", items: ["8 reels", "40 fotos", "Avatar IA profesional del agente"] },
-        professional: { name: "Professional", items: ["16 reels", "80 fotos", "Todo lo de Essential", "Publicación automática configurada", "Vídeo 360°"] },
-        luxury: { name: "Luxury Signature", items: ["30 reels", "100 fotos", "Todo lo de Professional", "Render 3D fotorrealista de la casa o el piso"] },
+        pilot: {
+          name: "Piloto",
+          items: [
+            "1 vídeo de presentación: vista aérea sin dron o con avatar IA",
+            "o 4 reels",
+            "20 fotos",
+          ],
+        },
+        essential: {
+          name: "Essential",
+          items: ["8 reels", "40 fotos", "Avatar IA profesional del agente"],
+        },
+        professional: {
+          name: "Professional",
+          items: [
+            "16 reels",
+            "80 fotos",
+            "Todo lo de Essential",
+            "Publicación automática configurada",
+            "Vídeo 360°",
+          ],
+        },
+        luxury: {
+          name: "Luxury Signature",
+          items: [
+            "30 reels",
+            "100 fotos",
+            "Todo lo de Professional",
+            "Render 3D fotorrealista de la casa o el piso",
+          ],
+        },
       },
       extras_h: "Servicios sueltos",
       on_request: "a consultar",
       extras: {
-        tour: { name: "Tour virtual 360° interactivo", note: "Recorrido por dentro del inmueble, como en Google Street View. Hasta 150 m², después 3 €/m²." },
-        avatar: { name: "Avatar IA del agente", note: "Creación del avatar y formación para crear sus propios vídeos." },
-        avatarVideo: { name: "Vídeo con avatar", note: "1 vídeo de presentación con el avatar del agente." },
-        aerial: { name: "Vídeo aéreo sin dron", note: "Vídeo de presentación con vistas aéreas generadas, sin volar dron." },
-        render: { name: "Render 3D fotorrealista de interiores", note: "Visualización del espacio como si fuera real, también antes de reformar o construir." },
-        staging: { name: "Home staging virtual", note: "30 imágenes con el inmueble amueblado y decorado." },
-        dub: { name: "Traducción con lip-sync", note: "Un vídeo ya creado, a otro idioma con locución." },
+        tour: {
+          name: "Tour virtual 360° interactivo",
+          note: "Recorrido por dentro del inmueble, como en Google Street View. Hasta 150 m², después 3 €/m².",
+        },
+        avatar: {
+          name: "Avatar IA del agente",
+          note: "Creación del avatar y formación para crear sus propios vídeos.",
+        },
+        avatarVideo: {
+          name: "Vídeo con avatar",
+          note: "1 vídeo de presentación con el avatar del agente.",
+        },
+        aerial: {
+          name: "Vídeo aéreo sin dron",
+          note: "Vídeo de presentación con vistas aéreas generadas, sin volar dron.",
+        },
+        render: {
+          name: "Render 3D fotorrealista de interiores",
+          note: "Visualización del espacio como si fuera real, también antes de reformar o construir.",
+        },
+        staging: {
+          name: "Home staging virtual",
+          note: "30 imágenes con el inmueble amueblado y decorado.",
+        },
+        dub: {
+          name: "Traducción con lip-sync",
+          note: "Un vídeo ya creado, a otro idioma con locución.",
+        },
         reel: { name: "Reel adicional", note: "Un reel original más." },
-        web: { name: "Web inmobiliaria", note: "+ 200 €/mes de soporte. Inmuebles, vídeos 360° y recorrido virtual en la web." },
+        web: {
+          name: "Web inmobiliaria",
+          note: "+ 200 €/mes de soporte. Inmuebles, vídeos 360° y recorrido virtual en la web.",
+        },
       },
     },
   },
   pages: {
     prices: {
-      title: "Precios | ErreJota",
-      description: "Precios de ErreJota: proyecto de arranque y planes mensuales de contenido, web y marketing con IA, con lo que incluye cada uno.",
+      title: "Precios | ERRE JOTA",
+      description:
+        "Precios de ERRE JOTA: proyecto de arranque y planes mensuales de contenido, web y marketing con IA, con lo que incluye cada uno.",
     },
     formats: {
-      title: "Portfolio | ErreJota",
-      description: "Anuncios, vídeos para redes, imágenes de producto, presentaciones y webs: los cinco formatos que produce ErreJota, con trabajos de concepto.",
+      title: "Portfolio | ERRE JOTA",
+      description:
+        "Anuncios, vídeos para redes, imágenes de producto, presentaciones y webs: los cinco formatos que produce ERRE JOTA, con trabajos de concepto.",
     },
     how: {
-      title: "Cómo trabajamos | ErreJota",
-      description: "Empieza con una sola pieza y, si el resultado te convence, sigue con un plan mensual según tu volumen. Así trabaja ErreJota, paso a paso.",
+      title: "Cómo trabajamos | ERRE JOTA",
+      description:
+        "Empieza con una sola pieza y, si el resultado te convence, sigue con un plan mensual según tu volumen. Así trabaja ERRE JOTA, paso a paso.",
     },
     faq: {
-      title: "Preguntas frecuentes | ErreJota",
-      description: "Respuestas sobre la primera pieza, los planes mensuales, los cambios, los plazos y quién es dueño del contenido en ErreJota.",
+      title: "Preguntas frecuentes | ERRE JOTA",
+      description:
+        "Respuestas sobre la primera pieza, los planes mensuales, los cambios, los plazos y quién es dueño del contenido en ERRE JOTA.",
     },
     contact: {
-      title: "Contacto | ErreJota",
-      description: "Escribe a ErreJota, estudio de producción creativa en Valencia, o cuéntale tu proyecto al asistente del chat.",
+      title: "Contacto | ERRE JOTA",
+      description:
+        "Escribe a ERRE JOTA, estudio de producción creativa en Valencia, o cuéntale tu proyecto al asistente del chat.",
     },
   },
   notFound: { title: "Página no encontrada", back: "Volver al inicio" },

@@ -16,11 +16,11 @@ export const Route = createFileRoute("/admin/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Очередь касаний · ErreJota админка" },
-      { name: "description", content: "Внутренняя панель ErreJota." },
+      { title: "Очередь касаний · ERRE JOTA админка" },
+      { name: "description", content: "Внутренняя панель ERRE JOTA." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Очередь касаний · ErreJota админка" },
-      { property: "og:description", content: "Внутренняя панель ErreJota." },
+      { property: "og:title", content: "Очередь касаний · ERRE JOTA админка" },
+      { property: "og:description", content: "Внутренняя панель ERRE JOTA." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/admin/")({
 });
 
 const PROJECTS: { id: Project; label: string }[] = [
-  { id: "erejota", label: "ErreJota" },
+  { id: "erejota", label: "ERRE JOTA" },
   { id: "rauyryu", label: "Rau y Ryu" },
 ];
 

@@ -5,7 +5,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ErreJota design tokens. Components use these via Tailwind classes only. */
+/* ERRE JOTA design tokens. Components use these via Tailwind classes only. */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

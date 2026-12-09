@@ -109,7 +109,7 @@ async function draftSummary(lang: Locale, history: { role: string; text: string 
         messages: [
           {
             role: "system",
-            content: `Write a 1-3 sentence summary, in ${LANG_NAMES[lang]}, of what the visitor wants ErreJota to make, from the conversation and the saved brief fields. Plain text, second person is not needed, no prices, no invented details, no question. Saved fields: ${JSON.stringify(known)}`,
+            content: `Write a 1-3 sentence summary, in ${LANG_NAMES[lang]}, of what the visitor wants ERRE JOTA to make, from the conversation and the saved brief fields. Plain text, second person is not needed, no prices, no invented details, no question. Saved fields: ${JSON.stringify(known)}`,
           },
           ...history.slice(-24).map((m) => ({ role: m.role, content: m.text })),
         ],

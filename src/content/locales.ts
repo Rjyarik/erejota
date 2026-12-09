@@ -1,6 +1,7 @@
 export const LOCALES = ["es", "en", "de", "fr", "it", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const isLocale = (v: unknown): v is Locale => typeof v === "string" && (LOCALES as readonly string[]).includes(v);
+export const isLocale = (v: unknown): v is Locale =>
+  typeof v === "string" && (LOCALES as readonly string[]).includes(v);
 
 /** Language names for model prompts. */
 export const LANG_NAMES: Record<Locale, string> = {

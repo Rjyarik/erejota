@@ -5,10 +5,9 @@ import { fr } from "./fr";
 import { it } from "./it";
 import { LOCALES, OG_LOCALE, type Locale } from "./locales";
 import { ru } from "./ru";
-import logoAsset from "../assets/logo-erejotta.png.asset.json";
 
 /** Absolute logo URL for social previews (og:image / twitter:image). */
-const OG_IMAGE = `https://erejotta.tech${logoAsset.url}`;
+const OG_IMAGE = "https://erre-jota.com/og-rj.jpg?v=3";
 
 export type { Dict, Locale };
 export { LOCALES };
@@ -128,7 +127,7 @@ export function pageHead(locale: Locale, page: PageKey) {
     page === "home"
       ? d.meta.title
       : isLegal(page)
-        ? `${d.legal[page].title} | ErreJota`
+        ? `${d.legal[page].title} | ERRE JOTA`
         : d.pages[page].title;
   const description =
     page === "home"
@@ -141,10 +140,11 @@ export function pageHead(locale: Locale, page: PageKey) {
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
+      { property: "og:site_name", content: "ERRE JOTA" },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: OG_LOCALE[locale] },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:image", content: OG_IMAGE },
       { name: "twitter:image", content: OG_IMAGE },
       { property: "og:url", content: paths[locale][page] },
@@ -171,7 +171,13 @@ export function faqJsonLd(locale: Locale) {
         name: f.q,
         acceptedAnswer: {
           "@type": "Answer",
-          text: [f.a, ...f.links.map((p) => `https://erejotta.tech${paths[locale][p as "prices" | "formats" | "how" | "contact"]}`)].join(" "),
+          text: [
+            f.a,
+            ...f.links.map(
+              (p) =>
+                `https://erejotta.tech${paths[locale][p as "prices" | "formats" | "how" | "contact"]}`,
+            ),
+          ].join(" "),
         },
       })),
     }),

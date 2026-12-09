@@ -67,7 +67,12 @@ export const works: Work[] = [
     "16:9",
     "Anuncio cinematográfico para charter de yates",
     "Cinematic yacht charter commercial",
-    { de: "Kinoreifer Werbespot für Yachtcharter", fr: "Publicité cinématographique pour location de yachts", it: "Spot cinematografico per noleggio yacht", ru: "Кинематографичный рекламный ролик для аренды яхт" },
+    {
+      de: "Kinoreifer Werbespot für Yachtcharter",
+      fr: "Publicité cinématographique pour location de yachts",
+      it: "Spot cinematografico per noleggio yacht",
+      ru: "Кинематографичный рекламный ролик для аренды яхт",
+    },
     yachts3Media.url,
     yachts3Cover.url,
   ),
@@ -79,4 +84,8 @@ export const worksByService = (s: Service) =>
 
 /** Localised work title for every site locale. */
 export const workTitle = (w: Pick<Work, "title_es" | "title_en" | "titles">, locale: string) =>
-  locale === "es" ? w.title_es : locale === "en" ? w.title_en : (w.titles[locale as keyof Work["titles"]] ?? w.title_en);
+  locale === "es"
+    ? w.title_es
+    : locale === "en"
+      ? w.title_en
+      : (w.titles[locale as keyof Work["titles"]] ?? w.title_en);

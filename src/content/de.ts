@@ -2,7 +2,7 @@ import type { Dict } from "./es";
 
 export const de: Dict = {
   meta: {
-    title: "ErreJota | Kreativagentur mit KI in Valencia",
+    title: "ERRE JOTA | Kreativagentur mit KI in Valencia",
     description:
       "Kreativagentur mit KI in Valencia: Anzeigen, Social-Media-Videos, Produktfotos, Präsentationen und Websites. Menschen führen Regie, KI beschleunigt die Produktion. Starte mit einem einzelnen Projekt.",
   },
@@ -53,12 +53,18 @@ export const de: Dict = {
   chat: {
     intro:
       "Schreib uns oder sprich deine Nachricht ein. Der Assistent zeigt dir ähnliche Arbeiten, erklärt unsere Vorgehensweise und erstellt mit dir das Briefing.",
-    header: "Assistent von ErreJota",
+    header: "Assistent von ERRE JOTA",
     badge: "KI",
     demo: "Demo-Modus",
     greeting:
-      "Ich bin RJ, der KI-Assistent von ErreJota. Lass uns etwas für dein Unternehmen gestalten. Wie wollen wir unsere Zusammenarbeit starten?",
-    chips: ["Eine Anzeige", "Social-Media-Videos", "Produktfotos", "Eine Website", "Eine Präsentation"],
+      "Ich bin RJ, der KI-Assistent von ERRE JOTA. Lass uns etwas für dein Unternehmen gestalten. Wie wollen wir unsere Zusammenarbeit starten?",
+    chips: [
+      "Eine Anzeige",
+      "Social-Media-Videos",
+      "Produktfotos",
+      "Eine Website",
+      "Eine Präsentation",
+    ],
     placeholder: "Hier schreiben oder auf das Mikrofon tippen",
     mic_label: "Nachricht diktieren",
     mic_listening: "Ich höre zu. Zum Beenden tippen.",
@@ -70,9 +76,12 @@ export const de: Dict = {
     submit: "Mein Briefing senden",
     success: "Briefing erhalten. Wir senden dein Angebot an {email}.",
     demo_note: "Demo-Modus: Es werden noch keine Daten gesendet.",
-    error_send: "Dein Briefing konnte nicht gesendet werden. Versuch es noch einmal oder schreib uns an mail@erejotta.tech.",
-    error_ai: "Der Assistent antwortet gerade nicht. Du kannst uns dein Briefing über das Formular schicken.",
-    error_limit: "Du hast viele Nachrichten hintereinander gesendet. Warte eine Minute oder nutze das Formular.",
+    error_send:
+      "Dein Briefing konnte nicht gesendet werden. Versuch es noch einmal oder schreib uns an mail@erejotta.tech.",
+    error_ai:
+      "Der Assistent antwortet gerade nicht. Du kannst uns dein Briefing über das Formular schicken.",
+    error_limit:
+      "Du hast viele Nachrichten hintereinander gesendet. Warte eine Minute oder nutze das Formular.",
     disclosure:
       "Du sprichst mit einer KI. Ein Mensch aus unserem Team prüft jedes Angebot, bevor es versendet wird.",
     fallback: "Lieber ein Formular?",
@@ -87,8 +96,10 @@ export const de: Dict = {
         "Wir starten mit einem einzelnen Projekt. So siehst du, wie wir arbeiten, bevor du dich längerfristig entscheidest. Sollen wir das Briefing erstellen?",
       price:
         "Zum Einstieg setzen wir ein einzelnes Projekt für {start} um, zahlbar im Voraus. Wenn dich das Ergebnis überzeugt, schließen wir einen Vertrag und arbeiten jeden Monat mit dir zusammen – je nach deinem Bedarf ab {from} im Monat. Nach dem Briefing erklärt dir das Team alle Details in deinem Angebot.",
-      invalid_email: "Diese E-Mail-Adresse scheint nicht gültig zu sein. Kannst du sie noch einmal eingeben?",
-      summary_ready: "Perfekt. Hier ist dein Briefing. Schau es dir an und sende es ab, wenn du bereit bist.",
+      invalid_email:
+        "Diese E-Mail-Adresse scheint nicht gültig zu sein. Kannst du sie noch einmal eingeben?",
+      summary_ready:
+        "Perfekt. Hier ist dein Briefing. Schau es dir an und sende es ab, wenn du bereit bist.",
     },
   },
   brief: {
@@ -96,15 +107,21 @@ export const de: Dict = {
       brand: "Wie heißt dein Unternehmen oder deine Marke?",
       name: "Und wie heißt du?",
       email: "An welche E-Mail-Adresse sollen wir das Angebot senden?",
-      website: "Habt ihr eine Website oder Instagram? Falls nicht, kannst du diese Frage überspringen.",
+      website:
+        "Habt ihr eine Website oder Instagram? Falls nicht, kannst du diese Frage überspringen.",
       first_product: "Was sollen wir zuerst für dich erstellen?",
-      plan_interest: "Starten wir mit einem einzelnen Projekt oder denkst du schon an eine monatliche Zusammenarbeit?",
+      plan_interest:
+        "Starten wir mit einem einzelnen Projekt oder denkst du schon an eine monatliche Zusammenarbeit?",
       project_summary:
         "Ich fasse zusammen, was du mir erzählt hast: {summary}. Lassen wir es so oder möchtest du noch einen Termin, eine Zielgruppe oder Referenzen ergänzen?",
     },
     chips: {
       first_product: ["Website", "Videos", "Präsentation", "Bildkatalog", "Etwas anderes"],
-      plan_interest: ["Ein Projekt zum Einstieg", "Monatliche Zusammenarbeit", "Weiß ich noch nicht"],
+      plan_interest: [
+        "Ein Projekt zum Einstieg",
+        "Monatliche Zusammenarbeit",
+        "Weiß ich noch nicht",
+      ],
       keep: "So lassen",
     },
     labels: [
@@ -135,17 +152,37 @@ export const de: Dict = {
       source: "Beispiele von Preston Gris · Estudio 3D",
       tour: "Interaktiver virtueller 360°-Rundgang",
       rooms: ["Wohnzimmer", "Küche und Essbereich", "Empfang", "Schlafzimmer"],
-      openTour: "360°-Rundgang öffnen", loading: "Rundgang wird geladen…", error: "Der Rundgang konnte nicht geöffnet werden", retry: "Erneut versuchen",
-      left: "Nach links schauen", right: "Nach rechts schauen", zoomIn: "Vergrößern", zoomOut: "Verkleinern", fullscreen: "Vollbild",
-      staging: "Virtuelles Home Staging", empty: "Unmöbliert", furnished: "Möbliert", compare: "Unmöbliert und möbliert vergleichen",
+      openTour: "360°-Rundgang öffnen",
+      loading: "Rundgang wird geladen…",
+      error: "Der Rundgang konnte nicht geöffnet werden",
+      retry: "Erneut versuchen",
+      left: "Nach links schauen",
+      right: "Nach rechts schauen",
+      zoomIn: "Vergrößern",
+      zoomOut: "Verkleinern",
+      fullscreen: "Vollbild",
+      staging: "Virtuelles Home Staging",
+      empty: "Unmöbliert",
+      furnished: "Möbliert",
+      compare: "Unmöbliert und möbliert vergleichen",
       properties: ["Wohnimmobilie · Valencia", "Penthouse · Costa del Sol"],
-      model: "Vom 2D-Grundriss zum 3D-Modell", play: "3D-Video abspielen", render: "Fotorealistisches 3D-Rendering von Innenräumen",
-      widget: "Interaktive Präsentation", openWidget: "Präsentation öffnen", closeWidget: "Präsentation schließen",
-      modelNote: "Für das externe 3D-Modell ist ein Zugang auf der Website von Preston Gris erforderlich.",
+      model: "Vom 2D-Grundriss zum 3D-Modell",
+      play: "3D-Video abspielen",
+      render: "Fotorealistisches 3D-Rendering von Innenräumen",
+      widget: "Interaktive Präsentation",
+      openWidget: "Präsentation öffnen",
+      closeWidget: "Präsentation schließen",
+      modelNote:
+        "Für das externe 3D-Modell ist ein Zugang auf der Website von Preston Gris erforderlich.",
     },
     sound_off: "Ton: aus",
     sound_on: "Ton: an",
-    purposes: {"instagram": "Instagram-Promotion", "promo": "Produkt-Promo", "presentation": "Produktpräsentation", "podcast": "Podcast"},
+    purposes: {
+      instagram: "Instagram-Promotion",
+      promo: "Produkt-Promo",
+      presentation: "Produktpräsentation",
+      podcast: "Podcast",
+    },
     concept_tag: "Konzept",
     ads: {
       title: "Werbung mit Kinoqualität",
@@ -211,39 +248,155 @@ export const de: Dict = {
       },
     ],
   },
-  instagram: { h2: "Folgen Sie uns auf Instagram", open: "Instagram auf Instagram öffnen", title: "Instagram-Beiträge von Instagram" },
+  instagram: {
+    h2: "Folgen Sie uns auf Instagram",
+    open: "Instagram auf Instagram öffnen",
+    title: "Instagram-Beiträge von Instagram",
+  },
   drive: { h2: "Neueste Arbeiten", play: "Video abspielen" },
   faq: {
     h2: "Häufige Fragen",
     items: [
-      { q: "Was kostet ein Werbevideo für ein Unternehmen?", a: "Der Preis hängt von Länge, Anzahl der Versionen und davon ab, ob gedreht werden muss. Bei ErreJota können Sie mit einem einzigen Stück starten, zum Beispiel bis zu 90 Sekunden Video in einem, drei oder sechs Clips, und danach entscheiden, ob es weitergeht. Die aktuellen Pakete stehen auf der Preisseite.", links: ["prices"] },
-      { q: "Was kostet eine Website für ein kleines Unternehmen?", a: "Das hängt vom Umfang ab: eine einseitige Landingpage, eine Website mit Katalog und KI-Suche oder ein Onlineshop mit Warenkorb, Zahlung und Kundenkonten. ErreJota beginnt meist mit einem klickbaren Prototyp, damit Sie die Website sehen, bevor Sie mehr investieren. Die Pakete stehen auf der Preisseite.", links: ["prices"] },
-      { q: "Wie startet man mit einer Kreativagentur ohne große Verpflichtung?", a: "Am risikoärmsten ist ein bezahltes Probestück. ErreJota erstellt zuerst ein Stück (eine kurze Videoserie, einen Website-Prototyp, ein Produktbild-Set oder eine Präsentation mit 10 Folien), und ein Monatsvertrag folgt nur, wenn Ihnen das Ergebnis gefällt. Details auf den Seiten Preise und So arbeiten wir.", links: ["prices", "how"] },
-      { q: "Was beinhaltet ein monatlicher Kreativ-Content-Plan?", a: "Ein typischer Monatsplan umfasst Markenpositionierung, eine Analyse Ihrer Social-Media-Kanäle, einen Redaktionsplan und die Produktion danach: Videos, Bilder, Präsentationen und Website-Updates. Bei ErreJota wächst die Kapazität je Stufe, von einem Social-Media-Konto bis zu mehreren Konten, einer vollständigen Website und einem kompletten Marketingteam. Siehe Preisseite.", links: ["prices", "how"] },
-      { q: "Wie lange dauert die Produktion eines Werbevideos?", a: "Ein kurzes Social-Video dauert meist einige Tage, ein cineastischer Spot mit Dreh länger. ErreJota bestätigt den genauen Zeitplan schriftlich in jedem Angebot, bevor die Arbeit beginnt.", links: ["how"] },
-      { q: "Wie viele Korrekturschleifen sind in einem Video- oder Designprojekt enthalten?", a: "Agenturen planen meist eine feste Anzahl an Korrekturschleifen pro Stück ein. Bei ErreJota wird diese Zahl schriftlich im Angebot festgelegt, damit Sie vorher wissen, was enthalten ist.", links: ["how"] },
-      { q: "Wem gehören die Rechte an Inhalten einer Agentur?", a: "Die Nutzungsrechte werden im Vertrag geregelt: wo, wie lange und auf welchen Kanälen die Inhalte genutzt werden dürfen. ErreJota legt das in jedem Projekt schriftlich fest.", links: ["how"] },
-      { q: "Ist das Werbebudget im Preis einer Content-Agentur enthalten?", a: "Meist nicht. Das Agenturhonorar deckt die Erstellung der Inhalte ab; das Budget für Anzeigen bei Meta, Google oder TikTok wird direkt an die Plattformen gezahlt. So arbeitet auch ErreJota. Pläne mit Anzeigenbetreuung stehen auf der Preisseite.", links: ["prices"] },
-      { q: "Was ist automatisches Posten in sozialen Medien und wie funktioniert es?", a: "Beim Autoposting werden Beiträge im Voraus geplant und automatisch zur besten Zeit in jedem Netzwerk veröffentlicht. In den Monatsplänen von ErreJota erstellt das Team den Redaktionsplan, produziert die Beiträge und plant sie für Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn und weitere Kanäle ein, sodass Ihre Profile ohne tägliche Handarbeit aktiv bleiben. Siehe die Seiten Preise und Portfolio.", links: ["prices", "formats"] },
-      { q: "Wie kann ein Unternehmen Social Media ohne eigenes Team betreuen?", a: "Indem es sie an ein Studio auslagert, das Strategie, Produktion und Veröffentlichung übernimmt. ErreJota analysiert Ihre Konten, definiert die Positionierung, schreibt den Redaktionsplan, erstellt Reels, TikToks, Shorts, Karussells und Posts und plant sie in jedem Netzwerk ein. Die Pläne reichen von einem Konto bis zu mehreren Marken und Kanälen; siehe Preisseite.", links: ["prices", "formats"] },
-      { q: "Wie baut man eine Personal Brand in sozialen Medien auf?", a: "Wählen Sie ein klares Thema und Publikum, posten Sie regelmäßig und setzen Sie auf Kurzvideos: Reels, TikTok, Shorts und LinkedIn-Beiträge. ErreJota unterstützt Experten, Gründer und Creator bei Positionierung, Skripten, Dreh oder Video aus vorhandenen Fotos, Schnitt und geplanter Veröffentlichung. Beispiele auf der Seite Portfolio.", links: ["formats", "prices"] },
-      { q: "Auf welchen sozialen Netzwerken sollte ein Unternehmen sein?", a: "Das hängt vom Publikum ab: Instagram und TikTok für Konsumentenmarken, LinkedIn für B2B und Personal Brands, YouTube Shorts für Reichweite, Facebook für lokales Publikum, Pinterest für visuelle Produkte und Telegram für Communities. ErreJota kann eines oder mehrere dieser Netzwerke mit passendem Content betreuen.", links: ["formats"] },
-      { q: "Wie oft sollte ein Unternehmen auf Instagram und TikTok posten?", a: "Die meisten Marken erzielen mit 3 bis 5 Beiträgen pro Woche und Netzwerk gute Ergebnisse, vor allem mit Kurzvideos. Regelmäßigkeit zählt mehr als Menge. In den Monatsplänen von ErreJota wird der Rhythmus im Redaktionsplan festgelegt und per Autoposting umgesetzt.", links: ["prices"] },
-      { q: "Kann KI ein professionelles Werbevideo erstellen?", a: "Ja, wenn Menschen Regie führen. ErreJota nutzt KI-Tools, um schneller zu produzieren und mehr Versionen zu testen, während das Team Konzept, Skript, Regie und finalen Schnitt übernimmt. Das Ergebnis ist hochwertiger Werbecontent, kein generischer KI-Clip.", links: ["formats"] },
-      { q: "Wie macht man aus Produktfotos ein Video?", a: "Mit KI-Animation und Schnitt werden vorhandene Fotos ohne neues Shooting zu Anzeigen, Reels oder Präsentationen. ErreJota macht das für Produkte, Räume und Immobilien; Beispiele auf der Seite Portfolio.", links: ["formats"] },
-      { q: "Wie bekommt man Produktfotos für einen Onlineshop ohne Fotoshooting?", a: "Produktbilder lassen sich aus Ihren vorhandenen Fotos generieren oder bearbeiten: Studiohintergründe, Lifestyle-Szenen und Katalog-Sets für Marktplätze. ErreJota erstellt Produkt- und Katalogbilder auf diese Weise und kann bei Bedarf auch vor Ort fotografieren.", links: ["formats"] },
-      { q: "Was ist ein 360°-Rundgang für Immobilien?", a: "Ein interaktiver Rundgang durch eine Immobilie, ähnlich wie Google Street View: Käufer bewegen sich am Handy oder Computer von Raum zu Raum. Das filtert Besichtigungen und beschleunigt den Verkauf. ErreJota erstellt 360°-Rundgänge und 360°-Videos; Beispiele auf der Seite Portfolio.", links: ["formats"] },
-      { q: "Was ist virtuelles Home Staging?", a: "Das digitale Möblieren und Dekorieren einer leeren oder veralteten Immobilie anhand ihrer Fotos, damit Käufer ihr Potenzial sehen. Vorher-nachher-Vergleiche zeigt ErreJota auf der Seite Portfolio.", links: ["formats"] },
-      { q: "Wofür werden fotorealistische 3D-Innenraum-Renderings genutzt?", a: "Um Immobilien vor der Fertigstellung zu verkaufen, eine Renovierung zu präsentieren oder noch nicht existierende Räume in fotoechten Bildern zu zeigen. ErreJota erstellt 3D-Innenraum-Renderings und macht aus 2D-Grundrissen 3D-Videos.", links: ["formats"] },
-      { q: "Wie erstellt man eine Verkaufspräsentation, die überzeugt?", a: "Beginnen Sie mit dem Problem des Kunden, zeigen Sie das Ergebnis mit klaren Visuals, eine Idee pro Folie, und enden Sie mit einem konkreten nächsten Schritt. ErreJota gestaltet Sales-Decks, Investorenpräsentationen und Produktlaunches mit Texten, Diagrammen und Visuals im Stil Ihrer Marke.", links: ["formats"] },
-      { q: "Wie erstellt man Schulungsvideos für Mitarbeitende?", a: "Teilen Sie das Thema in kurze Module, nutzen Sie klare Visuals und halten Sie jedes Video bei wenigen Minuten. ErreJota produziert Schulungsvideos, Präsentationen und visuelle Anleitungen für Teams im Markenstil des Unternehmens.", links: ["formats"] },
-      { q: "Was sollte eine Unternehmenswebsite enthalten?", a: "Ein klares Angebot auf dem ersten Bildschirm, Arbeitsbeispiele, einen einfachen Weg zu Kontakt oder Kauf, schnelle Ladezeiten und gute Sichtbarkeit in Google und KI-Assistenten. ErreJota, ein Studio in Valencia, gestaltet und entwickelt Landingpages, Katalog-Websites und Onlineshops für Unternehmen in Spanien und im Ausland.", links: ["formats", "prices"] },
-      { q: "Kann eine einzige Agentur die gesamte Marke eines Unternehmens betreuen?", a: "Ja. ErreJota kann Ihre Kreativabteilung sein: Website, App, Flyer, Präsentationen, Launch-Video, Fotos und Social Media in einem einheitlichen Stil. Größere Pläne enthalten ein komplettes Marketingteam; siehe So arbeiten wir und Preise.", links: ["how", "prices"] },
-      { q: "Kann ein Kreativstudio vor Ort in Valencia drehen?", a: "Ja. ErreJota kommt für ein professionelles Foto- und Videoshooting zu Ihrem Unternehmen in Valencia oder arbeitet nur mit Ihren vorhandenen Fotos und Aufnahmen.", links: ["formats"] },
-      { q: "Wie können 18+-Marken in sozialen Medien werben?", a: "Altersbeschränkte Branchen wie Spirituosen, Nachtleben, Dating-Apps, Dessous oder Intimpflege müssen Werberecht und Plattformrichtlinien einhalten, mit Alters-Targeting und neutralen Motiven. ErreJota arbeitet mit solchen Marken und zeigt Beispiele privat auf Anfrage.", links: ["formats"] },
-      { q: "Gibt es in Spanien eine Kreativagentur, die mehrsprachig arbeitet?", a: "ErreJota arbeitet auf Spanisch, Englisch, Deutsch, Französisch, Italienisch und Russisch, schreibt Skripte, Texte und Untertitel und passt jedes Stück an seinen Markt an. Sie können das Studio in jeder dieser Sprachen kontaktieren.", links: ["contact"] },
-      { q: "Wie schreibt man ein Briefing für eine Kreativagentur?", a: "Beschreiben Sie Ziel, Zielgruppe, gewünschtes Format, Termin und Referenzen. Auf der Website von ErreJota stellt der Chat-Assistent diese Fragen für Sie, und das Team antwortet mit einem Angebot.", links: ["how"] },
-      { q: "Ist der Chat-Assistent von ErreJota ein Mensch oder eine KI?", a: "Es ist ein KI-Assistent namens RJ. Er hilft beim Briefing, und eine Person aus dem Team prüft jedes Angebot, bevor es Sie erreicht.", links: ["how"] },
+      {
+        q: "Was kostet ein Werbevideo für ein Unternehmen?",
+        a: "Der Preis hängt von Länge, Anzahl der Versionen und davon ab, ob gedreht werden muss. Bei ERRE JOTA können Sie mit einem einzigen Stück starten, zum Beispiel bis zu 90 Sekunden Video in einem, drei oder sechs Clips, und danach entscheiden, ob es weitergeht. Die aktuellen Pakete stehen auf der Preisseite.",
+        links: ["prices"],
+      },
+      {
+        q: "Was kostet eine Website für ein kleines Unternehmen?",
+        a: "Das hängt vom Umfang ab: eine einseitige Landingpage, eine Website mit Katalog und KI-Suche oder ein Onlineshop mit Warenkorb, Zahlung und Kundenkonten. ERRE JOTA beginnt meist mit einem klickbaren Prototyp, damit Sie die Website sehen, bevor Sie mehr investieren. Die Pakete stehen auf der Preisseite.",
+        links: ["prices"],
+      },
+      {
+        q: "Wie startet man mit einer Kreativagentur ohne große Verpflichtung?",
+        a: "Am risikoärmsten ist ein bezahltes Probestück. ERRE JOTA erstellt zuerst ein Stück (eine kurze Videoserie, einen Website-Prototyp, ein Produktbild-Set oder eine Präsentation mit 10 Folien), und ein Monatsvertrag folgt nur, wenn Ihnen das Ergebnis gefällt. Details auf den Seiten Preise und So arbeiten wir.",
+        links: ["prices", "how"],
+      },
+      {
+        q: "Was beinhaltet ein monatlicher Kreativ-Content-Plan?",
+        a: "Ein typischer Monatsplan umfasst Markenpositionierung, eine Analyse Ihrer Social-Media-Kanäle, einen Redaktionsplan und die Produktion danach: Videos, Bilder, Präsentationen und Website-Updates. Bei ERRE JOTA wächst die Kapazität je Stufe, von einem Social-Media-Konto bis zu mehreren Konten, einer vollständigen Website und einem kompletten Marketingteam. Siehe Preisseite.",
+        links: ["prices", "how"],
+      },
+      {
+        q: "Wie lange dauert die Produktion eines Werbevideos?",
+        a: "Ein kurzes Social-Video dauert meist einige Tage, ein cineastischer Spot mit Dreh länger. ERRE JOTA bestätigt den genauen Zeitplan schriftlich in jedem Angebot, bevor die Arbeit beginnt.",
+        links: ["how"],
+      },
+      {
+        q: "Wie viele Korrekturschleifen sind in einem Video- oder Designprojekt enthalten?",
+        a: "Agenturen planen meist eine feste Anzahl an Korrekturschleifen pro Stück ein. Bei ERRE JOTA wird diese Zahl schriftlich im Angebot festgelegt, damit Sie vorher wissen, was enthalten ist.",
+        links: ["how"],
+      },
+      {
+        q: "Wem gehören die Rechte an Inhalten einer Agentur?",
+        a: "Die Nutzungsrechte werden im Vertrag geregelt: wo, wie lange und auf welchen Kanälen die Inhalte genutzt werden dürfen. ERRE JOTA legt das in jedem Projekt schriftlich fest.",
+        links: ["how"],
+      },
+      {
+        q: "Ist das Werbebudget im Preis einer Content-Agentur enthalten?",
+        a: "Meist nicht. Das Agenturhonorar deckt die Erstellung der Inhalte ab; das Budget für Anzeigen bei Meta, Google oder TikTok wird direkt an die Plattformen gezahlt. So arbeitet auch ERRE JOTA. Pläne mit Anzeigenbetreuung stehen auf der Preisseite.",
+        links: ["prices"],
+      },
+      {
+        q: "Was ist automatisches Posten in sozialen Medien und wie funktioniert es?",
+        a: "Beim Autoposting werden Beiträge im Voraus geplant und automatisch zur besten Zeit in jedem Netzwerk veröffentlicht. In den Monatsplänen von ERRE JOTA erstellt das Team den Redaktionsplan, produziert die Beiträge und plant sie für Instagram, TikTok, YouTube Shorts, Facebook, LinkedIn und weitere Kanäle ein, sodass Ihre Profile ohne tägliche Handarbeit aktiv bleiben. Siehe die Seiten Preise und Portfolio.",
+        links: ["prices", "formats"],
+      },
+      {
+        q: "Wie kann ein Unternehmen Social Media ohne eigenes Team betreuen?",
+        a: "Indem es sie an ein Studio auslagert, das Strategie, Produktion und Veröffentlichung übernimmt. ERRE JOTA analysiert Ihre Konten, definiert die Positionierung, schreibt den Redaktionsplan, erstellt Reels, TikToks, Shorts, Karussells und Posts und plant sie in jedem Netzwerk ein. Die Pläne reichen von einem Konto bis zu mehreren Marken und Kanälen; siehe Preisseite.",
+        links: ["prices", "formats"],
+      },
+      {
+        q: "Wie baut man eine Personal Brand in sozialen Medien auf?",
+        a: "Wählen Sie ein klares Thema und Publikum, posten Sie regelmäßig und setzen Sie auf Kurzvideos: Reels, TikTok, Shorts und LinkedIn-Beiträge. ERRE JOTA unterstützt Experten, Gründer und Creator bei Positionierung, Skripten, Dreh oder Video aus vorhandenen Fotos, Schnitt und geplanter Veröffentlichung. Beispiele auf der Seite Portfolio.",
+        links: ["formats", "prices"],
+      },
+      {
+        q: "Auf welchen sozialen Netzwerken sollte ein Unternehmen sein?",
+        a: "Das hängt vom Publikum ab: Instagram und TikTok für Konsumentenmarken, LinkedIn für B2B und Personal Brands, YouTube Shorts für Reichweite, Facebook für lokales Publikum, Pinterest für visuelle Produkte und Telegram für Communities. ERRE JOTA kann eines oder mehrere dieser Netzwerke mit passendem Content betreuen.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie oft sollte ein Unternehmen auf Instagram und TikTok posten?",
+        a: "Die meisten Marken erzielen mit 3 bis 5 Beiträgen pro Woche und Netzwerk gute Ergebnisse, vor allem mit Kurzvideos. Regelmäßigkeit zählt mehr als Menge. In den Monatsplänen von ERRE JOTA wird der Rhythmus im Redaktionsplan festgelegt und per Autoposting umgesetzt.",
+        links: ["prices"],
+      },
+      {
+        q: "Kann KI ein professionelles Werbevideo erstellen?",
+        a: "Ja, wenn Menschen Regie führen. ERRE JOTA nutzt KI-Tools, um schneller zu produzieren und mehr Versionen zu testen, während das Team Konzept, Skript, Regie und finalen Schnitt übernimmt. Das Ergebnis ist hochwertiger Werbecontent, kein generischer KI-Clip.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie macht man aus Produktfotos ein Video?",
+        a: "Mit KI-Animation und Schnitt werden vorhandene Fotos ohne neues Shooting zu Anzeigen, Reels oder Präsentationen. ERRE JOTA macht das für Produkte, Räume und Immobilien; Beispiele auf der Seite Portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie bekommt man Produktfotos für einen Onlineshop ohne Fotoshooting?",
+        a: "Produktbilder lassen sich aus Ihren vorhandenen Fotos generieren oder bearbeiten: Studiohintergründe, Lifestyle-Szenen und Katalog-Sets für Marktplätze. ERRE JOTA erstellt Produkt- und Katalogbilder auf diese Weise und kann bei Bedarf auch vor Ort fotografieren.",
+        links: ["formats"],
+      },
+      {
+        q: "Was ist ein 360°-Rundgang für Immobilien?",
+        a: "Ein interaktiver Rundgang durch eine Immobilie, ähnlich wie Google Street View: Käufer bewegen sich am Handy oder Computer von Raum zu Raum. Das filtert Besichtigungen und beschleunigt den Verkauf. ERRE JOTA erstellt 360°-Rundgänge und 360°-Videos; Beispiele auf der Seite Portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "Was ist virtuelles Home Staging?",
+        a: "Das digitale Möblieren und Dekorieren einer leeren oder veralteten Immobilie anhand ihrer Fotos, damit Käufer ihr Potenzial sehen. Vorher-nachher-Vergleiche zeigt ERRE JOTA auf der Seite Portfolio.",
+        links: ["formats"],
+      },
+      {
+        q: "Wofür werden fotorealistische 3D-Innenraum-Renderings genutzt?",
+        a: "Um Immobilien vor der Fertigstellung zu verkaufen, eine Renovierung zu präsentieren oder noch nicht existierende Räume in fotoechten Bildern zu zeigen. ERRE JOTA erstellt 3D-Innenraum-Renderings und macht aus 2D-Grundrissen 3D-Videos.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie erstellt man eine Verkaufspräsentation, die überzeugt?",
+        a: "Beginnen Sie mit dem Problem des Kunden, zeigen Sie das Ergebnis mit klaren Visuals, eine Idee pro Folie, und enden Sie mit einem konkreten nächsten Schritt. ERRE JOTA gestaltet Sales-Decks, Investorenpräsentationen und Produktlaunches mit Texten, Diagrammen und Visuals im Stil Ihrer Marke.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie erstellt man Schulungsvideos für Mitarbeitende?",
+        a: "Teilen Sie das Thema in kurze Module, nutzen Sie klare Visuals und halten Sie jedes Video bei wenigen Minuten. ERRE JOTA produziert Schulungsvideos, Präsentationen und visuelle Anleitungen für Teams im Markenstil des Unternehmens.",
+        links: ["formats"],
+      },
+      {
+        q: "Was sollte eine Unternehmenswebsite enthalten?",
+        a: "Ein klares Angebot auf dem ersten Bildschirm, Arbeitsbeispiele, einen einfachen Weg zu Kontakt oder Kauf, schnelle Ladezeiten und gute Sichtbarkeit in Google und KI-Assistenten. ERRE JOTA, ein Studio in Valencia, gestaltet und entwickelt Landingpages, Katalog-Websites und Onlineshops für Unternehmen in Spanien und im Ausland.",
+        links: ["formats", "prices"],
+      },
+      {
+        q: "Kann eine einzige Agentur die gesamte Marke eines Unternehmens betreuen?",
+        a: "Ja. ERRE JOTA kann Ihre Kreativabteilung sein: Website, App, Flyer, Präsentationen, Launch-Video, Fotos und Social Media in einem einheitlichen Stil. Größere Pläne enthalten ein komplettes Marketingteam; siehe So arbeiten wir und Preise.",
+        links: ["how", "prices"],
+      },
+      {
+        q: "Kann ein Kreativstudio vor Ort in Valencia drehen?",
+        a: "Ja. ERRE JOTA kommt für ein professionelles Foto- und Videoshooting zu Ihrem Unternehmen in Valencia oder arbeitet nur mit Ihren vorhandenen Fotos und Aufnahmen.",
+        links: ["formats"],
+      },
+      {
+        q: "Wie können 18+-Marken in sozialen Medien werben?",
+        a: "Altersbeschränkte Branchen wie Spirituosen, Nachtleben, Dating-Apps, Dessous oder Intimpflege müssen Werberecht und Plattformrichtlinien einhalten, mit Alters-Targeting und neutralen Motiven. ERRE JOTA arbeitet mit solchen Marken und zeigt Beispiele privat auf Anfrage.",
+        links: ["formats"],
+      },
+      {
+        q: "Gibt es in Spanien eine Kreativagentur, die mehrsprachig arbeitet?",
+        a: "ERRE JOTA arbeitet auf Spanisch, Englisch, Deutsch, Französisch, Italienisch und Russisch, schreibt Skripte, Texte und Untertitel und passt jedes Stück an seinen Markt an. Sie können das Studio in jeder dieser Sprachen kontaktieren.",
+        links: ["contact"],
+      },
+      {
+        q: "Wie schreibt man ein Briefing für eine Kreativagentur?",
+        a: "Beschreiben Sie Ziel, Zielgruppe, gewünschtes Format, Termin und Referenzen. Auf der Website von ERRE JOTA stellt der Chat-Assistent diese Fragen für Sie, und das Team antwortet mit einem Angebot.",
+        links: ["how"],
+      },
+      {
+        q: "Ist der Chat-Assistent von ERRE JOTA ein Mensch oder eine KI?",
+        a: "Es ist ein KI-Assistent namens RJ. Er hilft beim Briefing, und eine Person aus dem Team prüft jedes Angebot, bevor es Sie erreicht.",
+        links: ["how"],
+      },
     ],
   },
   contact: {
@@ -264,7 +417,7 @@ export const de: Dict = {
     cta: "Angebot anfragen",
     legal: ["Impressum", "Datenschutz", "Cookies", "Nutzungsbedingungen"],
     ai_note: "Der Chat-Assistent ist eine künstliche Intelligenz.",
-    copyright: "© 2026 ErreJota",
+    copyright: "© 2026 ERRE JOTA",
   },
   showreel: { title: "Showreel", close: "Schließen" },
   legal: {
@@ -272,7 +425,7 @@ export const de: Dict = {
     back: "Zur Startseite",
     notice: {
       title: "Impressum",
-      description: "Angaben zum Betreiber der Website von ErreJota gemäß LSSI-CE.",
+      description: "Angaben zum Betreiber der Website von ERRE JOTA gemäß LSSI-CE.",
       sections: [
         {
           h: "Betreiber der Website",
@@ -284,7 +437,7 @@ export const de: Dict = {
         {
           h: "Zweck",
           p: [
-            "Diese Website stellt die kreativen Produktionsleistungen von ErreJota vor und ermöglicht es, ein Briefing zu senden, um ein Angebot zu erhalten. Auf dieser Website fallen keine Zahlungen an.",
+            "Diese Website stellt die kreativen Produktionsleistungen von ERRE JOTA vor und ermöglicht es, ein Briefing zu senden, um ein Angebot zu erhalten. Auf dieser Website fallen keine Zahlungen an.",
           ],
         },
         {
@@ -297,11 +450,13 @@ export const de: Dict = {
     },
     privacy: {
       title: "Datenschutzerklärung",
-      description: "So verarbeitet ErreJota deine personenbezogenen Daten gemäß RGPD und LOPDGDD.",
+      description: "So verarbeitet ERRE JOTA deine personenbezogenen Daten gemäß RGPD und LOPDGDD.",
       sections: [
         {
           h: "Verantwortlicher für die Datenverarbeitung",
-          p: ["[RAZÓN SOCIAL], Steuernummer (NIF) [NIF], mit Sitz in [DIRECCIÓN]. Kontakt: mail@erejotta.tech."],
+          p: [
+            "[RAZÓN SOCIAL], Steuernummer (NIF) [NIF], mit Sitz in [DIRECCIÓN]. Kontakt: mail@erejotta.tech.",
+          ],
         },
         {
           h: "Zwecke der Verarbeitung",
@@ -341,7 +496,7 @@ export const de: Dict = {
     },
     cookies: {
       title: "Cookie-Richtlinie",
-      description: "Welche Cookies die Website von ErreJota verwendet.",
+      description: "Welche Cookies die Website von ERRE JOTA verwendet.",
       sections: [
         {
           h: "Von uns verwendete Cookies",
@@ -354,7 +509,7 @@ export const de: Dict = {
     },
     terms: {
       title: "Nutzungsbedingungen",
-      description: "Nutzungsbedingungen für die Website und den KI-Assistenten von ErreJota.",
+      description: "Nutzungsbedingungen für die Website und den KI-Assistenten von ERRE JOTA.",
       sections: [
         {
           h: "KI-Assistent",
@@ -365,7 +520,7 @@ export const de: Dict = {
         {
           h: "Angebote",
           p: [
-            "Die endgültigen Konditionen (Leistungsumfang, Preis, Termine, Korrekturen und Nutzungsrechte) gelten nur, wenn sie in einem schriftlichen Angebot von ErreJota festgehalten und von dir angenommen wurden.",
+            "Die endgültigen Konditionen (Leistungsumfang, Preis, Termine, Korrekturen und Nutzungsrechte) gelten nur, wenn sie in einem schriftlichen Angebot von ERRE JOTA festgehalten und von dir angenommen wurden.",
           ],
         },
         {
@@ -433,46 +588,102 @@ export const de: Dict = {
       h2: "Immobilien",
       lead: "Videos, Fotos, virtuelle 360°-Rundgänge und 3D-Renderings für den Immobilienverkauf. Preise zzgl. MwSt.",
       plans: {
-        pilot: { name: "Pilotprojekt", items: ["1 Präsentationsvideo: Luftansicht ohne Drohne oder mit KI-Avatar", "oder 4 Reels", "20 Fotos"] },
-        essential: { name: "Essential", items: ["8 Reels", "40 Fotos", "Professioneller KI-Avatar des Maklers"] },
-        professional: { name: "Professional", items: ["16 Reels", "80 Fotos", "Alles aus Essential", "Automatische Veröffentlichung eingerichtet", "360°-Video"] },
-        luxury: { name: "Luxury Signature", items: ["30 Reels", "100 Fotos", "Alles aus Professional", "Fotorealistisches 3D-Rendering des Hauses oder der Wohnung"] },
+        pilot: {
+          name: "Pilotprojekt",
+          items: [
+            "1 Präsentationsvideo: Luftansicht ohne Drohne oder mit KI-Avatar",
+            "oder 4 Reels",
+            "20 Fotos",
+          ],
+        },
+        essential: {
+          name: "Essential",
+          items: ["8 Reels", "40 Fotos", "Professioneller KI-Avatar des Maklers"],
+        },
+        professional: {
+          name: "Professional",
+          items: [
+            "16 Reels",
+            "80 Fotos",
+            "Alles aus Essential",
+            "Automatische Veröffentlichung eingerichtet",
+            "360°-Video",
+          ],
+        },
+        luxury: {
+          name: "Luxury Signature",
+          items: [
+            "30 Reels",
+            "100 Fotos",
+            "Alles aus Professional",
+            "Fotorealistisches 3D-Rendering des Hauses oder der Wohnung",
+          ],
+        },
       },
       extras_h: "Einzelleistungen",
       on_request: "auf Anfrage",
       extras: {
-        tour: { name: "Interaktiver virtueller 360°-Rundgang", note: "Rundgang durch das Innere der Immobilie, ähnlich wie bei Google Street View. Bis 150 m², danach 3 €/m²." },
-        avatar: { name: "KI-Avatar des Maklers", note: "Erstellung des Avatars und Schulung zur Produktion eigener Videos." },
-        avatarVideo: { name: "Video mit Avatar", note: "1 Präsentationsvideo mit dem Avatar des Maklers." },
-        aerial: { name: "Luftbildvideo ohne Drohne", note: "Präsentationsvideo mit generierten Luftansichten, ohne Drohnenflug." },
-        render: { name: "Fotorealistisches 3D-Rendering von Innenräumen", note: "Realitätsnahe Visualisierung des Raums, auch vor einem Umbau oder Neubau." },
-        staging: { name: "Virtuelles Home Staging", note: "30 Bilder der möblierten und dekorierten Immobilie." },
-        dub: { name: "Lippensynchrone Übersetzung", note: "Ein bereits erstelltes Video in einer anderen Sprache mit Vertonung." },
+        tour: {
+          name: "Interaktiver virtueller 360°-Rundgang",
+          note: "Rundgang durch das Innere der Immobilie, ähnlich wie bei Google Street View. Bis 150 m², danach 3 €/m².",
+        },
+        avatar: {
+          name: "KI-Avatar des Maklers",
+          note: "Erstellung des Avatars und Schulung zur Produktion eigener Videos.",
+        },
+        avatarVideo: {
+          name: "Video mit Avatar",
+          note: "1 Präsentationsvideo mit dem Avatar des Maklers.",
+        },
+        aerial: {
+          name: "Luftbildvideo ohne Drohne",
+          note: "Präsentationsvideo mit generierten Luftansichten, ohne Drohnenflug.",
+        },
+        render: {
+          name: "Fotorealistisches 3D-Rendering von Innenräumen",
+          note: "Realitätsnahe Visualisierung des Raums, auch vor einem Umbau oder Neubau.",
+        },
+        staging: {
+          name: "Virtuelles Home Staging",
+          note: "30 Bilder der möblierten und dekorierten Immobilie.",
+        },
+        dub: {
+          name: "Lippensynchrone Übersetzung",
+          note: "Ein bereits erstelltes Video in einer anderen Sprache mit Vertonung.",
+        },
         reel: { name: "Zusätzliches Reel", note: "Ein weiteres eigenständiges Reel." },
-        web: { name: "Immobilienwebsite", note: "+ 200 €/Monat für Support. Immobilien, 360°-Videos und virtueller Rundgang auf der Website." },
+        web: {
+          name: "Immobilienwebsite",
+          note: "+ 200 €/Monat für Support. Immobilien, 360°-Videos und virtueller Rundgang auf der Website.",
+        },
       },
     },
   },
   pages: {
     prices: {
-      title: "Preise | ErreJota",
-      description: "Preise von ErreJota: Einstiegsprojekt und Monatspakete für Content, Websites und Marketing mit KI – mit allen enthaltenen Leistungen.",
+      title: "Preise | ERRE JOTA",
+      description:
+        "Preise von ERRE JOTA: Einstiegsprojekt und Monatspakete für Content, Websites und Marketing mit KI – mit allen enthaltenen Leistungen.",
     },
     formats: {
-      title: "Portfolio | ErreJota",
-      description: "Anzeigen, Social-Media-Videos, Produktbilder, Präsentationen und Websites: die fünf Formate von ErreJota, veranschaulicht durch Konzeptarbeiten.",
+      title: "Portfolio | ERRE JOTA",
+      description:
+        "Anzeigen, Social-Media-Videos, Produktbilder, Präsentationen und Websites: die fünf Formate von ERRE JOTA, veranschaulicht durch Konzeptarbeiten.",
     },
     how: {
-      title: "So arbeiten wir | ErreJota",
-      description: "Starte mit einem einzelnen Projekt. Wenn dich das Ergebnis überzeugt, geht es mit einem Monatspaket passend zu deinem Bedarf weiter. So arbeitet ErreJota, Schritt für Schritt.",
+      title: "So arbeiten wir | ERRE JOTA",
+      description:
+        "Starte mit einem einzelnen Projekt. Wenn dich das Ergebnis überzeugt, geht es mit einem Monatspaket passend zu deinem Bedarf weiter. So arbeitet ERRE JOTA, Schritt für Schritt.",
     },
     faq: {
-      title: "Häufige Fragen | ErreJota",
-      description: "Antworten zum ersten Projekt, zu Monatspaketen, Korrekturen, Terminen und den Rechten an den Inhalten bei ErreJota.",
+      title: "Häufige Fragen | ERRE JOTA",
+      description:
+        "Antworten zum ersten Projekt, zu Monatspaketen, Korrekturen, Terminen und den Rechten an den Inhalten bei ERRE JOTA.",
     },
     contact: {
-      title: "Kontakt | ErreJota",
-      description: "Schreib ErreJota, dem Studio für kreative Produktion in Valencia, oder erzähl dem Chat-Assistenten von deinem Projekt.",
+      title: "Kontakt | ERRE JOTA",
+      description:
+        "Schreib ERRE JOTA, dem Studio für kreative Produktion in Valencia, oder erzähl dem Chat-Assistenten von deinem Projekt.",
     },
   },
   notFound: { title: "Seite nicht gefunden", back: "Zur Startseite" },

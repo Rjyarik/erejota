@@ -103,7 +103,7 @@ export function Header() {
           to={paths[locale].home}
           className="col-start-2 inline-flex -translate-y-[2px] items-center justify-self-center whitespace-nowrap font-display text-[clamp(26px,10vw,42px)] leading-[0.78] md:text-[clamp(30px,3.4vw,44px)]"
         >
-          ErreJota
+          ERRE JOTA
         </Link>
         <div className="col-start-3 flex min-w-0 items-center justify-end justify-self-end gap-2 xl:gap-4">
           <LangSwitch className="hidden xl:flex" />
@@ -128,7 +128,7 @@ export function Header() {
               <Dialog.Content className="glass fixed inset-x-3 top-3 z-[71] rounded-[28px] p-5 outline-none">
                 <div className="flex items-center justify-between">
                   <Dialog.Title className="font-display text-[24px] leading-none">
-                    ErreJota
+                    ERRE JOTA
                   </Dialog.Title>
                   <Dialog.Close
                     className="inline-flex size-11 items-center justify-center rounded-full"

@@ -11,6 +11,11 @@ import asset9 from "@/assets/space-plano3d.mp4.asset.json";
 import asset10 from "@/assets/space-salon.jpg.asset.json";
 export const propertyMedia = {
   rooms: [asset0.url, asset1.url, asset2.url, asset3.url],
-  comparisons: [[asset4.url, asset5.url], [asset6.url, asset7.url]],
-  modelCover: asset8.url, modelVideo: asset9.url, render: asset10.url,
+  comparisons: [
+    [asset4.url, asset5.url],
+    [asset6.url, asset7.url],
+  ],
+  modelCover: asset8.url,
+  modelVideo: asset9.url,
+  render: asset10.url,
 } as const;
